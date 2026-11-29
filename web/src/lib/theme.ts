@@ -6,9 +6,10 @@ const STORAGE_KEY = "mel-theme-pref";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 export const THEME_EVENT = "mel-theme-change";
 
+// light is the theme of a first visit; dark and matching the device apply only when chosen
 export function readThemePref(): ThemePref {
   const value = document.documentElement.getAttribute("data-theme-pref");
-  return value === "light" || value === "dark" ? value : "system";
+  return value === "dark" || value === "system" ? value : "light";
 }
 
 export function applyTheme(pref: ThemePref): void {
