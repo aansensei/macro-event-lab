@@ -103,6 +103,20 @@ it("stops observing when it is switched off", () => {
   expect(disconnected).toBe(true);
 });
 
+it("leaves every block visible when stopped and ignores a queued observer callback", () => {
+  const root = page();
+  const stop = armReveal(root, Observer);
+  const first = block(root, "#a");
+  const second = block(root, "#b");
+  callback([{ target: first, isIntersecting: true }]);
+  expect(first.style.getPropertyValue("--reveal-delay")).toBe("0ms");
+  stop();
+  expect(root.querySelectorAll("[data-reveal]")).toHaveLength(0);
+  expect(first.style.getPropertyValue("--reveal-delay")).toBe("");
+  callback([{ target: second, isIntersecting: true }]);
+  expect(second.hasAttribute("data-reveal")).toBe(false);
+});
+
 it("lists the blocks to reveal without any dash", () => {
   expect(REVEAL_SELECTOR).toContain(".about-section");
   expect(REVEAL_SELECTOR).not.toContain(".built-card");

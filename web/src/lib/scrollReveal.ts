@@ -19,9 +19,12 @@ export function revealDelay(index: number): number {
 export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserver | undefined): () => void {
   if (!Observer) return () => {};
   const seen = new WeakSet<Element>();
+  const pending = new Set<HTMLElement>();
   const timers = new Set<number>();
+  let stopped = false;
   const observer = new Observer(
     (entries) => {
+      if (stopped) return;
       let index = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -33,6 +36,7 @@ export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserv
           timers.delete(timer);
           delete block.dataset.reveal;
           block.style.removeProperty("--reveal-delay");
+          pending.delete(block);
         }, REVEAL_MS);
         timers.add(timer);
       }
@@ -40,9 +44,11 @@ export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserv
     { rootMargin: "0px 0px -6% 0px" },
   );
   const arm = () => {
+    if (stopped) return;
     for (const block of root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)) {
       if (seen.has(block)) continue;
       seen.add(block);
+      pending.add(block);
       block.dataset.reveal = "pending";
       observer.observe(block);
     }
@@ -51,8 +57,14 @@ export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserv
   mutations.observe(root, { childList: true, subtree: true });
   arm();
   return () => {
+    stopped = true;
     mutations.disconnect();
     observer.disconnect();
     for (const timer of timers) window.clearTimeout(timer);
+    for (const block of pending) {
+      delete block.dataset.reveal;
+      block.style.removeProperty("--reveal-delay");
+    }
+    pending.clear();
   };
 }

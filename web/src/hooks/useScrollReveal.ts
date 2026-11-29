@@ -8,7 +8,18 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 export function useScrollReveal(root: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const element = root.current;
-    if (!element || window.matchMedia(REDUCED).matches) return;
-    return armReveal(element, window.IntersectionObserver);
+    if (!element) return;
+    const media = window.matchMedia(REDUCED);
+    let stop = () => {};
+    function update() {
+      stop();
+      stop = media.matches ? () => {} : armReveal(element!, window.IntersectionObserver);
+    }
+    update();
+    media.addEventListener("change", update);
+    return () => {
+      media.removeEventListener("change", update);
+      stop();
+    };
   }, [root]);
 }
