@@ -1,10 +1,13 @@
 import { ExternalLink } from "../components/ExternalLink";
 import { PageGuide } from "../components/PageGuide";
 import { RailPage, type RailSection } from "../components/SectionRail";
+import { SqlWorkbench } from "../components/SqlWorkbench";
 import { formatFileSize, OPEN_DATA_FILES, OPEN_DATA_SIZES } from "../lib/openData";
 
 const DUCKDB_QUERY =
   `SELECT contestant, rmse FROM 'https://aansensei.dev/macro-event-lab/data/arena_scores.parquet' WHERE target = 'gdp' AND "window" = 'all' ORDER BY rmse;`;
+
+declare const __SQL_ENGINE_ENABLED__: boolean;
 
 const POLARS_QUERY = [
   "import polars",
@@ -58,6 +61,7 @@ export function Data({ fileSizes = OPEN_DATA_SIZES }: { fileSizes?: Record<strin
     </section>
     <section className="data-section" aria-labelledby="data-query">
       <h2 className="t-h3" id="data-query">Query it without downloading</h2>
+      {typeof __SQL_ENGINE_ENABLED__ !== "undefined" && __SQL_ENGINE_ENABLED__ && <SqlWorkbench />}
       <p>DuckDB reads only the columns it needs directly over HTTPS, without downloading the rest of the file.</p>
       <pre className="data-code"><code>{DUCKDB_QUERY}</code></pre>
       <p>In Python with Polars on the same address:</p>

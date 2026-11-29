@@ -209,7 +209,9 @@ it("shows the non-ranking intro banner and places the Roadmap block after How to
   const roadmap = host.querySelector('[aria-labelledby="arena-roadmap"]');
   expect(guide).not.toBeNull();
   expect(roadmap?.textContent).toContain("Roadmap");
-  expect(roadmap?.textContent).toContain("Planned and not yet run: two time series foundation models, which are part of the evaluation protocol and will be added as they run.");
+  expect(roadmap?.textContent).toContain("Foundation model replays are included");
+  expect(roadmap?.textContent).toContain("does not prove that training data had no overlap");
+  expect(roadmap?.textContent).not.toContain("not yet run");
   expect(guide!.compareDocumentPosition(roadmap!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const sections = [...host.querySelectorAll(".arena-page > .arena-section")];
   expect(sections[sections.length - 1]).toBe(roadmap);

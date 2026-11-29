@@ -45,7 +45,9 @@ def public_dir(paths: Paths) -> Path:
     return paths.root / "web_public"
 
 
-def build_public(paths: Paths, today: date | None = None) -> dict[str, int]:
+def build_public(
+    paths: Paths, today: date | None = None, model_results_dir: Path | None = None,
+) -> dict[str, int]:
     """Rebuild silver, the ALFRED gold tables and the public website files.
 
     Returns row counts. `today` sets the information date of the live nowcast.
@@ -67,7 +69,7 @@ def build_public(paths: Paths, today: date | None = None) -> dict[str, int]:
     live = live_nowcast(observations, today or date.today())
     export_nowcast(paths, out_dir=out, live=live)
     information_date = today or date.today()
-    write_arena(paths, information_date, out_dir=out)
+    write_arena(paths, information_date, out_dir=out, model_results_dir=model_results_dir)
     write_briefing(paths, information_date, out_dir=out)
     write_open_data(out)
     _write_json(out / "status.json", build_status(paths, information_date))

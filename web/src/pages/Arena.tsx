@@ -64,7 +64,7 @@ export function Arena() {
       <section className="arena-section" aria-labelledby="arena-leaderboard">
         <h2 className="t-h3" id="arena-leaderboard">Forecast leaderboard</h2>
         <WindowToggle value={window} onChange={setWindow} />
-        {window === "clean" && <p className="muted">Clean periods follow each contestant's training cutoff, or include all periods when it has no cutoff. Period sets can differ and may be short.</p>}
+        {window === "clean" && <p className="muted">Clean periods follow each contestant's published cutoff or repository-date proxy, or include all periods when it has no cutoff. Period sets can differ and may be short. Calibration and economic period tables below describe the full replay history.</p>}
         <ArenaLeaderboard rows={rows} target={target} />
         <MoreScoresTable rows={rows} target={target} />
         <NestedTestsTable tests={data.nested_tests ?? []} contestants={data.contestants} target={target} window={window} />
@@ -83,7 +83,9 @@ export function Arena() {
         <p>{ARENA_GUIDE}</p><p className="muted">Rankings and relative errors describe the supplied records. A short evaluation window and dependence between economic releases limit inference. The table does not establish a winning method.</p>
       </section>
       <section className="arena-section" aria-labelledby="arena-roadmap"><h2 id="arena-roadmap" className="t-h3">Roadmap</h2>
-        <p>Planned and not yet run: two time series foundation models, which are part of the evaluation protocol and will be added as they run.</p>
+        {data.contestants.some((entry) => entry.kind === "foundation")
+          ? <p>Foundation model replays are included where an eligible history is available. Compare the all and clean windows, then inspect the cutoff audit above. The clean window uses public repository dates as proxies and does not prove that training data had no overlap. Historical replays do not create new live forecasts.</p>
+          : <p>Planned and not yet run: two time series foundation models, which are part of the evaluation protocol and will be added as they run.</p>}
       </section>
       <StoryNext current="arena" />
     </>}

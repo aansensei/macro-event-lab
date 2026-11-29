@@ -11,6 +11,8 @@ from pathlib import Path
 import polars as pl
 
 from macro_event_lab import (
+    author_forecast,
+    briefing,
     calibration,
     config,
     freshness,
@@ -24,6 +26,7 @@ from macro_event_lab import (
     timemachine,
     verify,
 )
+from macro_event_lab.arena import boosting, foundation
 from macro_event_lab.arena import export as arena_export
 from macro_event_lab.build import build_silver
 from macro_event_lab.gold import build_gold
@@ -209,7 +212,7 @@ def cmd_model(args: argparse.Namespace) -> None:
 def cmd_arena(args: argparse.Namespace) -> None:
     paths = config.get_paths()
     today = date.fromisoformat(args.today) if args.today else date.today()
-    path = arena_export.write_arena(paths, today)
+    path = arena_export.write_arena(paths, today, model_results_dir=config.REPO_ROOT / "models")
     payload = json.loads(path.read_text(encoding="utf-8"))
     print(f"contestants run: {[c['id'] for c in payload['contestants']]}")
     print(f"periods with forecasts: {len(payload['forecasts'])}, live rows: {len(payload['live'])}")
@@ -219,7 +222,9 @@ def cmd_arena(args: argparse.Namespace) -> None:
 def cmd_build_public(args: argparse.Namespace) -> None:
     paths = config.get_paths()
     today = date.fromisoformat(args.today) if args.today else None
-    for table, n in public_build.build_public(paths, today).items():
+    for table, n in public_build.build_public(
+        paths, today, model_results_dir=config.REPO_ROOT / "models",
+    ).items():
         print(f"{table}: {n:,}")
     print(f"website files in {public_build.public_dir(paths)}")
 
@@ -288,6 +293,48 @@ def cmd_ledger_append(args: argparse.Namespace) -> None:
     new_rows = ledger.build_rows(fields, last_hash, last_sequence)
     ledger.append_rows(args.file, new_rows)
     print(f"Appended {len(new_rows)} rows to {args.file}")
+
+
+def cmd_record_author(args: argparse.Namespace) -> None:
+    """Take the release date from the ingested calendar, never from a CLI override."""
+    try:
+        period = date.fromisoformat(args.period)
+        calendar = pl.read_parquet(config.get_paths().silver / "release_calendar.parquet")
+        scheduled = briefing.next_first_print(calendar, args.target, period)
+        if scheduled is None:
+            raise ValueError("No first release is scheduled for that reference period.")
+        row = author_forecast.record_author_forecast(
+            args.file, repo_root=config.REPO_ROOT, note_path=args.note,
+            target=args.target, period=period, point=args.point,
+            release_date=scheduled[0], now=datetime.now(UTC),
+        )
+    except (ValueError, OSError) as error:
+        raise SystemExit(str(error)) from error
+    print(f"Recorded {row['target']} {row['reference_period']}: {row['point_forecast']}. "
+          "Commit and push the ledger before the release to establish public evidence.")
+
+
+def cmd_foundation(args: argparse.Namespace) -> None:
+    """Run a pinned optional foundation or tree model outside the default build environment."""
+    from macro_event_lab.arena.targets import build_origins, first_print_targets
+
+    paths = config.get_paths()
+    observations = pl.read_parquet(paths.silver / "alfred_observations.parquet")
+    targets = first_print_targets(observations)
+    survey_path = paths.silver / "spf_forecasts.parquet"
+    survey = pl.read_parquet(survey_path) if survey_path.exists() else None
+    origins = build_origins(targets, survey)
+    if args.model == "lightgbm":
+        payload = boosting.run_model(observations, targets, origins, limit=args.limit)
+    else:
+        if args.checkpoint is None:
+            raise SystemExit("Foundation inference needs --checkpoint with pinned local weights.")
+        payload = foundation.run_model(
+            args.model, args.checkpoint, targets, origins, limit=args.limit,
+        )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"Wrote {len(payload['rows'])} actual model forecasts to {args.out}")
 
 
 def cmd_timemachine(args: argparse.Namespace) -> None:
@@ -440,6 +487,23 @@ def main(argv: list[str] | None = None) -> None:
         help="UTC timestamp in YYYY-MM-DDTHH:MM:SSZ format (default: current UTC time)",
     )
     p_ledger_append.set_defaults(func=cmd_ledger_append)
+
+    p_author = sub.add_parser("record-author", help="record an author's prospective forecast")
+    p_author.add_argument("--target", choices=["gdp", "cpi", "payrolls"], required=True)
+    p_author.add_argument("--period", required=True, help="reference month or quarter start")
+    p_author.add_argument("--point", type=float, required=True, help="forecast in target units")
+    p_author.add_argument("--note", type=Path, required=True, help="reasoning file under notes/")
+    p_author.add_argument("--file", type=Path, default=Path("ledger/forecast_ledger.jsonl"))
+    p_author.set_defaults(func=cmd_record_author)
+
+    p_foundation = sub.add_parser(
+        "foundation", help="run an optional pinned foundation or tree model",
+    )
+    p_foundation.add_argument("--model", choices=[*foundation.SPECS, "lightgbm"], required=True)
+    p_foundation.add_argument("--checkpoint", type=Path)
+    p_foundation.add_argument("--out", type=Path, required=True)
+    p_foundation.add_argument("--limit", type=int, help="smoke run on the last N eligible origins")
+    p_foundation.set_defaults(func=cmd_foundation)
 
     p_tm = sub.add_parser(
         "timemachine", help="print what was known in ALFRED on a past date"

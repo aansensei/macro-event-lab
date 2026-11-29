@@ -56,6 +56,9 @@ def build_rows(
             "recorded_at_utc": item["recorded_at_utc"],
             "prev_hash": prev_hash,
         }
+        for key in ("release_date", "note_path", "note_sha256"):
+            if key in item:
+                row[key] = item[key]
         row["entry_hash"] = entry_hash(row)
         rows.append(row)
         prev_hash = str(row["entry_hash"])

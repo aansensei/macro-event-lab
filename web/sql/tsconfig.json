@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["engine.ts", "../src/lib/sqlQuery.ts"]
+}

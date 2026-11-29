@@ -8,9 +8,14 @@ export interface TrackRow {
 export interface TrackSummary {
   target: TargetId; model_id: string; n: number; mae: number; rmse: number; beat_naive: number | null;
 }
+export interface AuthorRecord {
+  target: TargetId; reference_period: string; forecast: number; recorded_at_utc: string;
+  release_date: string; note_path: string; note_sha256: string; status: "pending" | "scored" | "late";
+}
 export interface LedgerTrack {
   schema_version: 1; scored: TrackRow[]; summary: TrackSummary[]; late: number; ledger_rows: number;
   pending: { target: TargetId; reference_period: string; rows: number }[];
+  author_forecasts?: AuthorRecord[];
 }
 
 function targetId(value: unknown): TargetId {
@@ -54,8 +59,21 @@ export function parseLedgerTrack(value: unknown): LedgerTrack {
   uniqueValues(pending.map((row) => `${row.target}:${row.reference_period}`), "Pending releases");
   const late = countValue(root.late, "Late forecasts");
   const ledgerRows = countValue(root.ledger_rows, "Ledger rows");
+  const author = arrayValue(root.author_forecasts ?? [], "Author forecasts").map((raw): AuthorRecord => {
+    const row = objectValue(raw, "Author forecast");
+    const note = textValue(row.note_path, "Reasoning note");
+    const hash = textValue(row.note_sha256, "Note hash");
+    const recorded = textValue(row.recorded_at_utc, "Record time");
+    if (!/^notes\/[a-zA-Z0-9_-]+\.md$/.test(note) || !/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid author note reference.");
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(recorded) || !Number.isFinite(Date.parse(recorded))) throw new Error("Invalid author record time.");
+    if (row.status !== "pending" && row.status !== "scored" && row.status !== "late") throw new Error("Invalid author record status.");
+    return { target: targetId(row.target), reference_period: dateValue(row.reference_period, "Period"),
+      forecast: finite(row.forecast), release_date: dateValue(row.release_date, "Release date"),
+      recorded_at_utc: recorded, note_path: note, note_sha256: hash, status: row.status };
+  });
+  uniqueValues(author.map((row) => `${row.target}:${row.reference_period}`), "Author forecasts");
   if (scored.length + late + pending.reduce((n, row) => n + row.rows, 0) !== ledgerRows) throw new Error("Track record counts do not match the ledger.");
-  return { schema_version: 1, scored, summary, pending, late, ledger_rows: ledgerRows };
+  return { schema_version: 1, scored, summary, pending, late, ledger_rows: ledgerRows, author_forecasts: author };
 }
 
 export async function loadLedgerTrack(fetchImpl: typeof fetch = fetch): Promise<LedgerTrack> {

@@ -10,7 +10,7 @@ This page states exactly what each contestant of the forecast arena computes and
 | `cpi` | Month over month change of the seasonally adjusted consumer price index | percent |
 | `payrolls` | Month over month change of total nonfarm employment | thousands of jobs |
 
-The number scored is always the **first published** value. A forecast made on a date may use only data that was public on that date. Every model is fitted only on rows whose answers were already public and is refit at every origin with an expanding window.
+The number scored is always the **first published** value. A forecast made on a date may use only data that was public on that date. Classical models are refit at every origin with an expanding window of already public answers. The foundation models use pinned pretrained weights and receive only the public first-print history, without fine-tuning.
 
 ## The contestants
 
@@ -68,9 +68,23 @@ lambda chosen by the inner walk forward evaluation
 
 The median forecast of current quarter real GDP growth from the Federal Reserve Bank of Philadelphia, used only if it was published on or before the forecast date.
 
-### Two foundation models (planned, not yet run)
+### Chronos-2 and TimesFM 2.5
 
-Time series foundation models are planned as the last two contestants. They are not part of any result yet.
+Both pinned pretrained models have run on the eligible first-print histories, without fine-tuning or indicators. Each receives at most 512 regular monthly or quarterly positions known at the origin, with at least 20 observed values. Calendar gaps stay missing instead of compressing time, and an unavailable immediately preceding period gives no forecast. Only history already public at the origin enters. Chronos cross-learning is disabled so a batch cannot share information between origins. Points are predictive medians. TimesFM uses normalized inputs, allows negative outcomes and fixes quantile crossings.
+
+The complete window and the clean window are scored separately. No overall training cutoff was found, so the frozen proxy rule uses the earlier of repository creation and first commit: 2025-10-30 for Chronos-2 and 2025-09-02 for TimesFM 2.5. Origins on or before the proxy are excluded from clean scores. These dates are not evidence that pretraining had no overlap with macroeconomic history, and the post-proxy GDP sample is especially short. See [`models/README.md`](../models/README.md) for pinned revisions, reproduction and source links.
+
+### LightGBM
+
+This additional contestant uses the existing target indicator panel and first-print lags. It fits 100 trees with learning rate 0.05, maximum depth 3, at most 7 leaves and a minimum of 5 observations per leaf, with deterministic single-threaded CPU fitting and seed zero. The L2 penalty is selected from 0.1, 1, 10 and 100 by the existing inner walk forward over the last 8 validation rows. Every fit needs at least 20 training answers already public at the origin. Features that are not yet available stay missing and use LightGBM's native handling. It has no pretrained weights, so clean equals all. Its cached predictions are validated against hashes of the exact public feature panel before export.
+
+### Ridge with yield spread
+
+This additional contestant has all the ridge features plus the last public 10 year minus 2 year Treasury yield spread. It uses a common observation day strictly before the forecast origin, so the day's closing yield cannot enter a morning forecast. Training rows need both yields and an already published answer; at least 20 such rows are required. Its ridge penalty is selected by the existing inner walk forward. Missing current yields produce no forecast. It is a separate contestant; it does not change ridge or the ensemble's expert set. Daily yields follow the current-vintage, end-of-day availability convention documented in the data pipeline.
+
+### Author's prospective forecast
+
+An Nguyen's published reasoning notes can supply a separate `author` forecast through `record-author`. The ledger records the point, the current UTC time and a SHA-256 of the note. The command takes the first publication date from the ingested calendar and refuses duplicate or late submissions. These records appear in the live verified track record and, when matching an upcoming release, its briefing card. They have no historical replay or invented accuracy record. The two initial forecasts use the already published November notes: 100 thousand jobs and 0.3 percent monthly inflation. Their public commit must precede the releases to establish prospective evidence.
 
 ### Online ensemble
 

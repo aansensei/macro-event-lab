@@ -1,0 +1,4791 @@
+{
+  "schema_version": 1,
+  "model": "lightgbm",
+  "model_id": "lightgbm",
+  "revision": "4.6.0",
+  "package_version": "4.6.0",
+  "point_rule": "conditional_mean",
+  "cutoff_rule": "none",
+  "cutoff": null,
+  "created_at_utc": "2026-11-28T07:18:04Z",
+  "rows": [
+    {
+      "target": "gdp",
+      "period": "2005-01-01",
+      "made_on": "2005-02-14",
+      "context_sha256": "0aafdac9a839c97b665256880df63db97af33e485de9b2a41bd673f25ad86c61",
+      "value": 3.0191638479446743
+    },
+    {
+      "target": "gdp",
+      "period": "2005-04-01",
+      "made_on": "2005-05-16",
+      "context_sha256": "60411fce2b2389fe73ad0f329c6eb37df592b10e6f851051bc5f097ca617a6ae",
+      "value": 3.0673227786643764
+    },
+    {
+      "target": "gdp",
+      "period": "2005-07-01",
+      "made_on": "2005-08-15",
+      "context_sha256": "f7b051e0c3bc58782641807f899e3c14268b6f8594270de225799d7f332f85d0",
+      "value": 3.2151508589626614
+    },
+    {
+      "target": "gdp",
+      "period": "2005-10-01",
+      "made_on": "2005-11-14",
+      "context_sha256": "f2280bf0b7516869b4d2ccb05216b7159fcf2e373255cc145d11d5feda189894",
+      "value": 3.270970245543624
+    },
+    {
+      "target": "gdp",
+      "period": "2006-01-01",
+      "made_on": "2006-02-13",
+      "context_sha256": "61585392ec971426f08b850075cab8d24688fe5eaa0c0bb966899a3d592e6bd6",
+      "value": 2.849550386122239
+    },
+    {
+      "target": "gdp",
+      "period": "2006-04-01",
+      "made_on": "2006-05-15",
+      "context_sha256": "b97509fef1dccc3d31593db3d3908dd85d47ab2c940084113bc9de0ab489230a",
+      "value": 3.2220967400325886
+    },
+    {
+      "target": "gdp",
+      "period": "2006-07-01",
+      "made_on": "2006-08-14",
+      "context_sha256": "325b4f8dd19c702ab3d0cda11e02764658b8ddf9c871e6e9250bf255b3bf07cb",
+      "value": 3.050722458933117
+    },
+    {
+      "target": "gdp",
+      "period": "2006-10-01",
+      "made_on": "2006-11-13",
+      "context_sha256": "1aae1d8a8bb81338e5f1557749c021bf59b909d02c886854394d1a448905c0bb",
+      "value": 3.6851184774275048
+    },
+    {
+      "target": "gdp",
+      "period": "2007-01-01",
+      "made_on": "2007-02-13",
+      "context_sha256": "e12abab6895c16913c935e96737761d199b8119959359b0963921f70a0637ac5",
+      "value": 2.556323999088892
+    },
+    {
+      "target": "gdp",
+      "period": "2007-04-01",
+      "made_on": "2007-05-14",
+      "context_sha256": "90be904eff91ff5b4c7460f61cc5b9281219ec9253c35635a637c7d6b3e82b35",
+      "value": 1.9027364568718315
+    },
+    {
+      "target": "gdp",
+      "period": "2007-07-01",
+      "made_on": "2007-08-14",
+      "context_sha256": "7f1f75ebce2f56f4c3a18b08f8e49c0992cc3ced2c92e8457cb49a3674e2922d",
+      "value": 1.8278374153510124
+    },
+    {
+      "target": "gdp",
+      "period": "2007-10-01",
+      "made_on": "2007-11-13",
+      "context_sha256": "6e03e626817c28e4c2aeaef218cf672ab17b05848251d4b82f06a5d11589e627",
+      "value": 2.906693130714009
+    },
+    {
+      "target": "gdp",
+      "period": "2008-01-01",
+      "made_on": "2008-02-12",
+      "context_sha256": "d84630281cddc353909b5d6f5d3f5ae6d9785562367a6b6a192d38069a385f13",
+      "value": 2.1492192615122523
+    },
+    {
+      "target": "gdp",
+      "period": "2008-04-01",
+      "made_on": "2008-05-13",
+      "context_sha256": "e9f5ce6c06e46e0669ff803c6bc0f45d1ae907586b30bba25d04589b371e06ca",
+      "value": 1.3207708575845722
+    },
+    {
+      "target": "gdp",
+      "period": "2008-07-01",
+      "made_on": "2008-08-12",
+      "context_sha256": "35afc5dd3053f4726a65773195799eb0d7a9282cb4cf3c003a2272c6827b7914",
+      "value": 1.8608363965428627
+    },
+    {
+      "target": "gdp",
+      "period": "2008-10-01",
+      "made_on": "2008-11-17",
+      "context_sha256": "cfb003d097f6fa41c1aa49566ffd3aa5310304669c6d7c14ae8cac16942d88cd",
+      "value": 1.4765387437696322
+    },
+    {
+      "target": "gdp",
+      "period": "2009-01-01",
+      "made_on": "2009-02-13",
+      "context_sha256": "2041840a43145f1ed95bacab9207e801cb4a7f72103a50abcd92141976b524af",
+      "value": -0.40263171440927636
+    },
+    {
+      "target": "gdp",
+      "period": "2009-04-01",
+      "made_on": "2009-05-15",
+      "context_sha256": "2ed4f53c85c1760781b0f272054d58c48afa3626fabcfd17722fbc6e58e4f992",
+      "value": -3.1357557578306374
+    },
+    {
+      "target": "gdp",
+      "period": "2009-07-01",
+      "made_on": "2009-08-14",
+      "context_sha256": "1e7d2249f3cd2a5789f2b333a3efd83eecc5f6d7b9764a0b01f10a6037f2ee0a",
+      "value": 0.09268131298424648
+    },
+    {
+      "target": "gdp",
+      "period": "2009-10-01",
+      "made_on": "2009-11-16",
+      "context_sha256": "13e181f1a403ca8c01f9e7bce935e5e37d5a478ef21aa4f0fd8f1bde9d1105cd",
+      "value": -1.6769353932831328
+    },
+    {
+      "target": "gdp",
+      "period": "2010-01-01",
+      "made_on": "2010-02-12",
+      "context_sha256": "af216aead2a927d9a567bb3994dc60b25f884634aabf60fcc49781c2489bd86f",
+      "value": 2.579825760324113
+    },
+    {
+      "target": "gdp",
+      "period": "2010-04-01",
+      "made_on": "2010-05-14",
+      "context_sha256": "f9e7196c08b736e3396b81662cd89d128e66a68fb43fb7f14af4f0b9f8528322",
+      "value": 2.780535518881774
+    },
+    {
+      "target": "gdp",
+      "period": "2010-07-01",
+      "made_on": "2010-08-13",
+      "context_sha256": "1aaaf883294dc183cb8bed0a9e2a1f5d3cba162748808f57fb417d893db82a05",
+      "value": 3.5656779862244923
+    },
+    {
+      "target": "gdp",
+      "period": "2010-10-01",
+      "made_on": "2010-11-15",
+      "context_sha256": "b7ab3eb475aae1d01877968b2dd7c7378ae85b69729b75f4e8fbb52871b2c1fc",
+      "value": 1.7566868776662168
+    },
+    {
+      "target": "gdp",
+      "period": "2011-01-01",
+      "made_on": "2011-02-11",
+      "context_sha256": "712dc041091bb3c5051bc0eacfab387b828a82f568e8e6503fe51c3466b399b8",
+      "value": 3.255919536551449
+    },
+    {
+      "target": "gdp",
+      "period": "2011-04-01",
+      "made_on": "2011-05-13",
+      "context_sha256": "113a5adf4beadedcdb2e8bb6865f1d7e1341c44ed504e89ac5e365b2c571bea7",
+      "value": 2.0560056224157783
+    },
+    {
+      "target": "gdp",
+      "period": "2011-07-01",
+      "made_on": "2011-08-12",
+      "context_sha256": "fc56739d497a00e5734d5e83c475bb120aba0b56a3a8852baef98a56e960608f",
+      "value": 2.437794859096028
+    },
+    {
+      "target": "gdp",
+      "period": "2011-10-01",
+      "made_on": "2011-11-14",
+      "context_sha256": "6fbe9910ef9efac7b12f7d1fc218b2d8768fc2d46f9af1b855a0ad4773d313ea",
+      "value": 2.641692084614843
+    },
+    {
+      "target": "gdp",
+      "period": "2012-01-01",
+      "made_on": "2012-02-10",
+      "context_sha256": "c2f485bc7d3b313e6b5c0511bde416c341b2453bba2fd3c63dce3413011727f3",
+      "value": 2.680636118285667
+    },
+    {
+      "target": "gdp",
+      "period": "2012-04-01",
+      "made_on": "2012-05-11",
+      "context_sha256": "6c29fbf2e6497f1aea2f95400887f17c234097fb2d08e4649d5985102fcd4762",
+      "value": 2.651334543143504
+    },
+    {
+      "target": "gdp",
+      "period": "2012-07-01",
+      "made_on": "2012-08-10",
+      "context_sha256": "2896edb27af50b2499854eee00badcf3254664f9b842ccfef452bbd67b4ef920",
+      "value": 1.9704843599330433
+    },
+    {
+      "target": "gdp",
+      "period": "2012-10-01",
+      "made_on": "2012-11-09",
+      "context_sha256": "d4b5bad5a4cb2e019b1543456f9ff264dd26e93405f5d96db2e31ca1524fdd04",
+      "value": 2.5376212510849365
+    },
+    {
+      "target": "gdp",
+      "period": "2013-01-01",
+      "made_on": "2013-02-15",
+      "context_sha256": "a834d057854ab1dd2f417f812b45a8c30c4258624101f37dd01cae41b19ae9ac",
+      "value": 1.9831865876112988
+    },
+    {
+      "target": "gdp",
+      "period": "2013-04-01",
+      "made_on": "2013-05-10",
+      "context_sha256": "1b8f040088d0c77b20b6f5b76731ddf3f89c5579b537a5012787514397077671",
+      "value": 2.50419325527499
+    },
+    {
+      "target": "gdp",
+      "period": "2013-07-01",
+      "made_on": "2013-08-16",
+      "context_sha256": "162e91baf2e18058412303bde79e65aa0bab213bda963832b221a0fd2e41a748",
+      "value": 2.895545809978034
+    },
+    {
+      "target": "gdp",
+      "period": "2013-10-01",
+      "made_on": "2013-11-25",
+      "context_sha256": "b7becc73e2aecbcc702f39daa5957e0443ae028ddc5336a0888877d42e3a1fe8",
+      "value": 2.9647330632758164
+    },
+    {
+      "target": "gdp",
+      "period": "2014-01-01",
+      "made_on": "2014-02-14",
+      "context_sha256": "4c09e7d3e705c87bb4bbc744a04ba857ac51ea69b99de1a44aeefb5f07c9fc94",
+      "value": 2.7752964835628076
+    },
+    {
+      "target": "gdp",
+      "period": "2014-04-01",
+      "made_on": "2014-05-16",
+      "context_sha256": "90369d804e7ec20907a97b7d3bf048000addbd17a4deb278fc05547a9f13b830",
+      "value": 2.9030491526932747
+    },
+    {
+      "target": "gdp",
+      "period": "2014-07-01",
+      "made_on": "2014-08-15",
+      "context_sha256": "fbeae01b4cb87406e7927701518cb24a14bd0c2eef0f848a7cade731691f44ff",
+      "value": 2.750114984860862
+    },
+    {
+      "target": "gdp",
+      "period": "2014-10-01",
+      "made_on": "2014-11-17",
+      "context_sha256": "adce659e98e22ac7a2166d93cc1f67e10e01c73f2dfeee5dbe24432082a9b1b3",
+      "value": 2.774103819064197
+    },
+    {
+      "target": "gdp",
+      "period": "2015-01-01",
+      "made_on": "2015-02-13",
+      "context_sha256": "32ff87989e8dabdfb62e7ee4956ad043d22dfbe7ef7f80072a5101dfb022d0e0",
+      "value": 2.570861577831792
+    },
+    {
+      "target": "gdp",
+      "period": "2015-04-01",
+      "made_on": "2015-05-15",
+      "context_sha256": "2e984dc937dad9f0c7edfcac2717b899c765d1c586d0922c903dd9e86b4a84d9",
+      "value": 2.630511622831945
+    },
+    {
+      "target": "gdp",
+      "period": "2015-07-01",
+      "made_on": "2015-08-14",
+      "context_sha256": "b6773b67da5eb86eec85768f3af310900b4161b585c3d32816ee0ce6f0b0cbf0",
+      "value": 3.299613686768879
+    },
+    {
+      "target": "gdp",
+      "period": "2015-10-01",
+      "made_on": "2015-11-13",
+      "context_sha256": "e4e85caa9e384627f1a1c9ae2f34aa2b8735186b86bfc150a85e2a6a253b1953",
+      "value": 2.200603337312375
+    },
+    {
+      "target": "gdp",
+      "period": "2016-01-01",
+      "made_on": "2016-02-12",
+      "context_sha256": "86d697c75a526a8c051c9fbe98368f2104623d407769bfb41e37d8553fcdc10c",
+      "value": 1.9746598128129287
+    },
+    {
+      "target": "gdp",
+      "period": "2016-04-01",
+      "made_on": "2016-05-13",
+      "context_sha256": "fde4aa00872236130f1856d478849e03018a8adbec177f97430cd8f544b67386",
+      "value": 1.539555374085021
+    },
+    {
+      "target": "gdp",
+      "period": "2016-07-01",
+      "made_on": "2016-08-12",
+      "context_sha256": "d3f83190d2e7ab2542efe0e0d1f2ea56faedae59ef76b569b8c54b7acb4aafaf",
+      "value": 1.948427478131017
+    },
+    {
+      "target": "gdp",
+      "period": "2016-10-01",
+      "made_on": "2016-11-14",
+      "context_sha256": "508906a6b3734ffe4660e9b178c000a66258c18700c0b960b0b200708621303c",
+      "value": 2.2252570668859
+    },
+    {
+      "target": "gdp",
+      "period": "2017-01-01",
+      "made_on": "2017-02-10",
+      "context_sha256": "ac0dbd03f1abf326bd3fbda2885e386381f3deae3e75a2c1f104cba14c04d90c",
+      "value": 1.589357767665951
+    },
+    {
+      "target": "gdp",
+      "period": "2017-04-01",
+      "made_on": "2017-05-12",
+      "context_sha256": "f656aec1f7faf4020afe0a4e31c0efcdcc4732560a505878c8426fb2f4adbf35",
+      "value": 2.127174265425085
+    },
+    {
+      "target": "gdp",
+      "period": "2017-07-01",
+      "made_on": "2017-08-11",
+      "context_sha256": "f734f8a15e512e0499745c810c3088e00b5cc6153256626efab2c4c7726f117f",
+      "value": 1.9497075659706917
+    },
+    {
+      "target": "gdp",
+      "period": "2017-10-01",
+      "made_on": "2017-11-13",
+      "context_sha256": "4e27737442bad4be3d8a1c40449f1634ab34b86f11db9fb8f8716726ab884aef",
+      "value": 2.1936204459563338
+    },
+    {
+      "target": "gdp",
+      "period": "2018-01-01",
+      "made_on": "2018-02-09",
+      "context_sha256": "0a632a89bc37db15529720dfd9045065afad0b860a32d5b8e00e3acfeda25147",
+      "value": 2.037940438568208
+    },
+    {
+      "target": "gdp",
+      "period": "2018-04-01",
+      "made_on": "2018-05-11",
+      "context_sha256": "c58a98f1aa5572c06c2ca220858e89297b8af45f75d98020e5983a2266519b38",
+      "value": 2.2916446705628086
+    },
+    {
+      "target": "gdp",
+      "period": "2018-07-01",
+      "made_on": "2018-08-10",
+      "context_sha256": "7b3c927dd9a4d4354c02305975a3357fbd4b6743f35888aa7632473218389634",
+      "value": 2.409242686837407
+    },
+    {
+      "target": "gdp",
+      "period": "2018-10-01",
+      "made_on": "2018-11-13",
+      "context_sha256": "9cdb2b6441510f3439c36eb32c59100a3e1018356b5bbbde584abae7be4fc05e",
+      "value": 2.5171609766575735
+    },
+    {
+      "target": "gdp",
+      "period": "2019-01-01",
+      "made_on": "2019-03-22",
+      "context_sha256": "0fea23d3fa58a2482551ddc88a5075627aaf081e0105db64a9c5a47565f40b5b",
+      "value": 2.6128161780197483
+    },
+    {
+      "target": "gdp",
+      "period": "2019-04-01",
+      "made_on": "2019-05-10",
+      "context_sha256": "c12d8c8a2b185f59f13ae7159a9311b554307908049346537e3420b7c602063c",
+      "value": 2.5417836164762835
+    },
+    {
+      "target": "gdp",
+      "period": "2019-07-01",
+      "made_on": "2019-08-09",
+      "context_sha256": "cf0d36e11174651e06cd73413f524722f8a3d1809b0940da9c20d85d8f596f31",
+      "value": 1.862501738380586
+    },
+    {
+      "target": "gdp",
+      "period": "2019-10-01",
+      "made_on": "2019-11-15",
+      "context_sha256": "2f2b702ebe27cf25f89a4e8594052978ece31892ee641537a1df1c68c5440b78",
+      "value": 1.8339884780581195
+    },
+    {
+      "target": "gdp",
+      "period": "2020-01-01",
+      "made_on": "2020-02-14",
+      "context_sha256": "6e5628e5e710263a8d9b3a9bd47e03e498e3cd2d03d0f437fbf013ab2a6a37f9",
+      "value": 2.422689699217943
+    },
+    {
+      "target": "gdp",
+      "period": "2020-04-01",
+      "made_on": "2020-05-15",
+      "context_sha256": "88df77f8e4cd69cb426485588a6961e09a982223e6783d7fba1885d7783a6f65",
+      "value": -1.8070970988030226
+    },
+    {
+      "target": "gdp",
+      "period": "2020-07-01",
+      "made_on": "2020-08-14",
+      "context_sha256": "2f7cb207c7aa2edbe591cfd6c19aa3e844424706e0a8a72741b041064884bd44",
+      "value": 3.328980170560881
+    },
+    {
+      "target": "gdp",
+      "period": "2020-10-01",
+      "made_on": "2020-11-16",
+      "context_sha256": "be4a6aa216b532a65ad25eab2580ce53f16ddfcec41bf61ca98644fc034961dd",
+      "value": 2.887564086699286
+    },
+    {
+      "target": "gdp",
+      "period": "2021-01-01",
+      "made_on": "2021-02-12",
+      "context_sha256": "6fcaca5096107e0dd00d6ef5a7bfaa8beb9d175a11d9fcebfc3adc427b6807b3",
+      "value": 3.5633661962795617
+    },
+    {
+      "target": "gdp",
+      "period": "2021-04-01",
+      "made_on": "2021-05-14",
+      "context_sha256": "16a57c0c25529a336a169dbcd662c9967653e025b069cb483dd4988199d530b4",
+      "value": 11.396029663963427
+    },
+    {
+      "target": "gdp",
+      "period": "2021-07-01",
+      "made_on": "2021-08-13",
+      "context_sha256": "1bea28e2cf858059c958f729f1ca43c096849f13fe10d63d41b46a2399d7fb9a",
+      "value": 5.624256672333113
+    },
+    {
+      "target": "gdp",
+      "period": "2021-10-01",
+      "made_on": "2021-11-15",
+      "context_sha256": "7de8b75ff39fced3753098a6c5b592ba8dd0e5271210bcf35c6999f08e158248",
+      "value": 3.7976616494717814
+    },
+    {
+      "target": "gdp",
+      "period": "2022-01-01",
+      "made_on": "2022-02-11",
+      "context_sha256": "7191a76c80dda967b75dca4f9ec8f40d79475496e604e751ea3894abb9cc2484",
+      "value": 2.4183869753967437
+    },
+    {
+      "target": "gdp",
+      "period": "2022-04-01",
+      "made_on": "2022-05-13",
+      "context_sha256": "de6e30aa6b4bdd97c882e18b1311f0bd0c12c0d3e949219067263586afb449a0",
+      "value": -2.1544129626636543
+    },
+    {
+      "target": "gdp",
+      "period": "2022-07-01",
+      "made_on": "2022-08-12",
+      "context_sha256": "ab657602ed45ac85830d255e88fd474b00a4cddd5a7b5580bb4e7a16d37c2a83",
+      "value": -2.705058982841362
+    },
+    {
+      "target": "gdp",
+      "period": "2022-10-01",
+      "made_on": "2022-11-14",
+      "context_sha256": "91a3b4e1614615a5b15b0cd5e0f6edaf1523f1b89ae430f5d3e1f8389416620c",
+      "value": 2.310296493146699
+    },
+    {
+      "target": "gdp",
+      "period": "2023-01-01",
+      "made_on": "2023-02-10",
+      "context_sha256": "33345262c6c2be1ad95ca967d8c73ccc8c3849f1aee0263cf4968698b67d54b1",
+      "value": 2.2682633319125256
+    },
+    {
+      "target": "gdp",
+      "period": "2023-04-01",
+      "made_on": "2023-05-12",
+      "context_sha256": "b6692fe8f6257b5063260cc2d7d813c13599a49e9e4e58dd40f15410d6c7203c",
+      "value": 2.285759740013245
+    },
+    {
+      "target": "gdp",
+      "period": "2023-07-01",
+      "made_on": "2023-08-11",
+      "context_sha256": "fd405ed775f9cd16202896ba72df63a78bc56dcc7915da499a6b61728db2bc16",
+      "value": 2.2988817304533176
+    },
+    {
+      "target": "gdp",
+      "period": "2023-10-01",
+      "made_on": "2023-11-13",
+      "context_sha256": "87932853265212ad7571d6dd931e52e6e3e95c30fcd1022c5fe0a404397a6066",
+      "value": 2.3499929024353574
+    },
+    {
+      "target": "gdp",
+      "period": "2024-01-01",
+      "made_on": "2024-02-09",
+      "context_sha256": "b9d00ede6ea9cdc3d68a6435d037a7d6d480d329683b7252e3ddd3a663730d91",
+      "value": 2.3134675851010957
+    },
+    {
+      "target": "gdp",
+      "period": "2024-04-01",
+      "made_on": "2024-05-10",
+      "context_sha256": "bac4939aa8efd5b0fe1a0874590fec9dc469649eb8572816849ca806f61a72d1",
+      "value": 1.371804009801258
+    },
+    {
+      "target": "gdp",
+      "period": "2024-07-01",
+      "made_on": "2024-08-09",
+      "context_sha256": "dd658cd4538b0127d6265f8c4ca263233b8ff99a2057246aebf71a13f5a6a0bf",
+      "value": 1.4663631446704797
+    },
+    {
+      "target": "gdp",
+      "period": "2024-10-01",
+      "made_on": "2024-11-15",
+      "context_sha256": "984e1316870fa0c8d048123f3318a8bfd6905abaa473e56de54debca33f36058",
+      "value": 2.3200847693447786
+    },
+    {
+      "target": "gdp",
+      "period": "2025-01-01",
+      "made_on": "2025-02-14",
+      "context_sha256": "899f2001d0ec9ecfca0e3e225150b69ae11128ebb3473a94efc87ec08141c64f",
+      "value": 5.192396856671128
+    },
+    {
+      "target": "gdp",
+      "period": "2025-04-01",
+      "made_on": "2025-05-16",
+      "context_sha256": "5f1aff1efc7b4ae94fb8bac4cc40297e563a429f279f7046781ac37aeb460aa0",
+      "value": 1.9089629091380476
+    },
+    {
+      "target": "gdp",
+      "period": "2025-07-01",
+      "made_on": "2025-08-15",
+      "context_sha256": "305b49d64f390bc432a96f2796fa185dcc4c47c8e99fc1b2288368b559fc5a5f",
+      "value": 2.2871615401606826
+    },
+    {
+      "target": "gdp",
+      "period": "2025-10-01",
+      "made_on": "2025-11-17",
+      "context_sha256": "214e934f9666a981de0bb63b918073ecf31d32de3e43bcf71d45e6b8dd968fc0",
+      "value": 2.255917469518037
+    },
+    {
+      "target": "gdp",
+      "period": "2026-01-01",
+      "made_on": "2026-03-06",
+      "context_sha256": "bbd1227c7c47dcf6499c2f1c604c3555e21b2367d922c1825a68b5a0047fdd77",
+      "value": 2.6114752368833885
+    },
+    {
+      "target": "gdp",
+      "period": "2026-04-01",
+      "made_on": "2026-05-15",
+      "context_sha256": "23e1be22b92f2cd26cde04a9f19950f31001fd7f1eac407936368ff59f0da333",
+      "value": 3.2651719215110746
+    },
+    {
+      "target": "cpi",
+      "period": "2001-10-01",
+      "made_on": "2001-10-20",
+      "context_sha256": "4d5d0817148798b7e252d23d7f1b645c9a0a7800475245dddfc359927cbb8d77",
+      "value": 0.33686985833843963
+    },
+    {
+      "target": "cpi",
+      "period": "2001-11-01",
+      "made_on": "2001-11-17",
+      "context_sha256": "1e83fb0958840e7b0c6c3149d59efa0764476eb21b71153deff455eb0dfd8c5e",
+      "value": 0.010220580193235624
+    },
+    {
+      "target": "cpi",
+      "period": "2001-12-01",
+      "made_on": "2001-12-15",
+      "context_sha256": "bf3eb7a401fb8a2a997a1e633c104112b69079c8f9e732d22580dc466efa611d",
+      "value": 0.19524240447670105
+    },
+    {
+      "target": "cpi",
+      "period": "2002-01-01",
+      "made_on": "2002-01-17",
+      "context_sha256": "cad88f54383f0f38f3956c3b97ed1a4513ed973a072b0b73d092de0c0b3022f8",
+      "value": 0.047214474505421704
+    },
+    {
+      "target": "cpi",
+      "period": "2002-02-01",
+      "made_on": "2002-02-21",
+      "context_sha256": "d4e323e7ab8488997104c1cc8f67ca59616bd510a778c64b6bff14ef5eba04cb",
+      "value": 0.15824005455491352
+    },
+    {
+      "target": "cpi",
+      "period": "2002-03-01",
+      "made_on": "2002-03-22",
+      "context_sha256": "67264a16e6656a7a0dd846499570d5d69d299cde59618b6050a8766c3b10dca8",
+      "value": 0.22168443449557404
+    },
+    {
+      "target": "cpi",
+      "period": "2002-04-01",
+      "made_on": "2002-04-17",
+      "context_sha256": "53429b34b550aa5c84bdfe172f252529cf2bfe227eafd1c651d9f71c5f0f637d",
+      "value": 0.27007982724417245
+    },
+    {
+      "target": "cpi",
+      "period": "2002-05-01",
+      "made_on": "2002-05-16",
+      "context_sha256": "05124baa36dae1e160a94d834a63ab59610f605ffe570d8b8209c1776cf134bd",
+      "value": 0.2764307671396047
+    },
+    {
+      "target": "cpi",
+      "period": "2002-06-01",
+      "made_on": "2002-06-19",
+      "context_sha256": "f8f93076e967167df02b7e7df530de741f878675ff77821a751271a48c900e82",
+      "value": 0.07473514670233325
+    },
+    {
+      "target": "cpi",
+      "period": "2002-07-01",
+      "made_on": "2002-07-20",
+      "context_sha256": "07a8300a99c58435b3f01d9d3830c2132ef1ced551dc2df98d34db54c9ae87f2",
+      "value": 0.2861135075107585
+    },
+    {
+      "target": "cpi",
+      "period": "2002-08-01",
+      "made_on": "2002-08-17",
+      "context_sha256": "b849ef98bfb9ecdbf37f724961ffc019eff901ef1a28a780c6833678440f3980",
+      "value": 0.25896195752892215
+    },
+    {
+      "target": "cpi",
+      "period": "2002-09-01",
+      "made_on": "2002-09-19",
+      "context_sha256": "30ba57d2457b4fd6a57a388d2fe0c664291b8a758feb2e19f1ac8d9aa3b76fe8",
+      "value": 0.2175130814845199
+    },
+    {
+      "target": "cpi",
+      "period": "2002-10-01",
+      "made_on": "2002-10-19",
+      "context_sha256": "41e2c5fbf95c61a6f8ae0da3da709136302ece5ea46b799dc53ec56264c1affb",
+      "value": 0.03760861926714011
+    },
+    {
+      "target": "cpi",
+      "period": "2002-11-01",
+      "made_on": "2002-11-20",
+      "context_sha256": "feed6be380fee6db6a1bb7d7d80b624a836bc697a53820c29a933f803da749ec",
+      "value": 0.155845562223789
+    },
+    {
+      "target": "cpi",
+      "period": "2002-12-01",
+      "made_on": "2002-12-18",
+      "context_sha256": "5bfbec91516d7258617d8b0b5ea2866987b22b068e35de94ff81a844c6512fb4",
+      "value": 0.1820947460782969
+    },
+    {
+      "target": "cpi",
+      "period": "2003-01-01",
+      "made_on": "2003-01-17",
+      "context_sha256": "73c9def3e73ca56f6adc1ba861328bec453dd1f768c39dbdf1d279cfa7ee4f55",
+      "value": 0.18781510511059532
+    },
+    {
+      "target": "cpi",
+      "period": "2003-02-01",
+      "made_on": "2003-02-22",
+      "context_sha256": "2c79217e62689c42cf6e69a283314252c7a1f67f9d1061491adcb93e14f8bd5c",
+      "value": 0.1936468163817224
+    },
+    {
+      "target": "cpi",
+      "period": "2003-03-01",
+      "made_on": "2003-03-22",
+      "context_sha256": "9e814cf2f08c51667768ac8fb270e45fc9b16c332242476dae20126e4a8c93f0",
+      "value": -0.04339371439355281
+    },
+    {
+      "target": "cpi",
+      "period": "2003-04-01",
+      "made_on": "2003-04-17",
+      "context_sha256": "61bdd881fb33b753c04748b8a21076b29987d2c777f265b985cff037370499fc",
+      "value": 0.16642032727304834
+    },
+    {
+      "target": "cpi",
+      "period": "2003-05-01",
+      "made_on": "2003-05-17",
+      "context_sha256": "00a9187eaf7f34c8f8b2ac0b79b47a8bd24ca77f6ecdd5773c2df37682f5144e",
+      "value": 0.28880937658284184
+    },
+    {
+      "target": "cpi",
+      "period": "2003-06-01",
+      "made_on": "2003-06-18",
+      "context_sha256": "6fe9e37eb5e3f07adc1cb2e270f44f76f6c90d0fa13d2d42176b6a7382c8b23b",
+      "value": 0.185993337739298
+    },
+    {
+      "target": "cpi",
+      "period": "2003-07-01",
+      "made_on": "2003-07-17",
+      "context_sha256": "a49a505487532c1e6425a5c031f530a46b5b736fea3144f11e053f151f9a2c58",
+      "value": 0.18987382146711107
+    },
+    {
+      "target": "cpi",
+      "period": "2003-08-01",
+      "made_on": "2003-08-16",
+      "context_sha256": "1a049c371312402cf199ad5204f23c482a004e8c521ab3e3628807c52ffa9f95",
+      "value": 0.2276445397660722
+    },
+    {
+      "target": "cpi",
+      "period": "2003-09-01",
+      "made_on": "2003-09-17",
+      "context_sha256": "3cfaed10529710e664434287c4eb3e292b6367bda80fd0645edc099f8e345549",
+      "value": 0.18668721806475916
+    },
+    {
+      "target": "cpi",
+      "period": "2003-10-01",
+      "made_on": "2003-10-17",
+      "context_sha256": "a3cf5a322aafa0c3da28769e13a56dcf08a927a30cfe2bb0c8158cebadc46455",
+      "value": 0.47978963368244454
+    },
+    {
+      "target": "cpi",
+      "period": "2003-11-01",
+      "made_on": "2003-11-19",
+      "context_sha256": "25f5eb2488714cdb338296d6dddf4dd6ddf4b5bc6d24d0e3b1da4b5bf28d1efd",
+      "value": 0.18409631964426884
+    },
+    {
+      "target": "cpi",
+      "period": "2003-12-01",
+      "made_on": "2003-12-17",
+      "context_sha256": "a337c61292d01845c5dc77aa8b72746b9f2cc43caa97dfa475c39249fad6a1ca",
+      "value": 0.23030406926176808
+    },
+    {
+      "target": "cpi",
+      "period": "2004-01-01",
+      "made_on": "2004-01-16",
+      "context_sha256": "00b0d4aba6afee1ab892f63249694f9b775f0ef0a9f7ace28a7a2b3d4baee2da",
+      "value": 0.24941318124335043
+    },
+    {
+      "target": "cpi",
+      "period": "2004-02-01",
+      "made_on": "2004-02-21",
+      "context_sha256": "80ec083dd749bf20d872f2fa6dee417eeae1a54ef381533f973a97a5619fe89b",
+      "value": 0.2843496993079945
+    },
+    {
+      "target": "cpi",
+      "period": "2004-03-01",
+      "made_on": "2004-03-18",
+      "context_sha256": "0949b433b04e97288e10754cc448616ee341174a2e520fefd91235539638d074",
+      "value": 0.11794988712019776
+    },
+    {
+      "target": "cpi",
+      "period": "2004-04-01",
+      "made_on": "2004-04-15",
+      "context_sha256": "99a50046ffc722f7d18a32220ad6a06d2861b1c575f27bcc0868b0bbeb138ff0",
+      "value": 0.18344582086880465
+    },
+    {
+      "target": "cpi",
+      "period": "2004-05-01",
+      "made_on": "2004-05-15",
+      "context_sha256": "9add54cbb81e9334d6e4bd2d4b26886b7ed9220d0a1177cf1096d3e73d971ee3",
+      "value": 0.15273075468426853
+    },
+    {
+      "target": "cpi",
+      "period": "2004-06-01",
+      "made_on": "2004-06-16",
+      "context_sha256": "0e46f9f9e8f46d072d2927ef346fc9b49a4569b7a3f78d3a991685c1424331d5",
+      "value": 0.2547012688834013
+    },
+    {
+      "target": "cpi",
+      "period": "2004-07-01",
+      "made_on": "2004-07-17",
+      "context_sha256": "0a8cd9938cf103af7018d46cb67f484acf990a32be175dfcedaff126f561ea7e",
+      "value": 0.1616423695162842
+    },
+    {
+      "target": "cpi",
+      "period": "2004-08-01",
+      "made_on": "2004-08-18",
+      "context_sha256": "037742ea43536222d4060a11e08cea0296ae7f266af8fc0ae8be43b461cdee46",
+      "value": 0.18863406642895655
+    },
+    {
+      "target": "cpi",
+      "period": "2004-09-01",
+      "made_on": "2004-09-17",
+      "context_sha256": "01c15501a139143f96c2190423b1daa78e813d1805188cecff3736ac261757f0",
+      "value": 0.19248548108009278
+    },
+    {
+      "target": "cpi",
+      "period": "2004-10-01",
+      "made_on": "2004-10-20",
+      "context_sha256": "ada7accebaa2326e7dfe8dc6d54f19b834e612f6985e59b20334a7fac00fe988",
+      "value": 0.17368965916290247
+    },
+    {
+      "target": "cpi",
+      "period": "2004-11-01",
+      "made_on": "2004-11-18",
+      "context_sha256": "44a2da17c46e915c84dfb2147221fd453a66771bfc64fa43178d13c94c963e7a",
+      "value": 0.26365172882987326
+    },
+    {
+      "target": "cpi",
+      "period": "2004-12-01",
+      "made_on": "2004-12-18",
+      "context_sha256": "d233f6c05f1d5979a17a8d66a70368c0905cefd7d64ec3551eab78dd526cf747",
+      "value": 0.14793022828831712
+    },
+    {
+      "target": "cpi",
+      "period": "2005-01-01",
+      "made_on": "2005-01-20",
+      "context_sha256": "49dc6765562a987dcf5e02fc87df21176622dfb84f8fa9935e25a36aac4fa902",
+      "value": 0.2394851285872822
+    },
+    {
+      "target": "cpi",
+      "period": "2005-02-01",
+      "made_on": "2005-02-24",
+      "context_sha256": "4e3357ebefbae5dc00346688e69daef5728b5e748f33ac0c3f16757a8295cbb4",
+      "value": 0.20003933142940414
+    },
+    {
+      "target": "cpi",
+      "period": "2005-03-01",
+      "made_on": "2005-03-24",
+      "context_sha256": "953aaa7b9b6107b33d0c1dd8d44b5fb21bb1c0d9b2db7fe75d8f01273e1e9958",
+      "value": 0.34549623976802857
+    },
+    {
+      "target": "cpi",
+      "period": "2005-04-01",
+      "made_on": "2005-04-21",
+      "context_sha256": "c8c6eb486bf360d709a0941cd2c7ca493e0ef93dad7a29aa9c884ad73fd4e6fc",
+      "value": 0.17702640222144042
+    },
+    {
+      "target": "cpi",
+      "period": "2005-05-01",
+      "made_on": "2005-05-19",
+      "context_sha256": "112323fafa3cbd0b58517718dc22a5b5064a81ffd765849540ec6174e1a318cd",
+      "value": -0.07832225272593202
+    },
+    {
+      "target": "cpi",
+      "period": "2005-06-01",
+      "made_on": "2005-06-16",
+      "context_sha256": "8bc483e0dd9a929e24236abdd78f51dda559b2fd1221ff564132d98346f8c54c",
+      "value": 0.2772850749305139
+    },
+    {
+      "target": "cpi",
+      "period": "2005-07-01",
+      "made_on": "2005-07-15",
+      "context_sha256": "188d445c99a169656d5ab88925ad8f4dc1955581a6be73d434912db0d5055673",
+      "value": 0.25022352854175395
+    },
+    {
+      "target": "cpi",
+      "period": "2005-08-01",
+      "made_on": "2005-08-17",
+      "context_sha256": "2bcc507536e35ad557c4f668b3570f18c953adab9ae35da66e4adfbca0fcd939",
+      "value": 0.36404597819189627
+    },
+    {
+      "target": "cpi",
+      "period": "2005-09-01",
+      "made_on": "2005-09-16",
+      "context_sha256": "0b6887089d50ef335f0da3ddd81c61af33d1b246cb640129f4bda22afe9a68dc",
+      "value": 0.17091387123531757
+    },
+    {
+      "target": "cpi",
+      "period": "2005-10-01",
+      "made_on": "2005-10-15",
+      "context_sha256": "50834cc1aab00882cb0fb85fae6389eee9529f06337e0b9a51cbbac8bc9ca066",
+      "value": -0.01918877528212132
+    },
+    {
+      "target": "cpi",
+      "period": "2005-11-01",
+      "made_on": "2005-11-17",
+      "context_sha256": "cfa1b572394a4ce02d0e2bea7d6c17ad3a08e10db15a81f408020d12ed927d9c",
+      "value": 0.06419256215081923
+    },
+    {
+      "target": "cpi",
+      "period": "2005-12-01",
+      "made_on": "2005-12-16",
+      "context_sha256": "05c7824d58700ff94f092bcce582302b38861c2076a3fdee5f1f0f83dc343941",
+      "value": 0.24902633021022527
+    },
+    {
+      "target": "cpi",
+      "period": "2006-01-01",
+      "made_on": "2006-01-19",
+      "context_sha256": "20c03035d0fd01abb787619facefc35adebf6eff87fec443d4d93133e28c66c0",
+      "value": 0.17216671691053725
+    },
+    {
+      "target": "cpi",
+      "period": "2006-02-01",
+      "made_on": "2006-02-23",
+      "context_sha256": "81c8c26dc83d4ee6a8477890d743bc2534d4c6e95ff541d6e92b89917164e2d5",
+      "value": 0.49607937175865335
+    },
+    {
+      "target": "cpi",
+      "period": "2006-03-01",
+      "made_on": "2006-03-17",
+      "context_sha256": "0b7801a4f12e854b1fa19ae14df5ecab085798ed8d232a0f2343b2a21fe48fed",
+      "value": 0.08205076488165394
+    },
+    {
+      "target": "cpi",
+      "period": "2006-04-01",
+      "made_on": "2006-04-20",
+      "context_sha256": "0f58194fdd42e21470f188572953fc515438815c3cc6d41d72e996e82fbdc987",
+      "value": 0.32459029347161
+    },
+    {
+      "target": "cpi",
+      "period": "2006-05-01",
+      "made_on": "2006-05-18",
+      "context_sha256": "9d3191931a06e3f63ee21a3878ad764c765bcbff96127bda1399ebf50b5af0d4",
+      "value": 0.36790903838856776
+    },
+    {
+      "target": "cpi",
+      "period": "2006-06-01",
+      "made_on": "2006-06-15",
+      "context_sha256": "dfb958c339516fe9ea45cd8b5976a7802a808b40e9cc1401cdf3560a2d5a5049",
+      "value": -0.07922233738954347
+    },
+    {
+      "target": "cpi",
+      "period": "2006-07-01",
+      "made_on": "2006-07-20",
+      "context_sha256": "6ff01467e76b0ed73871b7a9b0c4492076e1f547aa089ab5d0085d02769ae323",
+      "value": 0.19182146566432257
+    },
+    {
+      "target": "cpi",
+      "period": "2006-08-01",
+      "made_on": "2006-08-17",
+      "context_sha256": "0da8ac7f5270e20384dee36beb3940d114dd0d46e986da3c06c5395f17561d83",
+      "value": 0.3341247906850023
+    },
+    {
+      "target": "cpi",
+      "period": "2006-09-01",
+      "made_on": "2006-09-16",
+      "context_sha256": "40401a08e4bf19f00e10e8f6571c67a01c6c9801aa77e0b5827d2239cd417f60",
+      "value": 0.2352133073259755
+    },
+    {
+      "target": "cpi",
+      "period": "2006-10-01",
+      "made_on": "2006-10-19",
+      "context_sha256": "27b280861156ec09203b841c3c7a1dd379d8c7dc0863e2f0ea2fe6e89d62730f",
+      "value": 0.16121780337937813
+    },
+    {
+      "target": "cpi",
+      "period": "2006-11-01",
+      "made_on": "2006-11-17",
+      "context_sha256": "c4129a8fe9316d8f873b3705d554882e8ea71e92c2eec61e798d1b2233f02596",
+      "value": 0.2868580529687497
+    },
+    {
+      "target": "cpi",
+      "period": "2006-12-01",
+      "made_on": "2006-12-16",
+      "context_sha256": "ce113f22f90a07c180684dacee2b8ff20166013790535aff126ddf55ca1a19bf",
+      "value": 0.38972785525515763
+    },
+    {
+      "target": "cpi",
+      "period": "2007-01-01",
+      "made_on": "2007-01-19",
+      "context_sha256": "3216340d3dd6940b03b009274f43b584daf785a60127a63c8c1630c0d463bc41",
+      "value": 0.3129130283005755
+    },
+    {
+      "target": "cpi",
+      "period": "2007-02-01",
+      "made_on": "2007-02-22",
+      "context_sha256": "f0d8b2aec8b29e424399b752e4d5b85f061f73a53f0c57ca43392d66054009bd",
+      "value": 0.15382377365652736
+    },
+    {
+      "target": "cpi",
+      "period": "2007-03-01",
+      "made_on": "2007-03-17",
+      "context_sha256": "c6c98c47418c62cc5929e13b51457d8a7821d90aae9ff95b03c68fed5ac60ae8",
+      "value": 0.3763696929383251
+    },
+    {
+      "target": "cpi",
+      "period": "2007-04-01",
+      "made_on": "2007-04-18",
+      "context_sha256": "f413e1ef09ebe7aca97be1c7283c8e05677dc1b15d8e30d00dbac59615713a98",
+      "value": 0.10800107029035674
+    },
+    {
+      "target": "cpi",
+      "period": "2007-05-01",
+      "made_on": "2007-05-16",
+      "context_sha256": "b2ba2d6d5272f4877780fad71ffaeb13d5654f17dd16ed5aad6da2799a758635",
+      "value": 0.012967309230019727
+    },
+    {
+      "target": "cpi",
+      "period": "2007-06-01",
+      "made_on": "2007-06-16",
+      "context_sha256": "fddff9a88111b75353ffc70ea662004359d2ccd602a30fefba9ceddbd46ceef2",
+      "value": 0.24714765495584012
+    },
+    {
+      "target": "cpi",
+      "period": "2007-07-01",
+      "made_on": "2007-07-19",
+      "context_sha256": "3a52845bdfcfacf8822256df58c6fd430765071e603342a70394b813204f0116",
+      "value": 0.2563993277983592
+    },
+    {
+      "target": "cpi",
+      "period": "2007-08-01",
+      "made_on": "2007-08-16",
+      "context_sha256": "8104b9bf0f7be54968e7c74856224c15391f06479252c8344342bc1318a597a3",
+      "value": 0.26425851318411714
+    },
+    {
+      "target": "cpi",
+      "period": "2007-09-01",
+      "made_on": "2007-09-20",
+      "context_sha256": "fbddeb81e37070a31acd48d41dab3a03da6bcce7d2e1c8182a0b5ca2fddeb301",
+      "value": 0.23622631756663143
+    },
+    {
+      "target": "cpi",
+      "period": "2007-10-01",
+      "made_on": "2007-10-18",
+      "context_sha256": "c20c4138599ace52c0347e36847160143bdde4ea180a91a79408aea3333e528b",
+      "value": 0.3702001825555816
+    },
+    {
+      "target": "cpi",
+      "period": "2007-11-01",
+      "made_on": "2007-11-16",
+      "context_sha256": "6d0b500800269e2253c8813e942540917de164082e5bb8460e26a685c565e7e2",
+      "value": 0.20663571941639342
+    },
+    {
+      "target": "cpi",
+      "period": "2007-12-01",
+      "made_on": "2007-12-15",
+      "context_sha256": "b5538ef1d00b7ee00473fa291807e93ea78694efd0045d12d8b6015415440d26",
+      "value": 0.1724994914836686
+    },
+    {
+      "target": "cpi",
+      "period": "2008-01-01",
+      "made_on": "2008-01-17",
+      "context_sha256": "de74adb66581cbf8dd19b92cb45970b542d138aa7044200e604da7a9864491bb",
+      "value": 0.1721313853247281
+    },
+    {
+      "target": "cpi",
+      "period": "2008-02-01",
+      "made_on": "2008-02-21",
+      "context_sha256": "47c4d0c43728ffd8086784c88067969bff8b9f50418d1fe2cf0a0ce4f77dee62",
+      "value": 0.1872851525311398
+    },
+    {
+      "target": "cpi",
+      "period": "2008-03-01",
+      "made_on": "2008-03-15",
+      "context_sha256": "7640f1a3dbd55316720e65366ddbd4349ab11840945ea0e2a049893ff9fd4ecd",
+      "value": 0.13625715011046352
+    },
+    {
+      "target": "cpi",
+      "period": "2008-04-01",
+      "made_on": "2008-04-17",
+      "context_sha256": "6c9fcf6f77ea0569fde56632707d265de0dc65190b616d8ac08f254e9b73da0c",
+      "value": 0.2302366491008863
+    },
+    {
+      "target": "cpi",
+      "period": "2008-05-01",
+      "made_on": "2008-05-15",
+      "context_sha256": "f1088f3bbb01ddbe0d4d5eea94d7e3386751ef841dc9613ab58bfe762cf7a8d3",
+      "value": 0.2661754277624638
+    },
+    {
+      "target": "cpi",
+      "period": "2008-06-01",
+      "made_on": "2008-06-14",
+      "context_sha256": "3f7b99e1462d9f50c3bcec7a752599a61f59fb06f83192ffe020e1b431569ab0",
+      "value": 0.11662272532254539
+    },
+    {
+      "target": "cpi",
+      "period": "2008-07-01",
+      "made_on": "2008-07-17",
+      "context_sha256": "334ee75e4b7c4c79ca4f1ecd0f193046616a1f9a9c20943bac56b305371c51df",
+      "value": 0.26439906462922735
+    },
+    {
+      "target": "cpi",
+      "period": "2008-08-01",
+      "made_on": "2008-08-15",
+      "context_sha256": "b813332c922fe926748f4cb1f64725df4797ead24f1ee64cb31e61c48b1b5483",
+      "value": 0.40775495529129563
+    },
+    {
+      "target": "cpi",
+      "period": "2008-09-01",
+      "made_on": "2008-09-17",
+      "context_sha256": "4d813cb8ea82cf1f8d099534614bcc40530ac6c2e0d56daf4238a4a97dff412a",
+      "value": 0.09411303225522977
+    },
+    {
+      "target": "cpi",
+      "period": "2008-10-01",
+      "made_on": "2008-10-17",
+      "context_sha256": "790119b5191abca12a1a0d5921b9e420eb1b1d86dbf40f4cf1b48dbee3eb4a51",
+      "value": 0.17209660437239127
+    },
+    {
+      "target": "cpi",
+      "period": "2008-11-01",
+      "made_on": "2008-11-20",
+      "context_sha256": "aafb5f17462dc86f07a566f4c517ff8fae4db1e3a36cd0a0a7e076694f979a69",
+      "value": 0.014205054684109139
+    },
+    {
+      "target": "cpi",
+      "period": "2008-12-01",
+      "made_on": "2008-12-17",
+      "context_sha256": "df0138c3d885e29719291eb73d52908cecc107a21da96b62ea4af5c6b223153a",
+      "value": -0.4933135852166228
+    },
+    {
+      "target": "cpi",
+      "period": "2009-01-01",
+      "made_on": "2009-01-17",
+      "context_sha256": "85363657e7d06f63862f01515a2f2de56280ee0151151a08edbaeba8cd90c2ac",
+      "value": -0.35175305031508447
+    },
+    {
+      "target": "cpi",
+      "period": "2009-02-01",
+      "made_on": "2009-02-21",
+      "context_sha256": "9d2f7942ed5f1146b09973e2cbf85faca4cdc94426117a193f195bb1f272fa17",
+      "value": -0.021327296426838616
+    },
+    {
+      "target": "cpi",
+      "period": "2009-03-01",
+      "made_on": "2009-03-19",
+      "context_sha256": "074743b6d6e331b429c2158d18a529373f1f412b3b8702ecdbc0951aca9ed874",
+      "value": 0.039478396566783217
+    },
+    {
+      "target": "cpi",
+      "period": "2009-04-01",
+      "made_on": "2009-04-16",
+      "context_sha256": "66a75f106506f0da63e31abdf497ccebacb31ea15237f1b7431a6b8daaa6742f",
+      "value": -0.07047076953413174
+    },
+    {
+      "target": "cpi",
+      "period": "2009-05-01",
+      "made_on": "2009-05-16",
+      "context_sha256": "d442510f47b778f4a9d34d54339e925b9d7db8c152ace210eee77500dd04c5c2",
+      "value": -0.025595037499502076
+    },
+    {
+      "target": "cpi",
+      "period": "2009-06-01",
+      "made_on": "2009-06-18",
+      "context_sha256": "1c45205d115ab4d67d7deea7ec135cd1e4c42a81a2494ee8ab2b39e7b4be6737",
+      "value": 0.2575787318455897
+    },
+    {
+      "target": "cpi",
+      "period": "2009-07-01",
+      "made_on": "2009-07-16",
+      "context_sha256": "cbfb2c3f8abb9dd0801bff009f488f0bc267bf5b6020c43bf71ca4fd41192234",
+      "value": 0.020918110324246182
+    },
+    {
+      "target": "cpi",
+      "period": "2009-08-01",
+      "made_on": "2009-08-15",
+      "context_sha256": "3d5ba478ae227e566cca2c20201dfed57018fde5f5cc498c9a21ec9bfa28d2e3",
+      "value": -0.010220124399611796
+    },
+    {
+      "target": "cpi",
+      "period": "2009-09-01",
+      "made_on": "2009-09-17",
+      "context_sha256": "15c7f7916f566cb64e44d8a35352e6044e3d3061d8e789e24ae8cb4df0b2d497",
+      "value": 0.2414620605041045
+    },
+    {
+      "target": "cpi",
+      "period": "2009-10-01",
+      "made_on": "2009-10-16",
+      "context_sha256": "da99a4cc61efa7e441a5e488bf4ff88b25b9c932b24ceaa00dfe3efc4d1f6050",
+      "value": 0.11929181017351784
+    },
+    {
+      "target": "cpi",
+      "period": "2009-11-01",
+      "made_on": "2009-11-19",
+      "context_sha256": "5ab255e9bb1065c0e38097a445935292420157ec04817bcf0fddaf6e329d02f0",
+      "value": 0.02156214519676515
+    },
+    {
+      "target": "cpi",
+      "period": "2009-12-01",
+      "made_on": "2009-12-17",
+      "context_sha256": "974201a2665c9269e6c16643a47e2a26e069a78e3d48eb1939d251147043b111",
+      "value": 0.2867895109349746
+    },
+    {
+      "target": "cpi",
+      "period": "2010-01-01",
+      "made_on": "2010-01-16",
+      "context_sha256": "e3f4bc2e7a2b0ef9f207873e51b58e1addb9a38e0c1218e5b981a834c6cd8fbf",
+      "value": 0.24062799449314104
+    },
+    {
+      "target": "cpi",
+      "period": "2010-02-01",
+      "made_on": "2010-02-20",
+      "context_sha256": "f04990892da736d555466f5283a7dab250e310f8da3dc17c451b884ff301f4f2",
+      "value": 0.23701553537379233
+    },
+    {
+      "target": "cpi",
+      "period": "2010-03-01",
+      "made_on": "2010-03-19",
+      "context_sha256": "5d739391f12274a071fcf03cdcbe5be4809690e139c26c8535034a6f2f71b29c",
+      "value": 0.2482456434947178
+    },
+    {
+      "target": "cpi",
+      "period": "2010-04-01",
+      "made_on": "2010-04-15",
+      "context_sha256": "c124dcfe0faf34856f60b2b3d2a57a9e6f5cfcc657e1960ba381fa4d9fd4a45e",
+      "value": 0.29081261378737383
+    },
+    {
+      "target": "cpi",
+      "period": "2010-05-01",
+      "made_on": "2010-05-20",
+      "context_sha256": "56e0f3b50fa3d1675d5c406377124fd5028c7acf8b49ce652fb6968b08eabcc6",
+      "value": 0.33967811089800604
+    },
+    {
+      "target": "cpi",
+      "period": "2010-06-01",
+      "made_on": "2010-06-18",
+      "context_sha256": "ea627888819253c6555da1dc9330bb518e2dbb3e8489f1162aacdf12b0dd4ac0",
+      "value": 0.18088526783875075
+    },
+    {
+      "target": "cpi",
+      "period": "2010-07-01",
+      "made_on": "2010-07-17",
+      "context_sha256": "f2d066358da8c0fd4650550a6050afa8621ada554f78b666ff7219da20036ae0",
+      "value": 0.02952742941458178
+    },
+    {
+      "target": "cpi",
+      "period": "2010-08-01",
+      "made_on": "2010-08-14",
+      "context_sha256": "e5d19b0fd2808687bc6ef39131208c54889165d37cf0cbb65c414cb258dd24e1",
+      "value": 0.3070333179083994
+    },
+    {
+      "target": "cpi",
+      "period": "2010-09-01",
+      "made_on": "2010-09-18",
+      "context_sha256": "f1b88b39bc92c16ab6386ae834032abf2da78000df96eb373a331aebf46154af",
+      "value": 0.26236176301917863
+    },
+    {
+      "target": "cpi",
+      "period": "2010-10-01",
+      "made_on": "2010-10-16",
+      "context_sha256": "083078e4c52edeabc51c5f808145aa7cc2e9b3dcf19367df4f7aa66a859b8d6c",
+      "value": 0.22865505177182952
+    },
+    {
+      "target": "cpi",
+      "period": "2010-11-01",
+      "made_on": "2010-11-18",
+      "context_sha256": "33c690e30867359bb95b8fd91098acf478e1db81b7bb78a53843479fb79d9d35",
+      "value": 0.3667868364311762
+    },
+    {
+      "target": "cpi",
+      "period": "2010-12-01",
+      "made_on": "2010-12-16",
+      "context_sha256": "a247b534de1695945c9f6bf1ed54fbea08bdbbfded2d775fcf8790482accc537",
+      "value": 0.270101217429935
+    },
+    {
+      "target": "cpi",
+      "period": "2011-01-01",
+      "made_on": "2011-01-15",
+      "context_sha256": "3c367a2a88fdc61f1237a6d6960cc15644e2681ff315f46bad766178b514f48f",
+      "value": 0.22093972469303394
+    },
+    {
+      "target": "cpi",
+      "period": "2011-02-01",
+      "made_on": "2011-02-18",
+      "context_sha256": "5aaa57fcbd84b466fdd932a58bdf965eb723afb4c993a876f6ff45850cc49b3d",
+      "value": 0.23726007274004188
+    },
+    {
+      "target": "cpi",
+      "period": "2011-03-01",
+      "made_on": "2011-03-18",
+      "context_sha256": "033973f414a855c7fe49295c92e1ed87df9fc18164bde4ae98f5d0922539b652",
+      "value": 0.25433818089856086
+    },
+    {
+      "target": "cpi",
+      "period": "2011-04-01",
+      "made_on": "2011-04-16",
+      "context_sha256": "ce7d061b2332afa64bdd2c39cd2b94a54ed6f0294b6ba00396d12832a8956686",
+      "value": 0.3138341295236528
+    },
+    {
+      "target": "cpi",
+      "period": "2011-05-01",
+      "made_on": "2011-05-14",
+      "context_sha256": "d4065b2258d6c916f99975d369e3e01cb05d985bd364093ec270e1a2ad817c02",
+      "value": 0.29774819562240756
+    },
+    {
+      "target": "cpi",
+      "period": "2011-06-01",
+      "made_on": "2011-06-16",
+      "context_sha256": "246b6247e69db35895787c7521d269a86275afd64aa268e9446a2627dffbab1f",
+      "value": 0.19706601802908225
+    },
+    {
+      "target": "cpi",
+      "period": "2011-07-01",
+      "made_on": "2011-07-16",
+      "context_sha256": "079244256908273e9e84e425854bd7b8c996c5f05b25fe77d0151372f98308f0",
+      "value": 0.07545157691597569
+    },
+    {
+      "target": "cpi",
+      "period": "2011-08-01",
+      "made_on": "2011-08-19",
+      "context_sha256": "a2c9015642737c7fc8903e8a310af5903d3c8f04c7e2c725bf8e3c4a33e5951c",
+      "value": 0.38049028809264795
+    },
+    {
+      "target": "cpi",
+      "period": "2011-09-01",
+      "made_on": "2011-09-16",
+      "context_sha256": "0b264796bbfc4f4cc0bdac9241d1eefbd557940d0f9ee0ee7c79b30c82443a19",
+      "value": 0.28881089145997124
+    },
+    {
+      "target": "cpi",
+      "period": "2011-10-01",
+      "made_on": "2011-10-20",
+      "context_sha256": "78f09d9d309a7c1068895b1ca8b165606ba1f4cd05a9f00377862491d104f455",
+      "value": 0.1813192195763207
+    },
+    {
+      "target": "cpi",
+      "period": "2011-11-01",
+      "made_on": "2011-11-17",
+      "context_sha256": "69a360162b63f486d1f3c1e37468723ef26f6d64bc565680886f59ddae8cfb70",
+      "value": 0.24082749404894505
+    },
+    {
+      "target": "cpi",
+      "period": "2011-12-01",
+      "made_on": "2011-12-17",
+      "context_sha256": "4f7442ea08fec99d2c90aadc6c129cf76014e7bd8b761e1e912af6e31c17889d",
+      "value": 0.23849031275622293
+    },
+    {
+      "target": "cpi",
+      "period": "2012-01-01",
+      "made_on": "2012-01-20",
+      "context_sha256": "be268581c8338857653deda2100de0f3944eff65afc90d79686f891d1222ac96",
+      "value": 0.32204862275743523
+    },
+    {
+      "target": "cpi",
+      "period": "2012-02-01",
+      "made_on": "2012-02-18",
+      "context_sha256": "99866ffcc7859fe1bcefa1143655deeaada48695e0bb52e5a3511928d86b8eb7",
+      "value": 0.3821156719664069
+    },
+    {
+      "target": "cpi",
+      "period": "2012-03-01",
+      "made_on": "2012-03-17",
+      "context_sha256": "b4fd92b02003add693f4ef3e8d06dd03f995205d74e638d7298624394d57108e",
+      "value": 0.2794707112920925
+    },
+    {
+      "target": "cpi",
+      "period": "2012-04-01",
+      "made_on": "2012-04-14",
+      "context_sha256": "a7fddc3fb517df6f94785390c2faae41ed7a80119cf49d20132633ee3fa95ff1",
+      "value": 0.24429946172385542
+    },
+    {
+      "target": "cpi",
+      "period": "2012-05-01",
+      "made_on": "2012-05-16",
+      "context_sha256": "a1a86d86454f6b01315ec84f6beb4accbc1e47d5439f6525eaff72bba6c9cff2",
+      "value": 0.08093658849561748
+    },
+    {
+      "target": "cpi",
+      "period": "2012-06-01",
+      "made_on": "2012-06-15",
+      "context_sha256": "b1ec618367a6abea7117fadccc41b7e621d65d1c750934ba1f83b32fab7e9512",
+      "value": 0.20004282989269032
+    },
+    {
+      "target": "cpi",
+      "period": "2012-07-01",
+      "made_on": "2012-07-18",
+      "context_sha256": "a64fabc2c5da29ffccac0071d01e06364637dd010d4d81593f7b717fc3fd6f87",
+      "value": 0.0982640120929813
+    },
+    {
+      "target": "cpi",
+      "period": "2012-08-01",
+      "made_on": "2012-08-16",
+      "context_sha256": "b2c6d65553a2d19923641a4b3df228d8e9da5f7ce20fd221673c05ca84fa9c3e",
+      "value": 0.20028549412140403
+    },
+    {
+      "target": "cpi",
+      "period": "2012-09-01",
+      "made_on": "2012-09-15",
+      "context_sha256": "29a7e1b95b8070a63d31229e8f9b359d875832f9d99920bfb2a15fd5660281ea",
+      "value": 0.40041957942568557
+    },
+    {
+      "target": "cpi",
+      "period": "2012-10-01",
+      "made_on": "2012-10-17",
+      "context_sha256": "daa1bebbb39d0809b87a26bbf8d0a3f709cbeb55962b155948b3027a32a47768",
+      "value": 0.15815394053469128
+    },
+    {
+      "target": "cpi",
+      "period": "2012-11-01",
+      "made_on": "2012-11-16",
+      "context_sha256": "8a7900aefbadb086e3bec8521173dd991bf6a35ab5d6539d51b1c05eea27fa27",
+      "value": 0.07204113632179873
+    },
+    {
+      "target": "cpi",
+      "period": "2012-12-01",
+      "made_on": "2012-12-15",
+      "context_sha256": "601222656ad923804c50040fc0f495f039087b37b777f5dffb04574b0408e9be",
+      "value": 0.06148874471602665
+    },
+    {
+      "target": "cpi",
+      "period": "2013-01-01",
+      "made_on": "2013-01-17",
+      "context_sha256": "30c2247be445b699e6fe5ced6bd7d323fb93c9b1c9d3e7f229265a9cbf3c1d9b",
+      "value": 0.35064177416460574
+    },
+    {
+      "target": "cpi",
+      "period": "2013-02-01",
+      "made_on": "2013-02-22",
+      "context_sha256": "888869141866cbef3a490cb267dcdc21e43ab24c81761be2f486f2c6e645a227",
+      "value": 0.25367471504337014
+    },
+    {
+      "target": "cpi",
+      "period": "2013-03-01",
+      "made_on": "2013-03-16",
+      "context_sha256": "05c03b7ee0652650cca288cb296d0642571972798dfa4060ef941457b67b76c9",
+      "value": 0.5245394238010828
+    },
+    {
+      "target": "cpi",
+      "period": "2013-04-01",
+      "made_on": "2013-04-17",
+      "context_sha256": "b68e6d3808a2452311dd39bd5a5dbf5dc536b14bab2097f9ab551f07bdb52639",
+      "value": 0.1282765818689653
+    },
+    {
+      "target": "cpi",
+      "period": "2013-05-01",
+      "made_on": "2013-05-17",
+      "context_sha256": "d15240cff73b7a9c0becb710f996a4ff3c94a2743fd303fa96869c2bc017bd3f",
+      "value": -0.039573158176445904
+    },
+    {
+      "target": "cpi",
+      "period": "2013-06-01",
+      "made_on": "2013-06-19",
+      "context_sha256": "11bf557aea22513edc1f0d8c021750ecadb0427e4ab184c853ec472d79161e5d",
+      "value": 0.29033054756312693
+    },
+    {
+      "target": "cpi",
+      "period": "2013-07-01",
+      "made_on": "2013-07-17",
+      "context_sha256": "935d026a1ca722a60e1af4b7f7c2cc19b78efba97a0f6b24ffce7fd331e0f05c",
+      "value": 0.3279969813917201
+    },
+    {
+      "target": "cpi",
+      "period": "2013-08-01",
+      "made_on": "2013-08-16",
+      "context_sha256": "99a033b1c87c6dc665f220b51eb2876f805a42b66caf18a2a66c10259219d9ab",
+      "value": 0.27966553841235514
+    },
+    {
+      "target": "cpi",
+      "period": "2013-09-01",
+      "made_on": "2013-09-18",
+      "context_sha256": "20eae89ddb73ba60f311414a7f6fe6c10e5c481c41ca8514b08aa31a128d8de8",
+      "value": 0.19698006419016123
+    },
+    {
+      "target": "cpi",
+      "period": "2013-10-01",
+      "made_on": "2013-10-31",
+      "context_sha256": "40361e2812c2bf8847cf4a2cb9dfc1b5468b4528560db0d9ff2e198cac917bd6",
+      "value": 0.2115849981588037
+    },
+    {
+      "target": "cpi",
+      "period": "2013-11-01",
+      "made_on": "2013-11-21",
+      "context_sha256": "d62d0a75ea21ac069251e67de548a6e5fb77081b74436c355286321d1414d4e0",
+      "value": 0.23043489208736165
+    },
+    {
+      "target": "cpi",
+      "period": "2013-12-01",
+      "made_on": "2013-12-18",
+      "context_sha256": "b6a499e6ee66a5845464de3b78abf1ed75b388617de2780f9c2f8514b8cd50f3",
+      "value": 0.15853190675774534
+    },
+    {
+      "target": "cpi",
+      "period": "2014-01-01",
+      "made_on": "2014-01-17",
+      "context_sha256": "8f1bb87f61104652e28addc45861659bbc7a3c329ce071a9d9b7dccd7be1a548",
+      "value": 0.33376815246801605
+    },
+    {
+      "target": "cpi",
+      "period": "2014-02-01",
+      "made_on": "2014-02-21",
+      "context_sha256": "bbd52b2b4355fb9abab59695483fab9c8047dd9f94ec7daa75eac68a1081b606",
+      "value": 0.23020895613044257
+    },
+    {
+      "target": "cpi",
+      "period": "2014-03-01",
+      "made_on": "2014-03-19",
+      "context_sha256": "dbc1571c670f28313155289f2f14f52417d65e0a2697bf37c6c1427d80d4fc8f",
+      "value": 0.2503473934244405
+    },
+    {
+      "target": "cpi",
+      "period": "2014-04-01",
+      "made_on": "2014-04-16",
+      "context_sha256": "a6aee3f15e9b15f17581ee96ba1fa13d573510b3f99b297c7330eb925e327e1f",
+      "value": 0.26815747998655526
+    },
+    {
+      "target": "cpi",
+      "period": "2014-05-01",
+      "made_on": "2014-05-16",
+      "context_sha256": "02b2ba8d293a06955044debc3586bced95b9b51ecda5b6704c3a2de3db79c60d",
+      "value": 0.2513822111758711
+    },
+    {
+      "target": "cpi",
+      "period": "2014-06-01",
+      "made_on": "2014-06-18",
+      "context_sha256": "bccaa4a95099460626ae1c51300306753bbe357628a1ca4a00bf671a6a47b106",
+      "value": 0.28288260252036584
+    },
+    {
+      "target": "cpi",
+      "period": "2014-07-01",
+      "made_on": "2014-07-23",
+      "context_sha256": "2c25a7203cf6bd63c1dfc7c6615a05481487edda4601b1dbd87ccaeec42cb371",
+      "value": 0.26105245638911506
+    },
+    {
+      "target": "cpi",
+      "period": "2014-08-01",
+      "made_on": "2014-08-20",
+      "context_sha256": "7547f88737dab683eb90ac4733c2a97ee82dcf3fafc8317f167dcdb63ceceb81",
+      "value": 0.15509179893038932
+    },
+    {
+      "target": "cpi",
+      "period": "2014-09-01",
+      "made_on": "2014-09-18",
+      "context_sha256": "868502797dec0f0c33aaf7f7e7d3d0f3584d293a32623c7332cf94b9439dfbab",
+      "value": 0.2136352789338954
+    },
+    {
+      "target": "cpi",
+      "period": "2014-10-01",
+      "made_on": "2014-10-23",
+      "context_sha256": "a00cb5c31dfb5160aaa85d8c58d88aaee8ecc7770305a7cf53059c22fb092c36",
+      "value": 0.22432785883739306
+    },
+    {
+      "target": "cpi",
+      "period": "2014-11-01",
+      "made_on": "2014-11-21",
+      "context_sha256": "18ad3a8b7c0c98ba31074d4be543427e50cb2bf77bf1dad9e2c01a327544f353",
+      "value": 0.29694670956324076
+    },
+    {
+      "target": "cpi",
+      "period": "2014-12-01",
+      "made_on": "2014-12-18",
+      "context_sha256": "4d4a32c9bb5719c53a3683a7322c3c009fcd0c701ca4e9edb96a48c95117579c",
+      "value": 0.1892004917938709
+    },
+    {
+      "target": "cpi",
+      "period": "2015-01-01",
+      "made_on": "2015-01-17",
+      "context_sha256": "53bafc8afed7671f56398f3675d79ef97c59e38e7a1847887adc345a9047cd42",
+      "value": 0.08218171962903399
+    },
+    {
+      "target": "cpi",
+      "period": "2015-02-01",
+      "made_on": "2015-02-27",
+      "context_sha256": "f6e5b0350f99baf8f07786e6b7fe6d45fe72aac45446513aef91fc9ba4bd9174",
+      "value": -0.18901659500270412
+    },
+    {
+      "target": "cpi",
+      "period": "2015-03-01",
+      "made_on": "2015-03-25",
+      "context_sha256": "90cfeeeb3e07d2cae9f3512ac1381b3ac29c0e56b659a3e5bff8ce4dd21a87f6",
+      "value": 0.2617231412750452
+    },
+    {
+      "target": "cpi",
+      "period": "2015-04-01",
+      "made_on": "2015-04-18",
+      "context_sha256": "ee7776a32ce16e6d9e17a24288e01bafe391692bc81ae1ef417f589b079737e5",
+      "value": 0.267914139200524
+    },
+    {
+      "target": "cpi",
+      "period": "2015-05-01",
+      "made_on": "2015-05-23",
+      "context_sha256": "11dc1d43ba7408ce5d630a7184559874e8ffd87a43cdcc0aa986d0c07f3dc0e0",
+      "value": 0.13835832827295563
+    },
+    {
+      "target": "cpi",
+      "period": "2015-06-01",
+      "made_on": "2015-06-19",
+      "context_sha256": "7670750dc0fef5aeaff6d8398fb78137e7bea94c5cc4bdec5522afc9ff64b731",
+      "value": 0.2386561138636047
+    },
+    {
+      "target": "cpi",
+      "period": "2015-07-01",
+      "made_on": "2015-07-18",
+      "context_sha256": "67c4c5858f43ec1fcf5b697f1cfb39a9b460542ad4de95b901553f100e9aef70",
+      "value": 0.2789183761044673
+    },
+    {
+      "target": "cpi",
+      "period": "2015-08-01",
+      "made_on": "2015-08-20",
+      "context_sha256": "889143613c595630d59738203e1434a3869505748240b2977cbeda8ed4bb3cdc",
+      "value": 0.17145083781404866
+    },
+    {
+      "target": "cpi",
+      "period": "2015-09-01",
+      "made_on": "2015-09-17",
+      "context_sha256": "38bbfef7a98655ddaadc21657aa6e700b935ce7f923c4d42dc1ce9035051f40f",
+      "value": 0.11176185310242079
+    },
+    {
+      "target": "cpi",
+      "period": "2015-10-01",
+      "made_on": "2015-10-16",
+      "context_sha256": "82d1086be119c56081ec573c0109dbe75760748e8355fb0135fba2e4da13426b",
+      "value": 0.02768429867703657
+    },
+    {
+      "target": "cpi",
+      "period": "2015-11-01",
+      "made_on": "2015-11-18",
+      "context_sha256": "b79dd8d7d1b32ade340334d86cfab08e90d59e7b502c94d5fbe7af37e5ee6f79",
+      "value": 0.2353792248453508
+    },
+    {
+      "target": "cpi",
+      "period": "2015-12-01",
+      "made_on": "2015-12-16",
+      "context_sha256": "213915d385b2e3dbe3e8a315b9d5a083e4ff2cb052fb3b0029fc1cba9a90dcb4",
+      "value": 0.0851327351631518
+    },
+    {
+      "target": "cpi",
+      "period": "2016-01-01",
+      "made_on": "2016-01-21",
+      "context_sha256": "cbe79aa5c5f166b983ef620ae95b012d285b977d49ab386878cd0f1583e3ddfd",
+      "value": 0.04330424154458046
+    },
+    {
+      "target": "cpi",
+      "period": "2016-02-01",
+      "made_on": "2016-02-20",
+      "context_sha256": "38c42650029c07ecf3da6a5c267313a7fe275caff58d8775d503b42409c90090",
+      "value": 0.10751700924453944
+    },
+    {
+      "target": "cpi",
+      "period": "2016-03-01",
+      "made_on": "2016-03-17",
+      "context_sha256": "c2513b0a604953fea3b7abf6d5291193c92f35b15f1109b284fbb0231814f335",
+      "value": 0.01757591548920805
+    },
+    {
+      "target": "cpi",
+      "period": "2016-04-01",
+      "made_on": "2016-04-15",
+      "context_sha256": "d1e2cb0255ac01d76f99150e13dcbaceaa56196aafc5b163f578657a230bf8ea",
+      "value": 0.17523892988952783
+    },
+    {
+      "target": "cpi",
+      "period": "2016-05-01",
+      "made_on": "2016-05-18",
+      "context_sha256": "3f8d7f4565ffe1ea946fd1d4b5d2df267234c275fc9d582015f681fa43df8a51",
+      "value": 0.28089697241108785
+    },
+    {
+      "target": "cpi",
+      "period": "2016-06-01",
+      "made_on": "2016-06-17",
+      "context_sha256": "c2e221685a9de7a147d4120e05f2a1fdcf954bc06cfe4c9b7e2a309cc402d3df",
+      "value": 0.16878687591751998
+    },
+    {
+      "target": "cpi",
+      "period": "2016-07-01",
+      "made_on": "2016-07-16",
+      "context_sha256": "a2a17a13bb403a096ab874ceead07aa065d713453846f931457d4d5e457b193c",
+      "value": 0.24830389040966624
+    },
+    {
+      "target": "cpi",
+      "period": "2016-08-01",
+      "made_on": "2016-08-17",
+      "context_sha256": "024100998adc8e0153e6b8bc1d69dcc725a820eeb29e7922b1b18cc514380764",
+      "value": 0.07457583959957698
+    },
+    {
+      "target": "cpi",
+      "period": "2016-09-01",
+      "made_on": "2016-09-17",
+      "context_sha256": "921130f6b84f2420ee97aa8ece9c230ce2a9dde7b153f4378a3ba29fa7829f08",
+      "value": 0.13149515623213753
+    },
+    {
+      "target": "cpi",
+      "period": "2016-10-01",
+      "made_on": "2016-10-19",
+      "context_sha256": "c68899b202ece140a7e0017323de317c299de998039ebb2724eaf0c665a67099",
+      "value": 0.39002114909124425
+    },
+    {
+      "target": "cpi",
+      "period": "2016-11-01",
+      "made_on": "2016-11-18",
+      "context_sha256": "1e7f05650194b80da5cbb2f1dfe3bd26701544d059fb1e7d2f75f4624d80b841",
+      "value": 0.2480701325524143
+    },
+    {
+      "target": "cpi",
+      "period": "2016-12-01",
+      "made_on": "2016-12-16",
+      "context_sha256": "63079116c13b15f7e29379cddd743d06beaa1ed35e88fa927f2b9da962a28b57",
+      "value": 0.15191017897019973
+    },
+    {
+      "target": "cpi",
+      "period": "2017-01-01",
+      "made_on": "2017-01-19",
+      "context_sha256": "90ac6412c3aa48c34e68ce2c88e734383a9dbbd7e8cf857690281769973c230d",
+      "value": 0.19823371063266143
+    },
+    {
+      "target": "cpi",
+      "period": "2017-02-01",
+      "made_on": "2017-02-16",
+      "context_sha256": "8fca923cdf75676be392d81d0b871743581bb2712e089c2766b2f2d632738286",
+      "value": 0.257037800620331
+    },
+    {
+      "target": "cpi",
+      "period": "2017-03-01",
+      "made_on": "2017-03-16",
+      "context_sha256": "2a308bd3eca1d91289b1d3a777ab39c3779a8d640a5413d2596c846e4c9c470d",
+      "value": 0.028608081618832867
+    },
+    {
+      "target": "cpi",
+      "period": "2017-04-01",
+      "made_on": "2017-04-15",
+      "context_sha256": "c7c82d4302425fc3ed2ba9a54201957b67dc5cfbade4be65d64548c6d28ade81",
+      "value": 0.03489263884424594
+    },
+    {
+      "target": "cpi",
+      "period": "2017-05-01",
+      "made_on": "2017-05-13",
+      "context_sha256": "c78b59770c4770bf2d5c3146d5abb9b7f14eaf1896f0416951c59c15af143827",
+      "value": 0.1726463032033358
+    },
+    {
+      "target": "cpi",
+      "period": "2017-06-01",
+      "made_on": "2017-06-15",
+      "context_sha256": "2d880bd77348f715a9785bb4fb927b5adac171ca9f729902e21e4254a90b0859",
+      "value": 0.25292270092332914
+    },
+    {
+      "target": "cpi",
+      "period": "2017-07-01",
+      "made_on": "2017-07-15",
+      "context_sha256": "013749d25b60224bf92f3d30ec78eb2cad8a932aebf302e56aa609e1404e9d3f",
+      "value": 0.0751101157412496
+    },
+    {
+      "target": "cpi",
+      "period": "2017-08-01",
+      "made_on": "2017-08-12",
+      "context_sha256": "5fd080b4cf52d18cdd80a150b0179db409d4ba8523379fcab0403f8fd8db05b1",
+      "value": 0.23707870786451585
+    },
+    {
+      "target": "cpi",
+      "period": "2017-09-01",
+      "made_on": "2017-09-15",
+      "context_sha256": "5138d6983937e5a8fa93632ed6039c5389212f2960a94e763d4e532d3d2d81cd",
+      "value": 0.17134071573585935
+    },
+    {
+      "target": "cpi",
+      "period": "2017-10-01",
+      "made_on": "2017-10-14",
+      "context_sha256": "a16728f99013b9e35c32d72e4eebce1600786c558b8d815791df9f032f1f7b2b",
+      "value": 0.23776868667928736
+    },
+    {
+      "target": "cpi",
+      "period": "2017-11-01",
+      "made_on": "2017-11-16",
+      "context_sha256": "272a75ab2200c9bcf0073b9fb5049098c601782304bc11a77e1f94c84ba3befa",
+      "value": 0.08958156025553343
+    },
+    {
+      "target": "cpi",
+      "period": "2017-12-01",
+      "made_on": "2017-12-14",
+      "context_sha256": "3cfb95ca191822da36f929e40b089c27b7b50e6ef158a4607e10fe450d33924f",
+      "value": 0.25182890675178077
+    },
+    {
+      "target": "cpi",
+      "period": "2018-01-01",
+      "made_on": "2018-01-13",
+      "context_sha256": "a73c0bffdb14e426418c0d08b43d76aafbd391e46410bf753a17d40701590e98",
+      "value": 0.14162000494865587
+    },
+    {
+      "target": "cpi",
+      "period": "2018-02-01",
+      "made_on": "2018-02-15",
+      "context_sha256": "3ba63100a06418b94bd399295f5df42b8fd23e11dae7716dee8febc1d07a16ea",
+      "value": 0.3912656886425684
+    },
+    {
+      "target": "cpi",
+      "period": "2018-03-01",
+      "made_on": "2018-03-14",
+      "context_sha256": "562fb9311a958ba2fa4d6a09a47fb999af0ccd17430ab586c516b7d4475c08ef",
+      "value": 0.18968322405271854
+    },
+    {
+      "target": "cpi",
+      "period": "2018-04-01",
+      "made_on": "2018-04-12",
+      "context_sha256": "2087a902f1f33a92925a523c174e3c32c9f0232c4dfd33f4ff85257e874724c9",
+      "value": 0.04699742508540462
+    },
+    {
+      "target": "cpi",
+      "period": "2018-05-01",
+      "made_on": "2018-05-11",
+      "context_sha256": "978d5dcbed687b07524b3909aa3c84e5db05fe66609e0ff886733c0b650d36a3",
+      "value": 0.3055113554885368
+    },
+    {
+      "target": "cpi",
+      "period": "2018-06-01",
+      "made_on": "2018-06-13",
+      "context_sha256": "6f0cde4a092acb8429c743f863e1387927620face74226fa924c8a3a6857bba6",
+      "value": 0.20535679362705492
+    },
+    {
+      "target": "cpi",
+      "period": "2018-07-01",
+      "made_on": "2018-07-13",
+      "context_sha256": "91e39d0653a1d6db9e849d118080d4c307e44478fd3cc1da32f7d9a365e0d82f",
+      "value": 0.2672564821485935
+    },
+    {
+      "target": "cpi",
+      "period": "2018-08-01",
+      "made_on": "2018-08-11",
+      "context_sha256": "fc447a2135722dad01c3fbee6fe04a22d35792c7b9b6b34b3aaea7eb6343a576",
+      "value": 0.3090532575908689
+    },
+    {
+      "target": "cpi",
+      "period": "2018-09-01",
+      "made_on": "2018-09-14",
+      "context_sha256": "c65f25497140786038fd63de0e67a170451a74e6e30a4cc09e0107cc003c2340",
+      "value": 0.22180467258330636
+    },
+    {
+      "target": "cpi",
+      "period": "2018-10-01",
+      "made_on": "2018-10-12",
+      "context_sha256": "977ee851c74d5786924438f3c536c8bdc596ea9fe6d7999a8e15e32b9581afc3",
+      "value": 0.20527969298864668
+    },
+    {
+      "target": "cpi",
+      "period": "2018-11-01",
+      "made_on": "2018-11-15",
+      "context_sha256": "ed8e3bce5ddb7b132d157cbd3a50a9b4545eaea368da0d18b142186c0ff3cefb",
+      "value": 0.19529922486566573
+    },
+    {
+      "target": "cpi",
+      "period": "2018-12-01",
+      "made_on": "2018-12-13",
+      "context_sha256": "70f80fae73263a6b83995fa2de466d9431f320f07e6149f345fd5d81bc16e83b",
+      "value": 0.13126278359257185
+    },
+    {
+      "target": "cpi",
+      "period": "2019-01-01",
+      "made_on": "2019-01-12",
+      "context_sha256": "fa9b2d281913c03fce4e33e8f9cd925fc0ff2f40475f1583a8a969715a536788",
+      "value": 0.12455585257142483
+    },
+    {
+      "target": "cpi",
+      "period": "2019-02-01",
+      "made_on": "2019-02-14",
+      "context_sha256": "794b7ced102a4f603a0fb7f6c9dfee294ad236603ccc92050508b0734b88bbd4",
+      "value": 0.09781484760525211
+    },
+    {
+      "target": "cpi",
+      "period": "2019-03-01",
+      "made_on": "2019-03-13",
+      "context_sha256": "3c3fdd03ab03d357fb79360f6881c207a939b3b4c5c1c2b8022766204aed5c18",
+      "value": 0.2551918309316675
+    },
+    {
+      "target": "cpi",
+      "period": "2019-04-01",
+      "made_on": "2019-04-11",
+      "context_sha256": "7bb02ccea970a7f424e449b825a8ede4f67d725ea2bed9d3fb47ae8a96f51328",
+      "value": 0.4577983433062617
+    },
+    {
+      "target": "cpi",
+      "period": "2019-05-01",
+      "made_on": "2019-05-11",
+      "context_sha256": "5076c6ef2e5a22933730a5abd2bd01ade692ce96341b8edf48b7b0c3a0968a7a",
+      "value": 0.14185809475799654
+    },
+    {
+      "target": "cpi",
+      "period": "2019-06-01",
+      "made_on": "2019-06-13",
+      "context_sha256": "c7ad0a6918c09f3dd54f9c9e520efb8bb325db0f21b29f4e017355d873c7c202",
+      "value": 0.13700441136569919
+    },
+    {
+      "target": "cpi",
+      "period": "2019-07-01",
+      "made_on": "2019-07-12",
+      "context_sha256": "641a7325b43caaf4fd7c1615f7f4ea7ba881ecdb0adcfd8827a0e88d4b1f894e",
+      "value": 0.18240004165159682
+    },
+    {
+      "target": "cpi",
+      "period": "2019-08-01",
+      "made_on": "2019-08-14",
+      "context_sha256": "aafe2c8a112742a9e58fba2f598963e1d329aad16cb1805ba4d30322052f44ae",
+      "value": 0.2856420555617068
+    },
+    {
+      "target": "cpi",
+      "period": "2019-09-01",
+      "made_on": "2019-09-13",
+      "context_sha256": "d7496cbc630a29b0d35ec91287728d168593bd29e29128976ecec7d6bb7e7faa",
+      "value": 0.16472984422616566
+    },
+    {
+      "target": "cpi",
+      "period": "2019-10-01",
+      "made_on": "2019-10-11",
+      "context_sha256": "4775cbd3d86fc214606b62e80c223ecfe5d1819ba8a34493bb1e9ffaa576858e",
+      "value": 0.11563824011373766
+    },
+    {
+      "target": "cpi",
+      "period": "2019-11-01",
+      "made_on": "2019-11-14",
+      "context_sha256": "7345896824d4962b61476f88ee405143cdb8f22cafd238b275e0354f241f4d5c",
+      "value": 0.32396406477036827
+    },
+    {
+      "target": "cpi",
+      "period": "2019-12-01",
+      "made_on": "2019-12-12",
+      "context_sha256": "5a4e8b604ed5180bd9c7ce599793353097811623d1b9623b07761cb5cc50893d",
+      "value": 0.24496400474680444
+    },
+    {
+      "target": "cpi",
+      "period": "2020-01-01",
+      "made_on": "2020-01-15",
+      "context_sha256": "ec21d91056702f118ea4803d96397998deceaae5efe2e2ee35488eff7b627f90",
+      "value": 0.08792230720722559
+    },
+    {
+      "target": "cpi",
+      "period": "2020-02-01",
+      "made_on": "2020-02-14",
+      "context_sha256": "5b48b74950ee8f4016687b2b503b25d7459ea3c1f4b519f3d6304e2bc3845e3b",
+      "value": 0.18424510381205136
+    },
+    {
+      "target": "cpi",
+      "period": "2020-03-01",
+      "made_on": "2020-03-12",
+      "context_sha256": "e05c2ad0ad86f0e575e09037ded70e5b7103c4d2edd408e2224eebc174e143cd",
+      "value": 0.12371880254085556
+    },
+    {
+      "target": "cpi",
+      "period": "2020-04-01",
+      "made_on": "2020-04-11",
+      "context_sha256": "5d1a38bef07f5ea065cad95e336b32ac810d27c3cdd0eddee737a9d463308205",
+      "value": -0.053725515284883014
+    },
+    {
+      "target": "cpi",
+      "period": "2020-05-01",
+      "made_on": "2020-05-13",
+      "context_sha256": "a447b686524e5029e24da2c416e838418647619d205cd3cb92116a8dda4a5082",
+      "value": -0.38351603735367745
+    },
+    {
+      "target": "cpi",
+      "period": "2020-06-01",
+      "made_on": "2020-06-11",
+      "context_sha256": "3fa77c87757d9166cb4d41f2c1c08b85ed4a96021103077e780d8e583d5eee66",
+      "value": 0.09334835247665962
+    },
+    {
+      "target": "cpi",
+      "period": "2020-07-01",
+      "made_on": "2020-07-15",
+      "context_sha256": "b6375fd92bf381df5658701489519170c4292d3777d8e2e615394dc12de586cd",
+      "value": 0.19470780932394702
+    },
+    {
+      "target": "cpi",
+      "period": "2020-08-01",
+      "made_on": "2020-08-13",
+      "context_sha256": "56517a4c562bbbfaea1d3f3e968f063e1e807e34315b06bbb8cb8e17fb221394",
+      "value": 0.25914942905211735
+    },
+    {
+      "target": "cpi",
+      "period": "2020-09-01",
+      "made_on": "2020-09-12",
+      "context_sha256": "80f59252de3b215b0769740925a7f670b029c66c59cf6f4b9fbbad0b8ddf4b9e",
+      "value": 0.33908585901709215
+    },
+    {
+      "target": "cpi",
+      "period": "2020-10-01",
+      "made_on": "2020-10-14",
+      "context_sha256": "46f88964f105be9f4fcbcb7edddbf9bb25d198f37a691263b306bb667e7ef6a0",
+      "value": 0.21846361993046118
+    },
+    {
+      "target": "cpi",
+      "period": "2020-11-01",
+      "made_on": "2020-11-13",
+      "context_sha256": "8b2de02a24abb90f0a9c39a4eb211dfca3fe9f595f094a64f58bc9eb2e201f76",
+      "value": 0.20055204788169664
+    },
+    {
+      "target": "cpi",
+      "period": "2020-12-01",
+      "made_on": "2020-12-11",
+      "context_sha256": "c7f8313a135c39b36b3628fd0be07b76c6ee1e98ef110a128ec00ca26f796b24",
+      "value": 0.1492891703181321
+    },
+    {
+      "target": "cpi",
+      "period": "2021-01-01",
+      "made_on": "2021-01-14",
+      "context_sha256": "2a6d5089b932011742acb3764ecf757111aa718f9bf163b884cb09d6de475d4b",
+      "value": 0.29682645442735556
+    },
+    {
+      "target": "cpi",
+      "period": "2021-02-01",
+      "made_on": "2021-02-11",
+      "context_sha256": "2551757c4860a079f0f0019cb8f60cdfae19eb8a6f331a56ba5dc15adc4f62bf",
+      "value": 0.2663368461466401
+    },
+    {
+      "target": "cpi",
+      "period": "2021-03-01",
+      "made_on": "2021-03-11",
+      "context_sha256": "0cfd09ca7e724b846e01ecc63c06a58e278eef4fb344f0b6473b3ecd2ed2822d",
+      "value": 0.1991993552960375
+    },
+    {
+      "target": "cpi",
+      "period": "2021-04-01",
+      "made_on": "2021-04-14",
+      "context_sha256": "f02fa115e3f23803d639d455856cc68ff2e24467f0c7e1a2ba5bd096d63e9e54",
+      "value": 0.27709816932885545
+    },
+    {
+      "target": "cpi",
+      "period": "2021-05-01",
+      "made_on": "2021-05-13",
+      "context_sha256": "58c889c30aced12ff998282895ec21559d115b5d338ea7525e87049683dc1c26",
+      "value": 0.18764925360630355
+    },
+    {
+      "target": "cpi",
+      "period": "2021-06-01",
+      "made_on": "2021-06-11",
+      "context_sha256": "862559e7401d5c2e3d479b047abded7e6f0ebb9aa4a5741345bffa77c5212dfc",
+      "value": 0.2702389172757336
+    },
+    {
+      "target": "cpi",
+      "period": "2021-07-01",
+      "made_on": "2021-07-14",
+      "context_sha256": "7503de7949802ca491db31acd5d1331feae17cdf8150b73fa3b41c684134c9a2",
+      "value": 0.27206307388482814
+    },
+    {
+      "target": "cpi",
+      "period": "2021-08-01",
+      "made_on": "2021-08-12",
+      "context_sha256": "ed98816d01bdbe39bd9906199ab7852de406ce5655090db5984c17089a209bc8",
+      "value": 0.2134426850583241
+    },
+    {
+      "target": "cpi",
+      "period": "2021-09-01",
+      "made_on": "2021-09-15",
+      "context_sha256": "360d575731a590bba014cfa18d72fabf9b28f42c05d590ab5831b5750404c385",
+      "value": 0.18691276822276073
+    },
+    {
+      "target": "cpi",
+      "period": "2021-10-01",
+      "made_on": "2021-10-14",
+      "context_sha256": "1b9404877a4fca129d95483719d2dce9832f323dd8fba21e2c2b299ffae5a6a3",
+      "value": 0.1950212625951066
+    },
+    {
+      "target": "cpi",
+      "period": "2021-11-01",
+      "made_on": "2021-11-11",
+      "context_sha256": "4bb449c481ffc2b2d08803f772517aff63ebcac0a90e990868112911be7a8727",
+      "value": 0.271763173345897
+    },
+    {
+      "target": "cpi",
+      "period": "2021-12-01",
+      "made_on": "2021-12-11",
+      "context_sha256": "dd54a028557df5cbe0dc331501e8125d863e9ced929e31cf86db5eb5b5c04aad",
+      "value": 0.3604197866518061
+    },
+    {
+      "target": "cpi",
+      "period": "2022-01-01",
+      "made_on": "2022-01-13",
+      "context_sha256": "87a58fe2fb220e9dc6942730973e2ddee5955d5f0577abb2faf2e6c7f9926ee5",
+      "value": 0.22000278553687574
+    },
+    {
+      "target": "cpi",
+      "period": "2022-02-01",
+      "made_on": "2022-02-11",
+      "context_sha256": "dac8798978ee8b6e031a20043571426d053ff57c3bf390f53f71acc1ba775622",
+      "value": 0.40715554368238815
+    },
+    {
+      "target": "cpi",
+      "period": "2022-03-01",
+      "made_on": "2022-03-11",
+      "context_sha256": "1d0663752a99aaf4eb4e7f474917653ed525fbf5d4b837d882c0f7cbef1f66c8",
+      "value": 0.3829931408769482
+    },
+    {
+      "target": "cpi",
+      "period": "2022-04-01",
+      "made_on": "2022-04-13",
+      "context_sha256": "6eb80cebe98f482a41b241fc0f4a9082b5e954ffd38fcd9e01394240782a5275",
+      "value": 0.3342044692275414
+    },
+    {
+      "target": "cpi",
+      "period": "2022-05-01",
+      "made_on": "2022-05-12",
+      "context_sha256": "8dbad2c1db1498a97dc6c588a539144fd7b17ee084c7ea4fe7ca07092962e9e4",
+      "value": 0.10361733351544578
+    },
+    {
+      "target": "cpi",
+      "period": "2022-06-01",
+      "made_on": "2022-06-11",
+      "context_sha256": "5290a8022cd34611d414ab98239caf87e46d7c6723da6a7ec31dc382b3504eb9",
+      "value": 0.4940054464100007
+    },
+    {
+      "target": "cpi",
+      "period": "2022-07-01",
+      "made_on": "2022-07-14",
+      "context_sha256": "f79b9e96cfa4b3f9ed0ed687d7a6064a4af6f110249cb95c3b8417fbd1fce591",
+      "value": 0.24928921273190185
+    },
+    {
+      "target": "cpi",
+      "period": "2022-08-01",
+      "made_on": "2022-08-11",
+      "context_sha256": "a3368874fcaeda17b701b8f0b79de66aa675dd471f5d1a7a42e2c0946f13756b",
+      "value": 0.09098233388378928
+    },
+    {
+      "target": "cpi",
+      "period": "2022-09-01",
+      "made_on": "2022-09-14",
+      "context_sha256": "8e472fb52ff3097fc725585488722d1d1cb8c9921c16f679623c22a45c710c5e",
+      "value": 0.3361524425343792
+    },
+    {
+      "target": "cpi",
+      "period": "2022-10-01",
+      "made_on": "2022-10-14",
+      "context_sha256": "e6a4c4af59dbde74409483759206fdbf8a4a8862e9e0184716d8d2027f97c9eb",
+      "value": 0.24245748195537567
+    },
+    {
+      "target": "cpi",
+      "period": "2022-11-01",
+      "made_on": "2022-11-11",
+      "context_sha256": "a2b3097d23a6d72d5fbed888179523c86b56e40f355bb0201895e813fceefac3",
+      "value": 0.3045220360220492
+    },
+    {
+      "target": "cpi",
+      "period": "2022-12-01",
+      "made_on": "2022-12-14",
+      "context_sha256": "26a937a6b9f6e39ffd72c3041ade6a401297a43d37dfffa7d1b5ccdf8203ed21",
+      "value": 0.07541790562790206
+    },
+    {
+      "target": "cpi",
+      "period": "2023-01-01",
+      "made_on": "2023-01-13",
+      "context_sha256": "16dcd9d4f03ad389d9b58b3b8ef41c5b34fa87e925f237a9035746e364025de3",
+      "value": 0.08120568004043188
+    },
+    {
+      "target": "cpi",
+      "period": "2023-02-01",
+      "made_on": "2023-02-15",
+      "context_sha256": "a7859008b2c2b0a8f853e85154197ad14eb67f0693e6c2d51c561f4547be49c1",
+      "value": 0.32592199865042176
+    },
+    {
+      "target": "cpi",
+      "period": "2023-03-01",
+      "made_on": "2023-03-15",
+      "context_sha256": "e5d01e434d3180a304fa80ff002a2cbf8c7ec9b6701a98e00c970de8bb63f192",
+      "value": 0.3869231480717253
+    },
+    {
+      "target": "cpi",
+      "period": "2023-04-01",
+      "made_on": "2023-04-13",
+      "context_sha256": "94e709c3402e95adde242d3cfec907c0591ef964cad75ec20140c1b495da86ea",
+      "value": 0.16021526422924295
+    },
+    {
+      "target": "cpi",
+      "period": "2023-05-01",
+      "made_on": "2023-05-11",
+      "context_sha256": "d37ccc31906277e4bdba99e77e9e3440c408ffe58ada34bb272e6f9824b2a2e5",
+      "value": 0.30587349610650566
+    },
+    {
+      "target": "cpi",
+      "period": "2023-06-01",
+      "made_on": "2023-06-14",
+      "context_sha256": "815916859cb4923bd325436817aa91a8fa92d963614e8235ee19fe7e236e89af",
+      "value": 0.10564587042537772
+    },
+    {
+      "target": "cpi",
+      "period": "2023-07-01",
+      "made_on": "2023-07-13",
+      "context_sha256": "bfd4e8d5c2dcab9eb48eb89f2c471b8c3cd7e88e6387a0e0e4060d049a1f78f3",
+      "value": 0.16729420343425025
+    },
+    {
+      "target": "cpi",
+      "period": "2023-08-01",
+      "made_on": "2023-08-11",
+      "context_sha256": "6af300ce79255b1998ce33666c0ec9b36087e056b301c27b0cac758f1f21c36d",
+      "value": 0.20173139509782773
+    },
+    {
+      "target": "cpi",
+      "period": "2023-09-01",
+      "made_on": "2023-09-14",
+      "context_sha256": "898597f85593da87fadd7407f89fa5d833fb951006504602fbf5ed2f444c9ec3",
+      "value": 0.37454537139222355
+    },
+    {
+      "target": "cpi",
+      "period": "2023-10-01",
+      "made_on": "2023-10-13",
+      "context_sha256": "7ee01c1a2ae33cd16b0a6edea3e31fb271e31e9fd5d1964b0e80a604838ddbdc",
+      "value": 0.22653419587131526
+    },
+    {
+      "target": "cpi",
+      "period": "2023-11-01",
+      "made_on": "2023-11-15",
+      "context_sha256": "0715c4f4b8d57b913e068ce02700f7f8c0def6bd8bc132108114fd69f89c0ccb",
+      "value": 0.07243934841192765
+    },
+    {
+      "target": "cpi",
+      "period": "2023-12-01",
+      "made_on": "2023-12-13",
+      "context_sha256": "1466851545ea7d7ef9f35671320d5f48784eb3fb995ae50fd6ac5481a9a6a4d5",
+      "value": 0.23289074134615964
+    },
+    {
+      "target": "cpi",
+      "period": "2024-01-01",
+      "made_on": "2024-01-12",
+      "context_sha256": "6855a78a7ced3be12fc73d0950a76211f10ab34f9270997f7139f6a37746f852",
+      "value": 0.24442564266431138
+    },
+    {
+      "target": "cpi",
+      "period": "2024-02-01",
+      "made_on": "2024-02-14",
+      "context_sha256": "f13a3556b153439144caad12a622c574bd7ac630a513479f5cdd8a35269a47bb",
+      "value": 0.16686946470563652
+    },
+    {
+      "target": "cpi",
+      "period": "2024-03-01",
+      "made_on": "2024-03-13",
+      "context_sha256": "2780a479bf9ada83b453ea0ac4da0a3dde861c490266bea713554741fc4738f6",
+      "value": 0.330225932697348
+    },
+    {
+      "target": "cpi",
+      "period": "2024-04-01",
+      "made_on": "2024-04-11",
+      "context_sha256": "520cdf880551b3d4111c1da50f9c1f250bf13c02db4e7ebb4e05477281f00b33",
+      "value": 0.21710644299383788
+    },
+    {
+      "target": "cpi",
+      "period": "2024-05-01",
+      "made_on": "2024-05-16",
+      "context_sha256": "39b43b8498b73f7351d8413d1b2400b75eb1337e3bf63d8b119a809fa7168302",
+      "value": 0.18327390272074534
+    },
+    {
+      "target": "cpi",
+      "period": "2024-06-01",
+      "made_on": "2024-06-13",
+      "context_sha256": "63d7bef00aa751735b256a78721c4951ae2dc4cb67475a9e44852da07efca3f8",
+      "value": 0.09163236889370711
+    },
+    {
+      "target": "cpi",
+      "period": "2024-07-01",
+      "made_on": "2024-07-12",
+      "context_sha256": "b10d1f6512455e280a53d544bc262fdc3826ddc2f41a0cd9f483042c92bd3911",
+      "value": 0.1129633008302411
+    },
+    {
+      "target": "cpi",
+      "period": "2024-08-01",
+      "made_on": "2024-08-15",
+      "context_sha256": "ff1d402d8a820145d542668dc3fdc71287e3f23b93644a09771a054f87a4b495",
+      "value": 0.27773074984294804
+    },
+    {
+      "target": "cpi",
+      "period": "2024-09-01",
+      "made_on": "2024-09-12",
+      "context_sha256": "15ddbd69671dd8bd1cf3137796c66ff8229c6b6dcd7bb3ccd8f27fc94456bc4f",
+      "value": 0.24375658085455656
+    },
+    {
+      "target": "cpi",
+      "period": "2024-10-01",
+      "made_on": "2024-10-11",
+      "context_sha256": "e61851c43799b1199f1e76e466f2f3f447ff4fd4099c853bbc984ec063985892",
+      "value": 0.186630037591203
+    },
+    {
+      "target": "cpi",
+      "period": "2024-11-01",
+      "made_on": "2024-11-14",
+      "context_sha256": "b943ac6e04828ac31dc283f6831c1d110d27d0271f30545e0efd88516e38f7c3",
+      "value": 0.1962425285515428
+    },
+    {
+      "target": "cpi",
+      "period": "2024-12-01",
+      "made_on": "2024-12-12",
+      "context_sha256": "27dbe9f9820a3d685e777cd02c712e5f323046ae1e7269aacf7fb0891821171d",
+      "value": 0.18105928145789102
+    },
+    {
+      "target": "cpi",
+      "period": "2025-01-01",
+      "made_on": "2025-01-16",
+      "context_sha256": "6706afcbfd76d000300cdfbd8b595948f494be644b5c11801592098c8e254ba1",
+      "value": 0.23334631037254797
+    },
+    {
+      "target": "cpi",
+      "period": "2025-02-01",
+      "made_on": "2025-02-13",
+      "context_sha256": "72d5f815bad3a4363c896bec8d8f3efbb406bcc2ef04bc8643d591f5f2865408",
+      "value": 0.3457020872770951
+    },
+    {
+      "target": "cpi",
+      "period": "2025-03-01",
+      "made_on": "2025-03-13",
+      "context_sha256": "91171c57f9f1108ce62e6bad0acfef80f3b49fa1e80766b3a6643865476ee461",
+      "value": 0.1735630146106622
+    },
+    {
+      "target": "cpi",
+      "period": "2025-04-01",
+      "made_on": "2025-04-11",
+      "context_sha256": "c0b1a405ae37875a9564c66d0f2e38c70197c55545b0830c5c155c3865427050",
+      "value": 0.15996932236645228
+    },
+    {
+      "target": "cpi",
+      "period": "2025-05-01",
+      "made_on": "2025-05-14",
+      "context_sha256": "592371215373654f9aefd8db876b07b8379627c375c3502f992ece525581d571",
+      "value": 0.3076266583054103
+    },
+    {
+      "target": "cpi",
+      "period": "2025-06-01",
+      "made_on": "2025-06-12",
+      "context_sha256": "7a5fb83c4d459f4a50cb664c9c4ee8e401563addd930b146c9b352d149671b10",
+      "value": 0.21064327708430464
+    },
+    {
+      "target": "cpi",
+      "period": "2025-07-01",
+      "made_on": "2025-07-16",
+      "context_sha256": "346cfc2797be48e59ed4d9f123f8c07b8da49525ed06e8a0fc436920fe1597a1",
+      "value": 0.14338110550393218
+    },
+    {
+      "target": "cpi",
+      "period": "2025-08-01",
+      "made_on": "2025-08-13",
+      "context_sha256": "1556c15bf108ce22148a6284691b225c6a0db08f3391752b9529cdc95128f793",
+      "value": 0.1364667475182035
+    },
+    {
+      "target": "cpi",
+      "period": "2025-09-01",
+      "made_on": "2025-09-12",
+      "context_sha256": "7109a5fbb9908ef75b75e478a0c4351c647575bb0f99e0de58e919c3e7e8d186",
+      "value": 0.3058929573364089
+    },
+    {
+      "target": "cpi",
+      "period": "2026-01-01",
+      "made_on": "2026-01-14",
+      "context_sha256": "e40a393ba8c9953dc54baae2835a301e77ef4cc992d341083fb6e3f7d8c606de",
+      "value": 0.44675921042715006
+    },
+    {
+      "target": "cpi",
+      "period": "2026-02-01",
+      "made_on": "2026-02-14",
+      "context_sha256": "f43ea507ef401cf1cd1b648d9bb5ddea507fcfd46fd446a679621f7f33b6c4d4",
+      "value": 0.21063861405137305
+    },
+    {
+      "target": "cpi",
+      "period": "2026-03-01",
+      "made_on": "2026-03-12",
+      "context_sha256": "4034525bb650205fc7d85e6d2e60715eec1b26fe4235d3fdd0e148d17e119e31",
+      "value": 0.329879428667325
+    },
+    {
+      "target": "cpi",
+      "period": "2026-04-01",
+      "made_on": "2026-04-11",
+      "context_sha256": "8526d8a0691c83e750241847604370cce934fbcf9f247a3bbd154f086653ed77",
+      "value": 0.31455530222550454
+    },
+    {
+      "target": "cpi",
+      "period": "2026-05-01",
+      "made_on": "2026-05-13",
+      "context_sha256": "3f00961d011282528846d452499b3df88a4e21d54ae4bac289501042f48eee60",
+      "value": 0.20495494788570526
+    },
+    {
+      "target": "cpi",
+      "period": "2026-06-01",
+      "made_on": "2026-06-11",
+      "context_sha256": "39af0bd71db35124b43e168ffb95000b818d394ab8b1b99560b069fe54b9bfa8",
+      "value": 0.35798098574173803
+    },
+    {
+      "target": "cpi",
+      "period": "2026-07-01",
+      "made_on": "2026-07-15",
+      "context_sha256": "719f324e1bb210e121da8be47e38bdaee8a0185afe23274730f2ef6f9dc11e43",
+      "value": -0.03299542221040576
+    },
+    {
+      "target": "cpi",
+      "period": "2026-08-01",
+      "made_on": "2026-08-13",
+      "context_sha256": "5b5fd2865a666a61e8a9108e82f42401654f733884866d63790560aa33520615",
+      "value": 0.2201553592612283
+    },
+    {
+      "target": "cpi",
+      "period": "2026-09-01",
+      "made_on": "2026-09-12",
+      "context_sha256": "4bde632c4bd923832a09bbddb3088e3e0048d1256aa53ef9ca0bc6ccddaad412",
+      "value": 0.3053432832775682
+    },
+    {
+      "target": "payrolls",
+      "period": "2001-10-01",
+      "made_on": "2001-10-06",
+      "context_sha256": "83a15fd958f356bac6b7f7ac2d52132622040d98bbfa21b4298d5929dac7ba0d",
+      "value": -96.4427333091348
+    },
+    {
+      "target": "payrolls",
+      "period": "2001-11-01",
+      "made_on": "2001-11-03",
+      "context_sha256": "de643fa152519e1386386487b7e5513501510884b15726404b2a6681686810e6",
+      "value": -66.74198486637465
+    },
+    {
+      "target": "payrolls",
+      "period": "2001-12-01",
+      "made_on": "2001-12-08",
+      "context_sha256": "ba6666949931e8ecd836d611838819b978e1f0d46cb5b34f72444640b12b60b2",
+      "value": -200.26391466368966
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-01-01",
+      "made_on": "2002-01-05",
+      "context_sha256": "9c9588dc7fbf7ecac0225c7a7be894a4044e691ca01b9a367256bf573ab102cc",
+      "value": -169.3227253281879
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-02-01",
+      "made_on": "2002-02-02",
+      "context_sha256": "2be9209f948d4baf2e05a26ddc29691dadfc66511b8435333f506fef3758d05c",
+      "value": -77.69965771667154
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-03-01",
+      "made_on": "2002-03-09",
+      "context_sha256": "71d2e703babbea54ac2e8466a8621d83f1bd9508d4d84505b293bf70b5f2985a",
+      "value": 90.32991038168396
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-04-01",
+      "made_on": "2002-04-06",
+      "context_sha256": "ded54e9d789b30125ffff994290eec12e1e53fbd09d9ec204087edf0b6ce1dfd",
+      "value": 85.58133825218964
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-05-01",
+      "made_on": "2002-05-04",
+      "context_sha256": "19782e86e9b117066ba30143e000dd100f7fea566be1fad066d45f7a6a163bf9",
+      "value": 67.24491757847971
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-06-01",
+      "made_on": "2002-06-08",
+      "context_sha256": "f6bc9bfad4ad3617bb8fd1ad2fc8dc819d16bbe5cb5a028d4e503ddb0f311e72",
+      "value": 45.10576252439851
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-07-01",
+      "made_on": "2002-07-06",
+      "context_sha256": "1de985e681079fbddbc57f6162862c18d83a3cfd65b747e822568d51bc615d68",
+      "value": -21.99999788180633
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-08-01",
+      "made_on": "2002-08-03",
+      "context_sha256": "cebac3d8b68e67bede5cea8eca0ee79ce0b1ce6bff02dfcbdaf283604e9d31b7",
+      "value": 10.433760414858284
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-09-01",
+      "made_on": "2002-09-07",
+      "context_sha256": "3ec9d554219627ffd25cec9d55ec623288c0dbae38d80011b2c762dcc67478f0",
+      "value": 73.19586735546746
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-10-01",
+      "made_on": "2002-10-05",
+      "context_sha256": "e42dc6570136f6454d6e6822fa4166035b4d5af6a24069854abd9f2d6c4afc46",
+      "value": -51.81923835299233
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-11-01",
+      "made_on": "2002-11-02",
+      "context_sha256": "9f609d44bb4c34928e0648ef984d46855497f740cd0c76a8ed7d830648cf8bdc",
+      "value": -45.91161982283099
+    },
+    {
+      "target": "payrolls",
+      "period": "2002-12-01",
+      "made_on": "2002-12-07",
+      "context_sha256": "71a386ab368515035364df8d16c7619caa62d0dc79f2cdc1b52aee6d346b258e",
+      "value": -52.030440158347034
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-01-01",
+      "made_on": "2003-01-11",
+      "context_sha256": "9d70061ed3b8c38a145449b0ad659370f5a03a500b7ab55c4f930de4520e183b",
+      "value": 10.962942700374722
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-02-01",
+      "made_on": "2003-02-08",
+      "context_sha256": "794b88c5f266d336ed1c7d5ce3b48bd307c22a72b9d9b7bc5ee1ce369b9172a2",
+      "value": 22.926518141510517
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-03-01",
+      "made_on": "2003-03-08",
+      "context_sha256": "f3b8bf99262826728355e7e08e2a9383d91b636594a99ce09ca8516f499dc9c6",
+      "value": 6.9198552990305116
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-04-01",
+      "made_on": "2003-04-05",
+      "context_sha256": "d9246358cd3943e1d6d9548b53816ffe1192fa089b457eaaddb27e669c8af6b5",
+      "value": -27.68839901848573
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-05-01",
+      "made_on": "2003-05-03",
+      "context_sha256": "3aede5465f19d62eb7170144dffcc25de2b17eb2810761a3fa123724f1fd6bf6",
+      "value": -56.01302281863451
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-06-01",
+      "made_on": "2003-06-07",
+      "context_sha256": "70123ed63c8e35089ad66bb69605842d008f1aaae915119c7accccdd95cbb8a3",
+      "value": -62.27457847564712
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-07-01",
+      "made_on": "2003-07-04",
+      "context_sha256": "4f8f0bd7fcf91e220ed5d249dd0b2a96ceaf70f2a3ba7c697b1c088e91adf8ab",
+      "value": 13.747171820716485
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-08-01",
+      "made_on": "2003-08-02",
+      "context_sha256": "4ba40a42a6ee0c09dd8078b3a66636634fc8cf9a8f6dfe74cb4d5274db7d7b2b",
+      "value": -44.401239777249444
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-09-01",
+      "made_on": "2003-09-06",
+      "context_sha256": "12e8b468c0e90f7fc6c4ad2983ffda39358ac747c61974f728deb71d147f89d2",
+      "value": 5.706202377443129
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-10-01",
+      "made_on": "2003-10-04",
+      "context_sha256": "cca66ff8aa7f83a0105f8a2cd52bd14e30fbe572c81d79cdd83c3abcb8e8b31c",
+      "value": 30.848497794992433
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-11-01",
+      "made_on": "2003-11-08",
+      "context_sha256": "11acea9c4aa93bb1663a1d757d80f063364a2fbeac48f05f2e77bafec87e382a",
+      "value": -5.71780446549741
+    },
+    {
+      "target": "payrolls",
+      "period": "2003-12-01",
+      "made_on": "2003-12-06",
+      "context_sha256": "6711fb9310f956272c5fe5acc5235d04da129ffbfa939a53239a05d564ef5cfe",
+      "value": 1.3769526270976418
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-01-01",
+      "made_on": "2004-01-10",
+      "context_sha256": "285cc09a4c7bbe42f6aad1d6bd73a33c10eb4125dc6deb62e5ab65381d41fe8f",
+      "value": 12.876569100650476
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-02-01",
+      "made_on": "2004-02-07",
+      "context_sha256": "9aef96a7d2e2927c68d5ca42593cb0d6e8e5960b6a9ccc5b4ca8799ea977402a",
+      "value": 45.98057017870889
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-03-01",
+      "made_on": "2004-03-06",
+      "context_sha256": "eb4171c55c24c5b2b9f0ea9c87990ba242c93024629cb2ef13a1fe17bee81667",
+      "value": 10.817308796953288
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-04-01",
+      "made_on": "2004-04-03",
+      "context_sha256": "19f023629bbb8995b0fa297730185e85620e6e34788b4a4d785bfa21e5f2f292",
+      "value": 60.87848241303686
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-05-01",
+      "made_on": "2004-05-08",
+      "context_sha256": "ecf4ab23f31300c57378aa9d5698637e67684ff97b4060dec429a6f5537966b6",
+      "value": 10.754907857580585
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-06-01",
+      "made_on": "2004-06-05",
+      "context_sha256": "d0694161f2703851c934bb30b8a7c81e78920750cebc5852f110475a87179012",
+      "value": 89.50484737904692
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-07-01",
+      "made_on": "2004-07-03",
+      "context_sha256": "f3ddaee3819f291c3a84676814974c832fa4a59c65fc5d74a3e9f5c35e7a55fc",
+      "value": 87.00316430622998
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-08-01",
+      "made_on": "2004-08-07",
+      "context_sha256": "0cea9eb91f39ff636e535d7635017c49af8387145d27cf7d0a6cf77af6eb6814",
+      "value": 58.98855238322558
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-09-01",
+      "made_on": "2004-09-04",
+      "context_sha256": "22ea16408e61b22d6cfaff3c0470f546970dca25ce475bc51a65cc7ea65ae529",
+      "value": -36.920811716078674
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-10-01",
+      "made_on": "2004-10-09",
+      "context_sha256": "dacc1656386458590f4519c1a89b4befc050c6ab611c7193bae87b8ad25d0dda",
+      "value": 90.01456989300547
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-11-01",
+      "made_on": "2004-11-06",
+      "context_sha256": "d6e00e88d74b074db68e4938c47a035c89d551370d91cf2f66e47b7aaabe1c63",
+      "value": 205.31057090285753
+    },
+    {
+      "target": "payrolls",
+      "period": "2004-12-01",
+      "made_on": "2004-12-04",
+      "context_sha256": "740e406be72e8f87b150dfff6b5d207fb77f7c0f1db83e2bcdf3ffb826b10b4f",
+      "value": 62.40395321541884
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-01-01",
+      "made_on": "2005-01-08",
+      "context_sha256": "9f1993e89b2e09d45081e3b4810ef104bef8cdb8ffbe3a63425a6b174126b750",
+      "value": 90.82161786908837
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-02-01",
+      "made_on": "2005-02-05",
+      "context_sha256": "2277c52840471da2861828d66a0e15b5f93ff8e4ccb0326b486db6a5be6b4fbf",
+      "value": 75.17995829937045
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-03-01",
+      "made_on": "2005-03-05",
+      "context_sha256": "291a259c94932c6f9c1ae57ee4bba249e004d3f94de18820fd887bd1063a5177",
+      "value": 75.42548613878628
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-04-01",
+      "made_on": "2005-04-02",
+      "context_sha256": "7d57dc5fa315a017b6023935c44ce4970d68d9587814d0e482ebbe6d8bcc831f",
+      "value": 127.60382612168137
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-05-01",
+      "made_on": "2005-05-07",
+      "context_sha256": "91dcf326d06cebcd809d197ac5c80fee65552b3ee2b81e424440855eaaadbf44",
+      "value": 154.64837440280758
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-06-01",
+      "made_on": "2005-06-04",
+      "context_sha256": "f5b9e8affd47d78ab720570671339cf7dafe97fd810e199b1f9ac99e59bd572f",
+      "value": 36.71716118068365
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-07-01",
+      "made_on": "2005-07-09",
+      "context_sha256": "24c01b116bc16768df1e209155a9ca7966a8a924852d2bfac38496e961c3fb9a",
+      "value": 115.88987181746326
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-08-01",
+      "made_on": "2005-08-06",
+      "context_sha256": "8eceb518c49b22884957f5e7ab06ee6c887d808a8030e5ae04713124c645652e",
+      "value": 110.57919707305187
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-09-01",
+      "made_on": "2005-09-03",
+      "context_sha256": "afcbec6263f0150e8d227876ec97c0c64ee0c93c59f9bc9d821e71ec11f3e91a",
+      "value": 117.94518004891258
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-10-01",
+      "made_on": "2005-10-08",
+      "context_sha256": "f98263fa8dd2092c4494308a440d9ec9d9fffb524f1a4b23496b72799138c3c5",
+      "value": -10.30105548837748
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-11-01",
+      "made_on": "2005-11-05",
+      "context_sha256": "d1ea2990b7ab1dfc239c6b484c4a3c71a7cf038d396fd954eda2d6eb6cb14dcb",
+      "value": 26.451298103130988
+    },
+    {
+      "target": "payrolls",
+      "period": "2005-12-01",
+      "made_on": "2005-12-03",
+      "context_sha256": "c8ce60ad6c5ecae49f1877f8d6ef23f75899970680a8fdb75b0a078f91890bff",
+      "value": 93.82387169065134
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-01-01",
+      "made_on": "2006-01-07",
+      "context_sha256": "3cc76aab0885e5abc5477414f4aeb0be092296ddbfb53cc5c9f38c53296fdc53",
+      "value": 97.20226757557874
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-02-01",
+      "made_on": "2006-02-04",
+      "context_sha256": "4ecdffddec0701ecff0b2dcf5ad1cbbf871eba0674039d9fa4e5cf4423d94c97",
+      "value": 107.17354768967789
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-03-01",
+      "made_on": "2006-03-11",
+      "context_sha256": "fe0686cee03fd644180ef6f70c052d358df9392b66f1acfa8a71752c5ceb5acc",
+      "value": 119.11569928852909
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-04-01",
+      "made_on": "2006-04-08",
+      "context_sha256": "a18020dfac6ec55b90ccff8c26b0589648531cfeb9b1fb54e034955f7195c21d",
+      "value": 132.35759790071054
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-05-01",
+      "made_on": "2006-05-06",
+      "context_sha256": "129145a9df53fe9a0363a1f3053accc08f16e2f5b3d1768a9ff929b4fe65c3d7",
+      "value": 129.95971171141036
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-06-01",
+      "made_on": "2006-06-03",
+      "context_sha256": "68d2a6cc263d38eb8fdd88f251b193dbc9190fa12bf9c33d36e6491bdd632c94",
+      "value": 129.24287539042288
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-07-01",
+      "made_on": "2006-07-08",
+      "context_sha256": "69a1edfe394fa3aa7b213330b6b602d97d27701b4fd350b52f960c6a77a32cfd",
+      "value": 106.93546275524386
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-08-01",
+      "made_on": "2006-08-05",
+      "context_sha256": "123f898ffbc9e5b13156bfabed53bb0a152da1b3255fb8b7889dca92a48f7285",
+      "value": 89.28409490697717
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-09-01",
+      "made_on": "2006-09-02",
+      "context_sha256": "1f547e0fbcee33500060d32f336c1a3495f760f3be952990473b45b12bc53230",
+      "value": 125.91014005144724
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-10-01",
+      "made_on": "2006-10-07",
+      "context_sha256": "fbd36f61b6b8281b531eeb0d616cb56e8165b6d669a6179f86cf9bcf76cdad97",
+      "value": 129.56239379464213
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-11-01",
+      "made_on": "2006-11-04",
+      "context_sha256": "a3594e1ad37f87a6d1567321a2f2c795041cdafeea3488679fd499a6ba01a67f",
+      "value": 110.45105151431316
+    },
+    {
+      "target": "payrolls",
+      "period": "2006-12-01",
+      "made_on": "2006-12-09",
+      "context_sha256": "7a207100140f23107f020e1a1bd8bff6513418618434fd94ea9589bbd19f84c5",
+      "value": 132.6405208310533
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-01-01",
+      "made_on": "2007-01-06",
+      "context_sha256": "f7eb6f8cac7159e379f33274b7f7f9be0bf373d01dd293c13d396a8c95a0aa0d",
+      "value": 64.04141299799129
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-02-01",
+      "made_on": "2007-02-03",
+      "context_sha256": "8b52c612f52f6ecaf01aa95aaba7773e5a94f2fe4a39c5e9938281cd86263d12",
+      "value": 128.39797224320853
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-03-01",
+      "made_on": "2007-03-10",
+      "context_sha256": "068c5196f6ee25f910660bec762d160f65cfd40fc73e457f7cc9137c6b3a5102",
+      "value": 118.81385320799457
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-04-01",
+      "made_on": "2007-04-07",
+      "context_sha256": "151481efb654de4890552353beb320e39118449c52a3a4bcfae1fe2343e994db",
+      "value": 137.13752656316495
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-05-01",
+      "made_on": "2007-05-05",
+      "context_sha256": "08038f84fb71eb06725889fc5e79dd0b00d46506bd03d060090c6576f11cff70",
+      "value": 133.49376647409787
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-06-01",
+      "made_on": "2007-06-02",
+      "context_sha256": "d07e32d129bf6da652b6beea703c9b82e0072105ebdc23af97ac2b7749296c78",
+      "value": 138.48034890342703
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-07-01",
+      "made_on": "2007-07-07",
+      "context_sha256": "a3eb2faea86cc28a4ff01e36681e993b37cbdd695cfdeb980e27e5bef67eaf8a",
+      "value": 108.67342321325953
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-08-01",
+      "made_on": "2007-08-04",
+      "context_sha256": "f42ef5a2823344522449481a0936b9a8c35c1766633dfdaafaece9301fb8f494",
+      "value": 138.97855895014672
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-09-01",
+      "made_on": "2007-09-08",
+      "context_sha256": "760e3ba48cecd6f85c5e97c2a54c341791821d7d380a30f245b02eb585e9bf86",
+      "value": 6.860618396419297
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-10-01",
+      "made_on": "2007-10-06",
+      "context_sha256": "5078a7e74797e7d69f60a25144c77678bb9aecd30837624f4a7fcb7328b70c1f",
+      "value": 78.60312761916025
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-11-01",
+      "made_on": "2007-11-03",
+      "context_sha256": "8f4a0ff94a0d275ba09d415bdb0defdff3cecfbc22498b40f87438a113f5ed4f",
+      "value": 106.77856194178658
+    },
+    {
+      "target": "payrolls",
+      "period": "2007-12-01",
+      "made_on": "2007-12-08",
+      "context_sha256": "8b949fd5d35931e587f49f90ef5aa222bb3dca12b39521b36e891bd979ecb7ae",
+      "value": 116.5879531698751
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-01-01",
+      "made_on": "2008-01-05",
+      "context_sha256": "d0e0f0addd1d64b21637f0e6a064cc6ce4d06a71a0ebc01cd8a41d85d9822b59",
+      "value": 94.90871387190086
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-02-01",
+      "made_on": "2008-02-02",
+      "context_sha256": "491df53414808b9664b01f3da9eddeec2b57b244ba1e78e83c035fdb26621dd6",
+      "value": -7.8944825651616775
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-03-01",
+      "made_on": "2008-03-08",
+      "context_sha256": "6b7b5c9429e650876927ec97dd615e78d6abf84d02adeb9f0081aeba0e43bc7a",
+      "value": -21.89352890998416
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-04-01",
+      "made_on": "2008-04-05",
+      "context_sha256": "7d45f40fae575f5291efe0501e2e0947d4ff2c9f17360cc1bf1f7aa73070a528",
+      "value": -35.81031435236395
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-05-01",
+      "made_on": "2008-05-03",
+      "context_sha256": "3f9ed755ea5457c3ef0401fca79d40d7de1de95f94eb50a1dbf953a37696bd1f",
+      "value": -14.05917369696099
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-06-01",
+      "made_on": "2008-06-07",
+      "context_sha256": "99badb422b1efc899a2d74f91687954550bdb9380cea1682cd3e09ac88998e36",
+      "value": -35.05743537879711
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-07-01",
+      "made_on": "2008-07-04",
+      "context_sha256": "43cc83f34967184b80499c1a256404414d84b6e5735361b079bcdf8e973b61fc",
+      "value": 26.22370525545999
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-08-01",
+      "made_on": "2008-08-02",
+      "context_sha256": "e71e2616e9d6db7d200ad6f63d66fdaf068450670d4e3b97a73655af8c998fee",
+      "value": -6.830243446918751
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-09-01",
+      "made_on": "2008-09-06",
+      "context_sha256": "1f34d37c58b1fad90301831b8587d033d800bedea7a169d0f779b249b8813f7b",
+      "value": -26.442937945575284
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-10-01",
+      "made_on": "2008-10-04",
+      "context_sha256": "403c59823c08c2df8570da6790bb2a865d1a2b1af38c2b39d778b9ab51d82ccd",
+      "value": -44.54363570630168
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-11-01",
+      "made_on": "2008-11-08",
+      "context_sha256": "938a76d09ebd21ac3c7b37123d6889b82ea90659271bb16e115cd044e61001d8",
+      "value": -259.39298348545015
+    },
+    {
+      "target": "payrolls",
+      "period": "2008-12-01",
+      "made_on": "2008-12-06",
+      "context_sha256": "74d65ea5b2bcaf73e9341557eedc21c8531d1d99873f7ae672580aa82dd6f6dc",
+      "value": -138.78667552113663
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-01-01",
+      "made_on": "2009-01-10",
+      "context_sha256": "6b32b3c99d8e5e804393f49aec8ea0484996a7ab013bd89daabd9668f3c25b8d",
+      "value": -355.3829282303941
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-02-01",
+      "made_on": "2009-02-07",
+      "context_sha256": "a13c44557d8903301f67c6589e052debc5136b01f7c529bbeb7aaa3a32226b51",
+      "value": -485.27283511313476
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-03-01",
+      "made_on": "2009-03-07",
+      "context_sha256": "3a51e9e17c0af9eead66c46f6a9f67e3993a2064c9ad175437b183ed61719f2f",
+      "value": -511.3999259737151
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-04-01",
+      "made_on": "2009-04-04",
+      "context_sha256": "757990195fbd42f2dde54e67c89121ebc02b9f676a953fd37afd85eb24fd747e",
+      "value": -357.27692007215364
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-05-01",
+      "made_on": "2009-05-09",
+      "context_sha256": "2425ff041d398f7e75211cea99217dc3f1093a2d861d046180c14485f89ce2b9",
+      "value": -641.1029908195316
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-06-01",
+      "made_on": "2009-06-06",
+      "context_sha256": "9933849d670aeef7cf7ada9eef2a1f24247291ce62378737435e00e4100a2297",
+      "value": -456.52686951869003
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-07-01",
+      "made_on": "2009-07-03",
+      "context_sha256": "5d3f60a42f605df06171fa0773ac032e45bda05f563007c20044b2f3af270ead",
+      "value": -202.3835392007319
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-08-01",
+      "made_on": "2009-08-08",
+      "context_sha256": "b341ee40831371f0e05f431665afa0b65cdaf7627746b7943f370eac803ef1ca",
+      "value": -168.144680065202
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-09-01",
+      "made_on": "2009-09-05",
+      "context_sha256": "cf1bbe3edeca3054fb6d6d385045d649550f81dca9fd056ca6640f47b4e3f82e",
+      "value": -132.83160367764415
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-10-01",
+      "made_on": "2009-10-03",
+      "context_sha256": "990450a58ebead47e39c80c1e3133a66b6e09fa6a3029286a477b04c1635a3a3",
+      "value": -131.70220474626942
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-11-01",
+      "made_on": "2009-11-07",
+      "context_sha256": "a6b1c4c328fddbce8ad64eae012237c888436dd10efb833d0ea7894cdc74fd59",
+      "value": -283.7011857041891
+    },
+    {
+      "target": "payrolls",
+      "period": "2009-12-01",
+      "made_on": "2009-12-05",
+      "context_sha256": "a007d09583f91c122b42913ca8912214eefda9e11f23453566aaa273636c351e",
+      "value": 15.518821537744856
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-01-01",
+      "made_on": "2010-01-09",
+      "context_sha256": "c3c055993fd2964aa72353983d7e251bb5d4fc08a3d0dcda90ab34b53a5d2eb1",
+      "value": 7.240396667889557
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-02-01",
+      "made_on": "2010-02-06",
+      "context_sha256": "3c1ebce0431341fb07070c0ae82eedaa699d3cd642c44a469510ca2aa8da5049",
+      "value": 0.7852083785986856
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-03-01",
+      "made_on": "2010-03-06",
+      "context_sha256": "67ba286166c17be738dea1c7475379f8e407affe8d6b95963c1b48d9fdb0ea98",
+      "value": -21.816432580366598
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-04-01",
+      "made_on": "2010-04-03",
+      "context_sha256": "8b9b9c4860d563bd745acf9e72f1c1e67a837e05484e0f8cdaac7a834ef29cd0",
+      "value": 76.26749628589258
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-05-01",
+      "made_on": "2010-05-08",
+      "context_sha256": "48ba261306ed767f24251beff053f310de5ae6284f7f17ba5aa1a6aae1a79393",
+      "value": 60.405881970288306
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-06-01",
+      "made_on": "2010-06-05",
+      "context_sha256": "da957039c8f196be380bfac81f6239111bc0e3634c7c078313aba58f36865141",
+      "value": 214.91446733155985
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-07-01",
+      "made_on": "2010-07-03",
+      "context_sha256": "9a5bd37e631917107f3c43fc6ce157f2b7ecb273e6bf56503bfabb98fdb47fbb",
+      "value": -72.2114650008196
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-08-01",
+      "made_on": "2010-08-07",
+      "context_sha256": "d3ce5be823f478ca0d6b00f2248dd069784da76960b0d62091c38ff043631951",
+      "value": -126.47310584182758
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-09-01",
+      "made_on": "2010-09-04",
+      "context_sha256": "41428f7a845534768b16ab47e75d3a820683c8b1cbbf8ca28808d80252061187",
+      "value": -48.545980473924175
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-10-01",
+      "made_on": "2010-10-09",
+      "context_sha256": "153c97af539ee594dd3ad50381bd5d548f45b0755c7ce52e787c2c0af4118ad6",
+      "value": -71.1002898295301
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-11-01",
+      "made_on": "2010-11-06",
+      "context_sha256": "4e4716b7b1cf8c0207184b869062e8fc8b5e923cab99e1f44b8fff1dc06e6672",
+      "value": 46.97508136258438
+    },
+    {
+      "target": "payrolls",
+      "period": "2010-12-01",
+      "made_on": "2010-12-04",
+      "context_sha256": "8993748ce6c0d0cedab4364734c93ef5f5192bbb50d48a1cd88f59a837c64b57",
+      "value": 76.45700469252031
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-01-01",
+      "made_on": "2011-01-08",
+      "context_sha256": "446fe4e090edce8166ea25e21ca7b1a09bbdf0b87c577705265f67fc558918b8",
+      "value": 108.63322124649524
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-02-01",
+      "made_on": "2011-02-05",
+      "context_sha256": "0405e70172e25baa97f2a9269e87b8d752e6b5834bf494a72bd2079aa0d32389",
+      "value": 88.98698212206061
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-03-01",
+      "made_on": "2011-03-05",
+      "context_sha256": "52f1a05419ed7b9b2ee33879d490c0345c08c70fd959d574f4a0548ffc450187",
+      "value": 101.2532749242582
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-04-01",
+      "made_on": "2011-04-02",
+      "context_sha256": "bd425929f91f00df9120937cf111aa2574fd2cc74e12daf69813b3f3624861d8",
+      "value": 116.20721040725878
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-05-01",
+      "made_on": "2011-05-07",
+      "context_sha256": "9465880df044d8c0b4fb956538f04fd467d1bab71b72250b04813469fe72500d",
+      "value": 107.69228423746229
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-06-01",
+      "made_on": "2011-06-04",
+      "context_sha256": "c123af86a4cf20c209d3a37ecd263506b21258b23e137223242329dc54f0a5c1",
+      "value": 101.8269226332068
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-07-01",
+      "made_on": "2011-07-09",
+      "context_sha256": "d1c0d5ffb2173a3190e905daf211084e89cafd851e29ddeca2b0253f8fbdf618",
+      "value": 81.06532205535633
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-08-01",
+      "made_on": "2011-08-06",
+      "context_sha256": "1a61d04d5ca6fa1b8ade3da79e1ba7551e4cc8372634c047a64df0befec21662",
+      "value": 97.96481835547038
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-09-01",
+      "made_on": "2011-09-03",
+      "context_sha256": "72565cabd924cb0c10ad9050c8a4ca18be650d9a93f337c8f1b715b716fdd752",
+      "value": 171.2333611357074
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-10-01",
+      "made_on": "2011-10-08",
+      "context_sha256": "60eab81b229973a858a9dbc5f002d6c839b2512d6d72b8caeab8c6d2c1899316",
+      "value": 130.3295443284441
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-11-01",
+      "made_on": "2011-11-05",
+      "context_sha256": "54c7ebe1f378e29baf0d1543f725e5b27f7f815da94082a38fe5113e821cef03",
+      "value": 118.4147559687069
+    },
+    {
+      "target": "payrolls",
+      "period": "2011-12-01",
+      "made_on": "2011-12-03",
+      "context_sha256": "fe9c4310298fa82c52dfb62e6951dd845dcf3e6658be19d6f0390c8c5f886687",
+      "value": 102.5626654830313
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-01-01",
+      "made_on": "2012-01-07",
+      "context_sha256": "210170cc83376e435f59851868ce04435940f29891dee5ba78f1b862ae765883",
+      "value": 113.36275351938507
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-02-01",
+      "made_on": "2012-02-04",
+      "context_sha256": "633d301f637f8de6d5b025cfd1d9019ed9b13d56d19dff2c9198d8c4e0b7911d",
+      "value": 122.26196261387618
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-03-01",
+      "made_on": "2012-03-10",
+      "context_sha256": "a2384dee9cbaf2e1683767b92c2993bd0f4db8abd3df8e84c34ef6b032f7c877",
+      "value": 125.66728369076772
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-04-01",
+      "made_on": "2012-04-07",
+      "context_sha256": "db0dc8a592c78e87b6548c1085190ff153b6f9b5200678fe4c560e35c94b5126",
+      "value": 97.6723348603133
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-05-01",
+      "made_on": "2012-05-05",
+      "context_sha256": "f0fbb8e663a4cfa1b93d192729bc52524fe1982dc09cc87ced1c3f5adc5498ef",
+      "value": 103.3582987794305
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-06-01",
+      "made_on": "2012-06-02",
+      "context_sha256": "7a308139b3fd9bb928948c65f9c178a8044d419df77f738ede67f30c8d8743f2",
+      "value": 135.3287883481734
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-07-01",
+      "made_on": "2012-07-07",
+      "context_sha256": "83e301933fbdfb9bede08bba505c1983f1ab05ddc1844f5c6d7ac7a145b6977c",
+      "value": 117.64315473698105
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-08-01",
+      "made_on": "2012-08-04",
+      "context_sha256": "a8650e0acfeff260d687e0a4aa722ccdbfaacfcd1bb53419af89dd4f2d8e4b58",
+      "value": 118.95965555773506
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-09-01",
+      "made_on": "2012-09-08",
+      "context_sha256": "5a75637d68ec5f6d834b08f2a46ac03e40f3fe8c48788c793dddf60908b98af1",
+      "value": 104.15017972473485
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-10-01",
+      "made_on": "2012-10-06",
+      "context_sha256": "5d55c49b21146d11b3cdd3e0f2b5b554297fd3687f1a388daf2a883c986525ef",
+      "value": 82.33432855464586
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-11-01",
+      "made_on": "2012-11-03",
+      "context_sha256": "2f124fc4727daf39606cd3b2ba93623b31a4ea0baa9da6ced2691e289407ab10",
+      "value": 128.33092248668177
+    },
+    {
+      "target": "payrolls",
+      "period": "2012-12-01",
+      "made_on": "2012-12-08",
+      "context_sha256": "998cd8c0f29b316e6c7eb8ab870c594ee7f3a5cae89c861f912e22277a9b46c9",
+      "value": 105.44445762923607
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-01-01",
+      "made_on": "2013-01-05",
+      "context_sha256": "f39e975d7eada2e7e6411939353cc4d324ea1f21c1fddeb7875bd5545b209993",
+      "value": 104.15672338273971
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-02-01",
+      "made_on": "2013-02-02",
+      "context_sha256": "91fa3946897f843bfed3d7a887737b7999dce869696ca0f392ad460c36c8a002",
+      "value": 122.08756324722187
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-03-01",
+      "made_on": "2013-03-09",
+      "context_sha256": "ebeb5465d81996a457191ef5d3330725659bd20e154778b6a549039b3b671e01",
+      "value": 121.03496134142937
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-04-01",
+      "made_on": "2013-04-06",
+      "context_sha256": "7d3ea1e4bfae4fb26ea79ded2957f01539f9ce825ee02f900826be155e2e71bf",
+      "value": 114.59117579695439
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-05-01",
+      "made_on": "2013-05-04",
+      "context_sha256": "be200b597ea0690c9fd4a0934586245d03f6098e855b645d933da486e1ae947c",
+      "value": 124.52075185171157
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-06-01",
+      "made_on": "2013-06-08",
+      "context_sha256": "9499b6b5f1534ba504d67390efc51e8c3b8ce0ce047cbee6bf84d0ac63937b1e",
+      "value": 129.4055422938752
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-07-01",
+      "made_on": "2013-07-06",
+      "context_sha256": "6e7deefaf37f06d58eb5bdf0c0b1484c8b95ef3304f3a7b7b1cb9868894a03d8",
+      "value": 107.79968155679988
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-08-01",
+      "made_on": "2013-08-03",
+      "context_sha256": "84242477f269f52a9e8f07a50a5bb7b02316426f9fa9c57c35e0928f5bb15454",
+      "value": 141.77854190099055
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-09-01",
+      "made_on": "2013-09-07",
+      "context_sha256": "bb5e06665383cb6d3eefa5fb4f8bebbdc849f150f20f904b6dc79d4508857373",
+      "value": 114.37587072629611
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-10-01",
+      "made_on": "2013-10-23",
+      "context_sha256": "04e4f95957aff0da3d95b39ca43a6578f92ffbdf7d6460af85f6fb0df84a890f",
+      "value": 130.82659843041216
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-11-01",
+      "made_on": "2013-11-09",
+      "context_sha256": "ad1cc39453b8c117b2f73b174a772c92ef2db3ed4166c65895b5537b1b312340",
+      "value": 153.12804691558483
+    },
+    {
+      "target": "payrolls",
+      "period": "2013-12-01",
+      "made_on": "2013-12-07",
+      "context_sha256": "e7d7a192768d6679875b21c08521fdf4098036692de844da46dbaac63543a8d4",
+      "value": 153.76949669203776
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-01-01",
+      "made_on": "2014-01-11",
+      "context_sha256": "606cf1406d71c3ca60ca4f9c205cca6b4dc5249f667a48604c2bb4ea16bcfe96",
+      "value": 124.92661235697935
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-02-01",
+      "made_on": "2014-02-08",
+      "context_sha256": "011be69d8a6c95804d1fcad5835f566bb54c15d06c9d278c0f1ea904af438f10",
+      "value": 126.64402369050207
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-03-01",
+      "made_on": "2014-03-08",
+      "context_sha256": "7e829f99842e7efeb0a2d44a1f72f42ed96449eb3f77bf33695f58c374727bd4",
+      "value": 158.61642282281574
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-04-01",
+      "made_on": "2014-04-05",
+      "context_sha256": "4748278e352843eef95ba649ebca94dc7b4b54451f4078a51a13649b0d2997a6",
+      "value": 154.991404232951
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-05-01",
+      "made_on": "2014-05-03",
+      "context_sha256": "38ddf66b034cbd86a730619783ea97e5d648e1032253a9a4011733414311f20e",
+      "value": 157.9883277833312
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-06-01",
+      "made_on": "2014-06-07",
+      "context_sha256": "314fbb1bf650c9e4904ad29857993dc061b62c8f56c97a69b1741c065be8ee17",
+      "value": 98.85836771307817
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-07-01",
+      "made_on": "2014-07-04",
+      "context_sha256": "b43ad87343a728fbd1a1b315b1410436b2d5efd007736a5cd0b095c52aea107d",
+      "value": 117.51600479447605
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-08-01",
+      "made_on": "2014-08-02",
+      "context_sha256": "2ce5f35abd29bb97ed4d01f284908219e8ca73292af707842bdb533af6aab5a4",
+      "value": 159.12578954704884
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-09-01",
+      "made_on": "2014-09-06",
+      "context_sha256": "5d684ed2d0546a3ff1e268b7391535a8534531181de5715396a093941c0f3522",
+      "value": 115.59383592867657
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-10-01",
+      "made_on": "2014-10-04",
+      "context_sha256": "fcfa53c240c89da32f4ef96eea9a8c83fcb7069f7e5d88a4e47348160e6b0bf0",
+      "value": 134.81594749835818
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-11-01",
+      "made_on": "2014-11-08",
+      "context_sha256": "2d9b2e65bbb8edc9dbc00599fd918b771f739680b1d3957ff90167839211ec1d",
+      "value": 89.57764891752522
+    },
+    {
+      "target": "payrolls",
+      "period": "2014-12-01",
+      "made_on": "2014-12-06",
+      "context_sha256": "71b5bc2302587f36eb4d726c29dde1de90bb5462cea75d3ed226f8c32170a16b",
+      "value": 147.05718218571604
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-01-01",
+      "made_on": "2015-01-10",
+      "context_sha256": "8bc35c9d95ef11e281cdbe2a5917b4d42fc97a298bf3bc7d2a95754c28b60df9",
+      "value": 125.16348876317959
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-02-01",
+      "made_on": "2015-02-07",
+      "context_sha256": "2f997fd8b8a89fa34847c99b4ff5b1ab62c7ec7e754a6039cdb5481d4113f0c9",
+      "value": 141.1101120432084
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-03-01",
+      "made_on": "2015-03-07",
+      "context_sha256": "c00f5c130954be8317d646c462b3804894890c2f8d10f593d6a5795f59311887",
+      "value": 159.03770659204062
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-04-01",
+      "made_on": "2015-04-04",
+      "context_sha256": "01f5b304bb0237e15eea85f520e4130bda7ce58c7f25b2b1b5aacec89702202a",
+      "value": 115.1422996434859
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-05-01",
+      "made_on": "2015-05-09",
+      "context_sha256": "9965b8df66013472c80c9399579e12dfa9dd28728b5dee9feb6fdc190ca1e406",
+      "value": 159.24506009098465
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-06-01",
+      "made_on": "2015-06-06",
+      "context_sha256": "d430853a057ad7197e0e98f024cc600086f5545b4681f15fe5fd0dc40597f584",
+      "value": 179.54655546257425
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-07-01",
+      "made_on": "2015-07-03",
+      "context_sha256": "90778547a1dc302059da32673eab055f2e8a595165cd36cfa1bbefe42f9ced7d",
+      "value": 170.88207080472188
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-08-01",
+      "made_on": "2015-08-08",
+      "context_sha256": "20a2bf464afe8a09996b5fb7045dc590d8597c43eb6fca377093ad8c80b2c8f9",
+      "value": 153.28497248746942
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-09-01",
+      "made_on": "2015-09-05",
+      "context_sha256": "9d8b37f9dda9b8535b594b125d0b4d69dc8fecd8ed829d7d10d037442399c7c4",
+      "value": 148.32762848528793
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-10-01",
+      "made_on": "2015-10-03",
+      "context_sha256": "d30ae5d6d666eeddeff701b0bfbe2122d8467cde28cbfa61125552bcc91e699a",
+      "value": 127.16466988703539
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-11-01",
+      "made_on": "2015-11-07",
+      "context_sha256": "3df64f212631872639a33e073c3429d70c43f5b90bf74130b0cdeed1b50d1ad0",
+      "value": 156.73341898056745
+    },
+    {
+      "target": "payrolls",
+      "period": "2015-12-01",
+      "made_on": "2015-12-05",
+      "context_sha256": "76227457038d82e20fb9feaa3e24f337a5a3fbc1bc306cfd9b12363026b2fc6d",
+      "value": 148.70467113803616
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-01-01",
+      "made_on": "2016-01-09",
+      "context_sha256": "508c759b3f2ad9083cf8aac5d691d1a040541004649f433d44069fa8a05d92b9",
+      "value": 190.88407784848087
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-02-01",
+      "made_on": "2016-02-06",
+      "context_sha256": "9069750217247f215c78c8cbc5f13d8e178a96d0036f791466a22a6765e5bbb1",
+      "value": 155.00493353354327
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-03-01",
+      "made_on": "2016-03-05",
+      "context_sha256": "5b7d976ef4b9db3dafd3f08013db4c1d67a4f0e358f85983e6df13db308358d6",
+      "value": 169.70835882183496
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-04-01",
+      "made_on": "2016-04-02",
+      "context_sha256": "2b6bc0b92fb4ceeb506026318e5c5bc6ff36df2f9420603319b8f431c64853a8",
+      "value": 159.13546849450165
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-05-01",
+      "made_on": "2016-05-07",
+      "context_sha256": "8ad3794353fb3489d079748d424f7fa53c361d7fac60e47ea5fb079f93c10095",
+      "value": 163.63857531397434
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-06-01",
+      "made_on": "2016-06-04",
+      "context_sha256": "fe02983e2287537157b2f64f0ece6ced56f1a68f656c2f0d788e90092e544788",
+      "value": 86.93365506975874
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-07-01",
+      "made_on": "2016-07-09",
+      "context_sha256": "1499c329c6d20f193b209c4eb28f06d7af25de60df94ed41ab09b05c36bd4fa8",
+      "value": 130.79052491099904
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-08-01",
+      "made_on": "2016-08-06",
+      "context_sha256": "301961e7ab0c68712221edfeff2f2e4da05f28fef8bf9044f878c3980f500a52",
+      "value": 179.39329455214911
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-09-01",
+      "made_on": "2016-09-03",
+      "context_sha256": "634b3c4a535ddd77d9ff6585257209a000b93b90999d88823738e0c33809d377",
+      "value": 192.69229306299835
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-10-01",
+      "made_on": "2016-10-08",
+      "context_sha256": "b75540ffe16af8cca8ba37faa66300dc23ffc554bedd15698abd1a5a001ad6b5",
+      "value": 168.44764396361558
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-11-01",
+      "made_on": "2016-11-05",
+      "context_sha256": "a6d866ec4b246b731476b8fea75b59f210651d978843a5e25dedb9e1ff98da71",
+      "value": 175.00361335081723
+    },
+    {
+      "target": "payrolls",
+      "period": "2016-12-01",
+      "made_on": "2016-12-03",
+      "context_sha256": "cf63d5bd3b692c3e5443274106384c7f008f0a53260b44f27447890108542482",
+      "value": 152.64328454416892
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-01-01",
+      "made_on": "2017-01-07",
+      "context_sha256": "7b57e34ed9fbd179869db137f7497ee6d61454c82aecf307e5c015b537971f8e",
+      "value": 159.13765195294673
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-02-01",
+      "made_on": "2017-02-04",
+      "context_sha256": "9cb3c96855184c898eb7ff0d8fb13654f193ee2353794c5d3d57cca5cab43fee",
+      "value": 171.5052321212802
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-03-01",
+      "made_on": "2017-03-11",
+      "context_sha256": "731dbeca808d5717bb98d8c3e96e3f0f6e7a30e71751118bb0f85a1b0cfa5d97",
+      "value": 202.94127118939565
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-04-01",
+      "made_on": "2017-04-08",
+      "context_sha256": "8a1607fc349aea3fa43381679d0aaff871a2901f0e3e03dba43d9c82c3039d6d",
+      "value": 114.5635441151581
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-05-01",
+      "made_on": "2017-05-06",
+      "context_sha256": "00faadbe19bd6e4903f830de1adda55f6b82c86469eeb897df4bdc5f86a72401",
+      "value": 181.83994037966553
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-06-01",
+      "made_on": "2017-06-03",
+      "context_sha256": "8030649c22ee9bf87411006774328f2d747fa4de8af0cf2aa8b2bfbf5925599a",
+      "value": 132.90892878823402
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-07-01",
+      "made_on": "2017-07-08",
+      "context_sha256": "2c41462534c7efea1fafdea8863c0d980e1a1885770984425b706087421bd1fb",
+      "value": 157.79058147926983
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-08-01",
+      "made_on": "2017-08-05",
+      "context_sha256": "53fff9c2a6797f5f8e1fe838c3b55f964c5c5dc7866e13e11443c058175e44f7",
+      "value": 169.73903156946716
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-09-01",
+      "made_on": "2017-09-02",
+      "context_sha256": "88bfb16197ba55ce2014d529bcb7398c60d10fba95ed4429821cd9135edce350",
+      "value": 143.47935867833658
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-10-01",
+      "made_on": "2017-10-07",
+      "context_sha256": "ac860c29710c9a87aa58d659773361bcf35ee4f7f96a4d06741df8412f2d828d",
+      "value": 0.8811296468248722
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-11-01",
+      "made_on": "2017-11-04",
+      "context_sha256": "864351eb5fe8219c7b58aa6fcff177a72ef473ab9939ccc83f541bbfd834ef6f",
+      "value": 146.4766147304324
+    },
+    {
+      "target": "payrolls",
+      "period": "2017-12-01",
+      "made_on": "2017-12-09",
+      "context_sha256": "ab581c81c6b6d7d87fc0975b35a53759cb35e832206b710f3dfae41beb9642cb",
+      "value": 235.36017591268518
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-01-01",
+      "made_on": "2018-01-06",
+      "context_sha256": "e77ce763920eee0c58c7e48e2dbfa9215770f20f4ea5fcef344e73068fffc2d7",
+      "value": 141.93960267532154
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-02-01",
+      "made_on": "2018-02-03",
+      "context_sha256": "72e34593cd28458363a4e1f0f8b4f5f4e3f953d8afafe7e5efe29c3ee2759f54",
+      "value": 158.6622966630695
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-03-01",
+      "made_on": "2018-03-10",
+      "context_sha256": "c6f1e2f86619ca75c7292f1759a835967c5c78559402d4a79caa6dd54e25a22f",
+      "value": 193.65180674692814
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-04-01",
+      "made_on": "2018-04-07",
+      "context_sha256": "94f60407fbb3c0fc7dee914579dd60de9a396b8fffdcee907ffbb2947d27fef0",
+      "value": 136.09496072547643
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-05-01",
+      "made_on": "2018-05-05",
+      "context_sha256": "13244fdf5b9e7bc038e8ec7047a2fa35791bd16365c3c835032cac9bef39e096",
+      "value": 148.96420675550246
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-06-01",
+      "made_on": "2018-06-02",
+      "context_sha256": "14d0b1e26626e5011fcacc16db74235b639250e6205ffe76f67041e1a71ed016",
+      "value": 180.54929357057762
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-07-01",
+      "made_on": "2018-07-07",
+      "context_sha256": "15b0869bdb45bc71a12400f9b86e2e0d629d1368169ba58e5ad80ff1a13cfbf0",
+      "value": 138.1566968522003
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-08-01",
+      "made_on": "2018-08-04",
+      "context_sha256": "0e785adf3cb9ed0e54783f39467db0770cc72c1dcd343cdc57ae7fb45b195b35",
+      "value": 179.6813693762871
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-09-01",
+      "made_on": "2018-09-08",
+      "context_sha256": "f078c00d110f2bff396ead6d741278f7b922ff720e5ea8bab3fb6af39f25761f",
+      "value": 183.41720229707903
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-10-01",
+      "made_on": "2018-10-06",
+      "context_sha256": "efbb8abda1d296e7d4fa1391bdb9ef6013fd01dd5ca888cb0720475b7f418bcf",
+      "value": 111.58130561536599
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-11-01",
+      "made_on": "2018-11-03",
+      "context_sha256": "d4a80de23593b370e70672dcc959bb9c438e9472267593d444acd4975d7d6b1c",
+      "value": 178.31102580999493
+    },
+    {
+      "target": "payrolls",
+      "period": "2018-12-01",
+      "made_on": "2018-12-08",
+      "context_sha256": "4c09a30098e81b31936b3358a6fc1e648ca69e9a0972c9742bb771c1c2904ee2",
+      "value": 166.06791131508032
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-01-01",
+      "made_on": "2019-01-05",
+      "context_sha256": "b3ac90b20b24490b0b506e9611776ea869432722765300d0f398b7e7c3ed7351",
+      "value": 157.1921460956478
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-02-01",
+      "made_on": "2019-02-02",
+      "context_sha256": "ed08ab0ee2791c49bfb9379de2014edcfea01edeaaeb12e8165ea42c27c503fb",
+      "value": 155.59306496922486
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-03-01",
+      "made_on": "2019-03-09",
+      "context_sha256": "2e2ccffc3a9b7590221f036f095e55027951585fe8ab677d9f9ed36df718ba7d",
+      "value": 99.94722341949702
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-04-01",
+      "made_on": "2019-04-06",
+      "context_sha256": "b1bfe5386ddca0e315873881054404c823553bce0a9614756d7fff000a9391a6",
+      "value": 144.537086831886
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-05-01",
+      "made_on": "2019-05-04",
+      "context_sha256": "d413052c44b34c6d6cefd45ea8a2b4ad5dd44f0720bd508faea6faefbc692ab9",
+      "value": 178.2704984474723
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-06-01",
+      "made_on": "2019-06-08",
+      "context_sha256": "d1b4fc9c5411efd00e89ede5836d1bed3cbec0d2b1dea0a9c490bdff8bca1dc3",
+      "value": 143.14376807501793
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-07-01",
+      "made_on": "2019-07-06",
+      "context_sha256": "b22acd311881ef89f8550eb16b6b408093344d9fc06aef06a6cfb20b559534fb",
+      "value": 132.25589643884666
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-08-01",
+      "made_on": "2019-08-03",
+      "context_sha256": "9003fb8228c533216e63ca869dbe3c014bc691177a3c2fe4930e0c6bfd8a03ef",
+      "value": 154.04333671136726
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-09-01",
+      "made_on": "2019-09-07",
+      "context_sha256": "eab74e86ef1b43c9329e643ca6e83ef06013c4b3b3b4d5efc79d1f806af7e167",
+      "value": 170.85536633846596
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-10-01",
+      "made_on": "2019-10-05",
+      "context_sha256": "137d0d33e88595ca2c52922317a2b2e4aa0c11e0b685e2b18a3528c8708f90a3",
+      "value": 130.929518971019
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-11-01",
+      "made_on": "2019-11-02",
+      "context_sha256": "a62f127eb494d275e495f47c3771d2229f57c8182be498b784ebe1be38d0130a",
+      "value": 122.88654166422465
+    },
+    {
+      "target": "payrolls",
+      "period": "2019-12-01",
+      "made_on": "2019-12-07",
+      "context_sha256": "4fedcfdd2fc9eee756e7573ee4219cadf5fa25bba54159628cde77326c2b0754",
+      "value": 170.5960331243911
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-01-01",
+      "made_on": "2020-01-11",
+      "context_sha256": "cf19e2e71bab72338a1e683d3a079a3b8a7710c43a5e4313877defa3f8cdf56d",
+      "value": 148.64269157450528
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-02-01",
+      "made_on": "2020-02-08",
+      "context_sha256": "16ee1b04ae245432eaa2348def72a7f7f45d00b9c4e090c988313ff03c45ec4b",
+      "value": 164.30428526698944
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-03-01",
+      "made_on": "2020-03-07",
+      "context_sha256": "d74efb339f811af076b4f89920f1505f073b08b900dcd3bc3c8ba5c3de39daf1",
+      "value": 174.81282143168244
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-04-01",
+      "made_on": "2020-04-04",
+      "context_sha256": "40910d1612b57cad6a0b829ff99dde42388a3a192fc19819ea1269d18bf722f2",
+      "value": -79.0717731456282
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-05-01",
+      "made_on": "2020-05-09",
+      "context_sha256": "3956dd5453b3212c22822cdad54b578ff58845d9397acf53d5c58a6a54418a48",
+      "value": -5420.201885280135
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-06-01",
+      "made_on": "2020-06-06",
+      "context_sha256": "c4e8d0a69d03a91a8e8a1c56aef016838801edef9791396dc0185c03bbf42e0b",
+      "value": 0.11668446482511202
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-07-01",
+      "made_on": "2020-07-03",
+      "context_sha256": "aaf28c272ff932f6fb3d081473e5f5908cdaaa3c36bcc19230642f7c7351c5c7",
+      "value": 131.00844268082707
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-08-01",
+      "made_on": "2020-08-08",
+      "context_sha256": "a3484be3755f3fa8ac942a0b8d5ae5df9555877aa2658c89d2326e99bcabf41c",
+      "value": 205.08826510281804
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-09-01",
+      "made_on": "2020-09-05",
+      "context_sha256": "37609e21305ae59c5432fc7c2bd5d20e42ce546fd0ca85e978c63d15f925bc8d",
+      "value": 370.7731796348624
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-10-01",
+      "made_on": "2020-10-03",
+      "context_sha256": "769fe0a87b418d4a5e9d63cceb4befd28de0d55e85e515d6b986fca858c477da",
+      "value": 397.8024347025569
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-11-01",
+      "made_on": "2020-11-07",
+      "context_sha256": "bac6cbe19a212f13c2a2d212f33c25e85eb3d2cb9c71e7bc1b517fcb7109b688",
+      "value": 422.3817530060111
+    },
+    {
+      "target": "payrolls",
+      "period": "2020-12-01",
+      "made_on": "2020-12-05",
+      "context_sha256": "f2b1bbd297a7642c29324209262ca9c765cb47363c5faf02af30612c32974b4a",
+      "value": 168.36271071676933
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-01-01",
+      "made_on": "2021-01-09",
+      "context_sha256": "fbed47060a889dd961f6fc5df579ecf1352124ae143185224e859aa3eaca70d0",
+      "value": -20.82211415861102
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-02-01",
+      "made_on": "2021-02-06",
+      "context_sha256": "e767e178dba60461a91ef90e749ffe9d4a14d94fa16ecccee5c9b166bf7c2ed7",
+      "value": 226.98299406022892
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-03-01",
+      "made_on": "2021-03-06",
+      "context_sha256": "30296bbaa7123f3338cd1deedf64488682d1baacc0ef29a13c1b8949196b097e",
+      "value": 140.78788817607614
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-04-01",
+      "made_on": "2021-04-03",
+      "context_sha256": "0ccf9876cdfbdd0bc240f884a5e526b06b40d641ca733b273c06d1af89436e1a",
+      "value": 2194.5821397590344
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-05-01",
+      "made_on": "2021-05-08",
+      "context_sha256": "488435e4f5881d1f54d4423d1541c9a7f6cb2021698007b65b5977757872a853",
+      "value": 158.1493663384533
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-06-01",
+      "made_on": "2021-06-05",
+      "context_sha256": "c9c78f326b33405516dabee00c32eb333b5810cc138cacd32a233c23fce056b9",
+      "value": 242.22868235472245
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-07-01",
+      "made_on": "2021-07-03",
+      "context_sha256": "b2401ecc8d9fa5f8261b8afa318794c2c060a5659fdc1ec0c20a26126729a512",
+      "value": 249.62291628396727
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-08-01",
+      "made_on": "2021-08-07",
+      "context_sha256": "8920d21f88617d1420302ffa8e98f47b8554084d7a6b6f8693bc7fca6d00c221",
+      "value": 461.0843567919603
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-09-01",
+      "made_on": "2021-09-04",
+      "context_sha256": "90115617f61d9b85e863ed9c86c1dac72092a1fae5263c790763c09dbbbcf4d0",
+      "value": 163.17484018168653
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-10-01",
+      "made_on": "2021-10-09",
+      "context_sha256": "538891b846b3684eac1a229d4af930961eaf4358781de6cde31dc9e1000bfdb4",
+      "value": 160.0865367875247
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-11-01",
+      "made_on": "2021-11-06",
+      "context_sha256": "9e33d740fc83ebbab28767a3efa2f234444ee65ef183d9c3426ee90fd2109ea3",
+      "value": 347.9588283585085
+    },
+    {
+      "target": "payrolls",
+      "period": "2021-12-01",
+      "made_on": "2021-12-04",
+      "context_sha256": "1d6cca45043200107d088ca7a0523129afa71440a1f153334ccb0d24e2d5a9a0",
+      "value": 180.7377612406418
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-01-01",
+      "made_on": "2022-01-08",
+      "context_sha256": "75fa5a51ab018246cdb552d8a1d92b55b1db6a8191b869f131d7251bca8c26cf",
+      "value": 166.12172326026484
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-02-01",
+      "made_on": "2022-02-05",
+      "context_sha256": "c9b02d17b72f14d44f4eae043dafd3be62bdf78a31597c901c7911bd474966d4",
+      "value": 235.29567139702678
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-03-01",
+      "made_on": "2022-03-05",
+      "context_sha256": "a705dda9aa57fcc74a918ed79bea83ca57fb79562c805c16b800cfc6def27da7",
+      "value": 461.28823642604385
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-04-01",
+      "made_on": "2022-04-02",
+      "context_sha256": "4d01d95311b3e8d963fc44f1e0e4e3e1f0908dbbad474fde8cdecd8b8959c057",
+      "value": 334.96062921415165
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-05-01",
+      "made_on": "2022-05-07",
+      "context_sha256": "1eba27e7db5011eaeaeb749cb6a086c1e366944c01727273bae598f0aca4e682",
+      "value": 184.1744212067856
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-06-01",
+      "made_on": "2022-06-04",
+      "context_sha256": "57b30872007006e44121f6680bb5800e2928d4c274e46f1a1d8bf04db30ef1c0",
+      "value": 317.55543678861073
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-07-01",
+      "made_on": "2022-07-09",
+      "context_sha256": "44cfeceac440ef83459826a4d30683fab6fcd9fe49f6ca0679ccce88a727c2e2",
+      "value": 344.64124015642693
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-08-01",
+      "made_on": "2022-08-06",
+      "context_sha256": "405a10330e9c1c5a4d8d18debf81ab850d73e59d0e5216ec6d427bf423ffda03",
+      "value": 469.0731623462928
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-09-01",
+      "made_on": "2022-09-03",
+      "context_sha256": "e2f0f74e7a512ab30fa8f30910cbc79f163519cf3db7f45c6be053ddfbf3e3d8",
+      "value": 191.39871358445586
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-10-01",
+      "made_on": "2022-10-08",
+      "context_sha256": "88bbc29dd3f9adaceec9631335dbf6f768181c5723aec1e35dd9a26315686f0f",
+      "value": 169.25115376031533
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-11-01",
+      "made_on": "2022-11-05",
+      "context_sha256": "ec936c0efd7d7d5694e83b99b1bf4b50dae017e05278d07f1175b38023d04fc2",
+      "value": 163.7462262478352
+    },
+    {
+      "target": "payrolls",
+      "period": "2022-12-01",
+      "made_on": "2022-12-03",
+      "context_sha256": "e30e03e9128397084d3f318da697f4bf256fa16c10dd8e5a96e230ad7029ca41",
+      "value": 178.94216160120465
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-01-01",
+      "made_on": "2023-01-07",
+      "context_sha256": "0a19631c71ff93b25ea39526e66f93cfebc7e41890df8e39d1bf31aab8e23bdf",
+      "value": 172.91268634352977
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-02-01",
+      "made_on": "2023-02-04",
+      "context_sha256": "2d7fd7f0416abd43dc6bbb45862862edcafd148fd24d08ff1f30adbd38f53214",
+      "value": 372.7226917840543
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-03-01",
+      "made_on": "2023-03-11",
+      "context_sha256": "60e24c0d4c2e6c18bc099d454ecb2008d3f8304054ff8b1bc45dba1478c2ac4d",
+      "value": 201.9437723863871
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-04-01",
+      "made_on": "2023-04-08",
+      "context_sha256": "7fae82cd6a5ebab182db917365ff0100be74c430f67be94c54943d71ae151f40",
+      "value": 206.8783049866167
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-05-01",
+      "made_on": "2023-05-06",
+      "context_sha256": "47f22788b6da7de32f8e197c7d4d1bf1ae8afd43fea7b309815e0e8ebd7a48a4",
+      "value": 185.79165728238056
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-06-01",
+      "made_on": "2023-06-03",
+      "context_sha256": "d7955ba657a8a7b784e5832345e63072e5b9dacf91350a6481a937a7600c96ce",
+      "value": 184.9187044308621
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-07-01",
+      "made_on": "2023-07-08",
+      "context_sha256": "46250eabf1dc4c244df36a79cc2978511eec9449f78c653249b86398a22995ab",
+      "value": 202.22134238092764
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-08-01",
+      "made_on": "2023-08-05",
+      "context_sha256": "e997dbe4650feaccd983e001a2e6ff3cb740046ef2e0c0391cc77971a0527088",
+      "value": 185.48913492782233
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-09-01",
+      "made_on": "2023-09-02",
+      "context_sha256": "1966e44f275f7ef540f07f3da6f2ceea952208b75fffd58bf70a4be997ac969d",
+      "value": 166.2183984431241
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-10-01",
+      "made_on": "2023-10-07",
+      "context_sha256": "64018a9a36bfa4a959217e3882c0b113db02f9ca6d663d8857806743bab88e46",
+      "value": 179.03679809716908
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-11-01",
+      "made_on": "2023-11-04",
+      "context_sha256": "00190c799908b3953bdfd3329b2056a4c1950a02fb9d8fe2ca61a10b756b3e38",
+      "value": 155.42823287257994
+    },
+    {
+      "target": "payrolls",
+      "period": "2023-12-01",
+      "made_on": "2023-12-09",
+      "context_sha256": "e2bf112c734b76ba3e9512b7825a1c944250084436835c00d22963d95f8c477f",
+      "value": 185.5600788047972
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-01-01",
+      "made_on": "2024-01-06",
+      "context_sha256": "ad8dab7484e42e41b7f8fbc16aa901a26d81ab6c236bd8af92e40aba5af33963",
+      "value": 167.99232922250326
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-02-01",
+      "made_on": "2024-02-03",
+      "context_sha256": "84b05d8605557efe1eda4b87cbd01108b599c5e50eae7eebe22e43b801919b60",
+      "value": 309.0075939145989
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-03-01",
+      "made_on": "2024-03-09",
+      "context_sha256": "75a30c43d32a69972e32cbb295d750d33479b3d52745d5b9e2d425a11a435e79",
+      "value": 190.28324566923635
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-04-01",
+      "made_on": "2024-04-06",
+      "context_sha256": "da8cd484b0d728e9207390cc56e3b3bb7de633995b358964707c252c7be11b6f",
+      "value": 199.1889955056393
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-05-01",
+      "made_on": "2024-05-04",
+      "context_sha256": "e98c6a883852c846e9278f7b5088eb82c1e75ed38aae4614e6b107b85fc9cfd2",
+      "value": 179.6669194300923
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-06-01",
+      "made_on": "2024-06-08",
+      "context_sha256": "0b61829e9fefe9ba7133104ebd9c8d70dde9e456118b54151c2ed74504b420dd",
+      "value": 196.18649672970795
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-07-01",
+      "made_on": "2024-07-06",
+      "context_sha256": "f8abe4e44431fcd13ebde076d891119c7cbd3028d3798193821c28114470c4c3",
+      "value": 175.95789340843433
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-08-01",
+      "made_on": "2024-08-03",
+      "context_sha256": "18f6dd80a4fb28b3aa51f721534ab3f1bb3f808c4f9f020c97e20d15d10871ba",
+      "value": 157.275109718601
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-09-01",
+      "made_on": "2024-09-07",
+      "context_sha256": "d4fc769bb8c70db1547f4c75de0a2fbc778f367b35978d7d6975d1f95d92a23c",
+      "value": 154.57548089134846
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-10-01",
+      "made_on": "2024-10-05",
+      "context_sha256": "78c124de59257d13d6b03d759e55e59b528e539d78fae8d680bee2093a09fd2f",
+      "value": 177.54506977308938
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-11-01",
+      "made_on": "2024-11-02",
+      "context_sha256": "c7bb40e6e5decb8026628fa86606d01d41589df113a875495f1de87d510d7fce",
+      "value": 61.08345315284835
+    },
+    {
+      "target": "payrolls",
+      "period": "2024-12-01",
+      "made_on": "2024-12-07",
+      "context_sha256": "f39154cead75d2ff55580416f923bc6c2ce72efcb252cb1d14645a7c59591179",
+      "value": 156.08677424448
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-01-01",
+      "made_on": "2025-01-11",
+      "context_sha256": "e5732f7ffdcf5fc9cf380a67776e4bf0c23fd334bcd898aaf42b16945d97ec43",
+      "value": 165.32872413019675
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-02-01",
+      "made_on": "2025-02-08",
+      "context_sha256": "5d1afcd9ea25ec8c7eade7864e4677f0311afa7df4a4b0c6ccd0169cc4475777",
+      "value": 158.85624067299437
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-03-01",
+      "made_on": "2025-03-08",
+      "context_sha256": "0d1167227bf0dad3a82aa876eb4427523ea5c0ea3528d2e4c4eed9b8f1f78428",
+      "value": 177.1548043358797
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-04-01",
+      "made_on": "2025-04-05",
+      "context_sha256": "d1d46db72c63ba15c617fe23c9f89d9f4d45a52a5dfcc4b8b4c5b34caab3d7db",
+      "value": 167.06990632201774
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-05-01",
+      "made_on": "2025-05-03",
+      "context_sha256": "8d3aad3e2cae76b9df3270f692e6c8161675f501e609c27ad48217204441270e",
+      "value": 167.19637354683505
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-06-01",
+      "made_on": "2025-06-07",
+      "context_sha256": "2f5fbf769dd506ca080fcec9eb5ee9d41600e9245fcf304e405f25310ed55c6c",
+      "value": 158.57661198582616
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-07-01",
+      "made_on": "2025-07-04",
+      "context_sha256": "b0b5d25a0f4fe3b5767d8a4f8217b578a261d5b2d62e02b8af841db7520bdda1",
+      "value": 178.2492922268412
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-08-01",
+      "made_on": "2025-08-02",
+      "context_sha256": "25fcb4dd84b33dc2e09766d82542a0b1ee3e2f7296d95ce3365e5f7f233b9bce",
+      "value": 135.51125677123855
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-09-01",
+      "made_on": "2025-09-06",
+      "context_sha256": "a2e941bd1dfa27055fd5a8e4308a0b27aa9c3bd9576215f8ca9b1f5cf05064aa",
+      "value": 126.21313129131167
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-10-01",
+      "made_on": "2025-11-21",
+      "context_sha256": "8a3ae74678127465a31b5abe530ed436889cf64f77c0363bada0ba612d7034a2",
+      "value": 122.03269632342983
+    },
+    {
+      "target": "payrolls",
+      "period": "2025-12-01",
+      "made_on": "2025-12-17",
+      "context_sha256": "b2f6482f7be10dc6e1da6b065630ebc51061b032f1baecfa360a6876fd71d5f5",
+      "value": 90.38023266684439
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-01-01",
+      "made_on": "2026-01-10",
+      "context_sha256": "7adf63b5ada70f0564a5d9e4ea33e5219c08554daff0579f1181914da263b90a",
+      "value": 106.73026360487881
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-02-01",
+      "made_on": "2026-02-12",
+      "context_sha256": "69371fd3802b3727e85cff04e21070b352b522df4c03f6c0d61e3e263fadb2f4",
+      "value": 112.88632776546554
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-03-01",
+      "made_on": "2026-03-07",
+      "context_sha256": "734a8c7818936ba2d8c1500d45278a164b3bc2fe1afebd479d302ec20b2bab37",
+      "value": -2.5822011414038695
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-04-01",
+      "made_on": "2026-04-04",
+      "context_sha256": "0f0e98f66f0c12353a0eb282cbfcf1cf1a1b9a287f86c8cfd93c03e4246794eb",
+      "value": 104.31704619794174
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-05-01",
+      "made_on": "2026-05-09",
+      "context_sha256": "01f58170ab1fd40216f8197f86d0231525534a026ba7930417edfa1e4b959b3d",
+      "value": 123.6313093164913
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-06-01",
+      "made_on": "2026-06-06",
+      "context_sha256": "c4bb99b51bb66fa77bb55826c86a6d16cedd7adbd3f00fa4e2495e80537b0eb0",
+      "value": 157.92899762685173
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-07-01",
+      "made_on": "2026-07-03",
+      "context_sha256": "ddd01b6cf0630cd6a64a2ab28e4b79196ea4bfe7f2ca40d0b0f70e7e7f443262",
+      "value": 125.96091438163594
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-08-01",
+      "made_on": "2026-08-08",
+      "context_sha256": "52b39b52482fcc5b4449215d3923c276f1952a1cac309e09d97abe553fff9ddc",
+      "value": 41.650412149173896
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-09-01",
+      "made_on": "2026-09-05",
+      "context_sha256": "49e2050554d4eb339f8da9cc916d86bc160e4b0afda3c7d758c0937695bfd943",
+      "value": 140.88147982785756
+    }
+  ],
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.5.5"
+  }
+}

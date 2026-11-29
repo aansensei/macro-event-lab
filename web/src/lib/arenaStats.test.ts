@@ -141,3 +141,24 @@ it("compares a contestant with the naive forecast over the periods the contestan
   // and the naive miss in the skipped period does not count
   expect(row.relative).toBeCloseTo(-50, 6);
 });
+
+it("uses only post-cutoff shared periods for clean relative errors and worst-period shares", () => {
+  const data = structuredClone(arenaFixture);
+  const before = data.forecasts[0]!, after = data.forecasts[1]!;
+  before.actual = 1; before.values = { naive: 11, "fixture-b": 9 };
+  after.actual = 1; after.values = { naive: 2, "fixture-b": 1.5 };
+  data.contestants.find((c) => c.id === "fixture-b")!.kind = "foundation";
+  data.leakage = [{ contestant: "fixture-b", cutoff_rule: "weights_release_date",
+    cutoff: before.made_on, n_before: 1, n_after: 1, rmse_before: null, rmse_after: null }];
+  data.scores = data.scores.map((row) => ({ ...row, window: "clean",
+    ...(row.contestant === "fixture-b" ? { n: 1, rmse: 0.5, mae: 0.5 } : {}) }));
+  const result = leaderboardRows(data, "gdp", "clean").find((r) => r.contestant === "fixture-b")!;
+  expect(result.relative).toBeCloseTo(-50, 8);
+  expect(result.worstShare).toBe(1);
+  before.values = { naive: 999, "fixture-b": -999 };
+  expect(leaderboardRows(data, "gdp", "clean").find((r) => r.contestant === "fixture-b")?.relative).toBeCloseTo(-50, 8);
+  data.leakage = [];
+  const unknown = leaderboardRows(data, "gdp", "clean").find((r) => r.contestant === "fixture-b")!;
+  expect(unknown.relative).toBeNull();
+  expect(unknown.worstShare).toBeNull();
+});

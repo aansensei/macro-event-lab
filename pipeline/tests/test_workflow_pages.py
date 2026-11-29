@@ -192,7 +192,7 @@ def test_a_push_that_changes_only_the_site_reuses_the_published_data() -> None:
     mode_step = _find_step(steps, "Choose a full rebuild or reuse the published data")
     assert re.search(r"(?m)^\s*id:\s*mode\s*$", mode_step)
     # a change under the pipeline, the workflows, the ledger or the container rebuilds everything
-    assert r"^(pipeline/|\.github/|ledger/|Dockerfile)" in mode_step
+    assert r"^(pipeline/|\.github/|ledger/|models/|Dockerfile)" in mode_step
     assert 'echo "full=$full" >> "$GITHUB_OUTPUT"' in mode_step
     # the files fetched from the published site are exactly the public data allowlist
     fetched = set(re.search(r"for name in ([^;]+); do", mode_step).group(1).split())
@@ -232,3 +232,15 @@ def test_every_heavy_step_runs_only_on_a_full_rebuild() -> None:
     for step in steps:
         if "npm run build" in step or "upload-pages-artifact" in step:
             assert "steps.mode.outputs.full" not in step
+
+
+def test_browser_sql_runs_actual_wasm_before_build_and_requires_explicit_enable() -> None:
+    text = WORKFLOW_PATH.read_text(encoding="utf-8")
+    steps = _split_steps(_extract_job_block(text, "build"))
+    sql = _find_step(steps, "Verify and bundle the browser SQL engine")
+    assert "npm ci --prefix sql --ignore-scripts" in sql
+    assert "tsc --noEmit --project sql/tsconfig.json" in sql
+    assert sql.index("node sql/smoke.mjs") < sql.index("node scripts/buildSqlEngine.mjs")
+    assert text.index("node scripts/buildSqlEngine.mjs") < text.index("- run: npm run build")
+    assert 'VITE_SQL_ENABLED: "true"' in text
+    assert "web/sql/package-lock.json" in text

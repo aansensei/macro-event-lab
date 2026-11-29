@@ -7,9 +7,10 @@ import math
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 
-from macro_event_lab.arena import calibration, conformal, contestants, metrics
+from macro_event_lab.arena import calibration, conformal, contestants, metrics, yield_curve
 from macro_event_lab.arena.ensemble import ensemble_forecast
 from macro_event_lab.arena.harness import (
     origin_forecasts,
@@ -30,7 +31,8 @@ from macro_event_lab.config import Paths
 SCHEMA_VERSION = 1
 LEVEL = 0.9
 DIGITS = 4
-ORDER = ("naive", "ar", "ridge", "factor_ridge", "lasso", "ensemble", "spf")
+ORDER = ("naive", "ar", "ridge", "factor_ridge", "lasso", "ensemble", "spf", "yield_ridge",
+         "foundation_a", "foundation_b", "lightgbm")
 NESTED_PAIRS = (("naive", "ar"), ("ar", "ridge"))
 REGIMES = (
     ("2000_2009", "2000 to 2009", 2000, 2009),
@@ -261,6 +263,17 @@ def _live(
             target, frame, survey, train_x, train_y, train_release, train_made_on,
             x_now, period, information_date, parts,
         )
+        if train_x is not None and x_now is not None:
+            historical_origins = origins.filter(pl.col("target") == target).sort("period")
+            extended = yield_curve.extend_features(observations, historical_origins, _hist)
+            truth_periods = set(frame["period"].to_list())
+            train_periods = [r["period"] for r in historical_origins.iter_rows(named=True)
+                             if r["period"] in truth_periods and r["period"] in _hist]
+            current = yield_curve.extend_features(observations, live_origin, {period: x_now})
+            raw["yield_ridge"] = yield_curve.forecast(
+                np.vstack([extended[p] for p in train_periods]), train_y,
+                train_release, train_made_on, current[period], information_date,
+            )
         if forecasts is not None:
             raw["ensemble"] = ensemble_forecast(forecasts, target, period, information_date, raw)
         values = {name: _round(raw[name]) for name in ORDER if raw.get(name) is not None}
@@ -280,6 +293,7 @@ def _live(
 
 def build_arena(
     observations: pl.DataFrame, survey: pl.DataFrame | None, information_date: date,
+    foundation_results: list[dict] | None = None,
 ) -> dict[str, object]:
     targets = first_print_targets(observations)
     origins = build_origins(targets, survey)
@@ -298,7 +312,7 @@ def build_arena(
             entry["intervals"][row["contestant"]] = {
                 "level": LEVEL, "lo": _round(row["lo"]), "hi": _round(row["hi"]),
             }
-    return {
+    payload = {
         "schema_version": SCHEMA_VERSION,
         "information_date": information_date.isoformat(),
         "targets": [
@@ -318,13 +332,25 @@ def build_arena(
         "calibration": _calibration(forecasts),
         "live": _live(observations, targets, origins, survey, information_date, forecasts),
     }
+    if foundation_results:
+        from macro_event_lab.arena.foundation_export import add_foundations
+
+        add_foundations(payload, targets, origins, foundation_results, observations)
+    return payload
 
 
-def write_arena(paths: Paths, information_date: date, out_dir: Path | None = None) -> Path:
+def write_arena(
+    paths: Paths, information_date: date, out_dir: Path | None = None,
+    model_results_dir: Path | None = None,
+) -> Path:
     observations = pl.read_parquet(paths.silver / "alfred_observations.parquet")
     survey_path = paths.silver / "spf_forecasts.parquet"
     survey = pl.read_parquet(survey_path) if survey_path.exists() else None
-    payload = build_arena(observations, survey, information_date)
+    results = [] if model_results_dir is None else [
+        json.loads(path.read_text(encoding="utf-8"))
+        for name in ("chronos2", "timesfm25", "lightgbm")
+        if (path := model_results_dir / f"{name}.json").exists()]
+    payload = build_arena(observations, survey, information_date, results)
     target_dir = out_dir or paths.root / "web_public"
     target_dir.mkdir(parents=True, exist_ok=True)
     path = target_dir / "arena.json"

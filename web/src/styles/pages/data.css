@@ -1,4 +1,16 @@
 .data-page { width: 100%; min-width: 0; max-width: 1000px; }
+.sql-workbench { margin-block: 20px; padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); min-width: 0; }
+.sql-workbench > summary { font-weight: 600; cursor: pointer; min-height: 44px; }
+.sql-toolbar, .sql-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 14px; }
+.sql-toolbar .select { min-width: 0; max-width: 100%; }
+.sql-editor { display: block; width: 100%; min-width: 0; min-height: 170px; margin-top: 8px; padding: 12px; border: 1px solid var(--border-control); border-radius: 7px; background: var(--bg); color: var(--text); font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.6; resize: vertical; }
+.sql-results { max-width: 100%; max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 7px; }
+.sql-results table { border-collapse: collapse; min-width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sql-results caption { text-align: left; padding: 12px; color: var(--text-muted); }
+.sql-results th, .sql-results td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; max-width: 35ch; overflow-wrap: anywhere; }
+.sql-results th { position: sticky; top: 0; background: var(--surface); }
+.sql-actions button:disabled { cursor: wait; color: var(--text-muted); }
+@media (max-width: 639px) { .sql-workbench { padding: 12px; } .sql-editor { font-size: 16px; } }
 .data-intro p, .data-section > p { max-width: 70ch; }
 .data-section { margin-block: 32px; }
 .data-downloads {

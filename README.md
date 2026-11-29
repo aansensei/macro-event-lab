@@ -23,8 +23,8 @@ What the public site shows:
 - **Revisions:** how the first published CPI, payrolls and GDP numbers changed later.
 - **GDP nowcast:** a live nowcast built only from data that was public before each release.
 - **Data status:** the age of each source and the quality checks that ran.
-- **Forecast arena:** professional forecasters and classical models, scored point in time against the first published number. Every target has a naive baseline, an autoregression, ridge, principal component ridge and LASSO; GDP growth also has the survey median. The rules are fixed in advance in [`pipeline/EVAL_PROTOCOL.md`](pipeline/EVAL_PROTOCOL.md).
-- **Next releases:** the scheduled CPI, jobs and GDP releases with every contestant's forecast, a countdown, a calendar file and a news feed, and for each contestant the chance, estimated from its own recent errors, that the number ends above a chosen level.
+- **Forecast arena:** professional forecasters, classical models and pinned zero-shot models, scored point in time against the first published number. The additional contestants include an online ensemble, a separate ridge with the yield spread and LightGBM. Chronos-2 and TimesFM 2.5 have separate all-period and post-proxy windows and a cutoff audit. GDP growth also has the survey median. The rules and dated roster additions are in [`pipeline/EVAL_PROTOCOL.md`](pipeline/EVAL_PROTOCOL.md).
+- **Next releases:** the scheduled CPI, jobs and GDP releases with available live forecasts, a countdown, a calendar file and a news feed, and each eligible contestant's chance, estimated from its own recent errors, that the number ends above a chosen level. Recorded author forecasts link to their reasoning notes.
 - **Reactions:** how the 2 and 10 year Treasury yields moved on release days against the size of the surprise, described and never read as a cause.
 - **Live proof:** the forecast ledger (each row hashed with the one before it), the time of the last data refresh and the next release, each linked to its evidence.
 - **Economist's notes:** a prediction and its reasoning written before a release and never edited afterwards, and a **build journal** of what went wrong and how it was fixed.
@@ -51,7 +51,7 @@ Five ideas carry the whole project.
 
 ## The contestants
 
-Every model is fitted only on data that was public on the forecast date, refit at every origin, and scored against the first published number. The formulas, the features, the penalty grids and the scoring rules are written out in [`docs/MODELS.md`](docs/MODELS.md).
+Every classical fit uses only data public on the forecast date and is refit at every origin. Foundation models receive the public first-print history without fine-tuning. Every forecast is scored against the first published number. The formulas, features, penalty grids and scoring rules are written out in [`docs/MODELS.md`](docs/MODELS.md).
 
 | Contestant | What it does | Targets |
 | --- | --- | --- |
@@ -61,9 +61,15 @@ Every model is fitted only on data that was public on the forecast date, refit a
 | Ridge on principal components | Principal components of the indicators, then ridge on 1 to 4 of them | GDP, inflation, payrolls |
 | LASSO | L1 penalized regression solved by coordinate descent | GDP, inflation, payrolls |
 | Survey median | Median forecast of the Survey of Professional Forecasters | GDP |
-| Two foundation models | On the roadmap, part of the evaluation protocol, not yet run | not yet |
+| Online ensemble | Weights experts by errors already public at the origin | GDP, inflation, payrolls |
+| Ridge with yield spread | A separate ridge with the last public 10 year minus 2 year yield spread | GDP, inflation, payrolls |
+| LightGBM | Small boosted trees with the L2 penalty chosen by an inner walk forward | GDP, inflation, payrolls |
+| Chronos-2 and TimesFM 2.5 | Pinned pretrained models, zero-shot medians on regular first-print histories | GDP, inflation, payrolls |
+| Author | A point and reasoning recorded before publication, scored prospectively only | Recorded releases only |
 
 Intervals are 90 percent split conformal intervals from the last 40 errors. Differences from the naive forecast use a Diebold and Mariano test with the Harvey, Leybourne and Newbold correction. Results are preliminary and the arena names no winner.
+
+The foundation training cutoffs are not published. Their clean windows use the earlier of each public repository's creation and first commit dates as a proxy, not proof of no overlap. The saved historical outputs and the steps to reproduce them are in [`models/README.md`](models/README.md). The default daily build validates and scores those outputs without downloading model weights or changing older contestants' predictions.
 
 ## Repo layout
 

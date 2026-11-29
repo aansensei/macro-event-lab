@@ -3,6 +3,7 @@ import { loadLedgerTrack } from "../data/ledgerTrack";
 import { useResource } from "../hooks/useResource";
 import { arenaValue } from "../lib/arenaWords";
 import { HowToRead } from "./HowToRead";
+import { AuthorForecast } from "./AuthorForecast";
 
 export function LiveTrackRecord({ target, contestants }: { target: ArenaTarget; contestants: Contestant[] }) {
   const { state } = useResource(loadLedgerTrack);
@@ -11,11 +12,12 @@ export function LiveTrackRecord({ target, contestants }: { target: ArenaTarget; 
   const scored = data.scored.filter((row) => row.target === target.id);
   const pending = data.pending.filter((row) => row.target === target.id);
   const waiting = pending.reduce((n, row) => n + row.rows, 0);
-  const label = (id: string) => contestants.find((c) => c.id === id)?.label ?? id;
+  const label = (id: string) => id === "author" ? "An Nguyen" : contestants.find((c) => c.id === id)?.label ?? id;
   return <section className="live-track" aria-labelledby="live-track-title">
     <p className="section-kicker">Recorded before. Checked after.</p>
     <h3 className="t-h3" id="live-track-title">Live verified track record</h3>
     <p className="muted">A separate record of forecasts locked before publication. Historical replays stay in the leaderboard above.</p>
+    {(data.author_forecasts ?? []).filter((row) => row.target === target.id).map((row) => <AuthorForecast key={row.reference_period} record={row} unit={target.unit} />)}
     {!scored.length ? <div className="track-waiting" role="status">
       <span className="track-count num">{waiting}</span>
       <div><strong>{waiting ? "Forecasts awaiting their first published number" : "No forecasts awaiting publication"}</strong>

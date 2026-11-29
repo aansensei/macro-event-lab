@@ -30,11 +30,13 @@ KINDS = {
     "naive": "baseline", "ar": "classical", "ridge": "classical",
     "factor_ridge": "classical", "lasso": "classical", "spf": "human",
     "ensemble": "classical",
+    "yield_ridge": "classical",
 }
 LABELS = {
     "naive": "Naive", "ar": "Autoregression", "ridge": "Ridge",
     "factor_ridge": "Factors and ridge", "lasso": "LASSO", "spf": "Professional forecasters",
     "ensemble": "Online ensemble",
+    "yield_ridge": "Ridge with yield spread",
 }
 NOTES = {
     "naive": "Repeats the previous first published number.",
@@ -45,6 +47,8 @@ NOTES = {
     "spf": "Median of the Survey of Professional Forecasters for the current quarter.",
     "ensemble": ("Weights the other contestants by how well each did in releases that were "
                  "already public, then averages their forecasts."),
+    "yield_ridge": ("A separate ridge using the same indicators plus the last common day's "
+                    "10 year minus 2 year Treasury yield, published before the origin."),
 }
 
 

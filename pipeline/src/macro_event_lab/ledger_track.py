@@ -73,4 +73,13 @@ def score_ledger(
         "pending": [{"target": t, "reference_period": p, "rows": n}
                     for (t, p), n in sorted(pending.items())],
         "summary": summary, "ledger_rows": len(rows),
+        "author_forecasts": [{
+            "target": r["target"], "reference_period": r["reference_period"],
+            "forecast": r["point_forecast"], "recorded_at_utc": r["recorded_at_utc"],
+            "release_date": r["release_date"], "note_path": r["note_path"],
+            "note_sha256": r["note_sha256"],
+            "status": ("pending" if (r["target"], r["reference_period"]) not in prints else
+                       "scored" if r["recorded_at_utc"][:10] <
+                       prints[(r["target"], r["reference_period"])]["release_date"] else "late"),
+        } for r in rows if r["model_id"] == "author" and "note_sha256" in r],
     }

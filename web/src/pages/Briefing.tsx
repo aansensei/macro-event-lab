@@ -1,11 +1,13 @@
 import { Icon } from "../components/Icon";
 import { ReleaseOdds } from "../components/ReleaseOdds";
 import { ForecastPush } from "../components/ForecastPush";
+import { AuthorForecast } from "../components/AuthorForecast";
 import { PageGuide } from "../components/PageGuide";
 import { ResourceError } from "../components/ResourceError";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { loadArena, type Arena } from "../data/arena";
 import { BRIEFING_NOT_BUILT, loadBriefing, type BriefingRelease } from "../data/briefing";
+import { loadLedgerTrack, type AuthorRecord } from "../data/ledgerTrack";
 import { useResource } from "../hooks/useResource";
 import { daysUntil, formatReleaseDate, periodTitle } from "../lib/briefingWords";
 import { noteForRelease } from "../lib/notesIndex";
@@ -30,7 +32,7 @@ function formatNumber(value: number): string {
   return Number.isInteger(value) ? value.toFixed(1) : value.toFixed(2);
 }
 
-function ReleaseCard({ release, informationDate, arena }: { release: BriefingRelease; informationDate: string; arena: Arena | null }) {
+function ReleaseCard({ release, informationDate, arena, author }: { release: BriefingRelease; informationDate: string; arena: Arena | null; author?: AuthorRecord }) {
   const live = arena?.live.find((row) => row.target === release.target && row.period === release.period);
   const hasSchedule = release.release_date !== null;
   const note = noteForRelease(release.target, release.release_date);
@@ -69,6 +71,7 @@ function ReleaseCard({ release, informationDate, arena }: { release: BriefingRel
     </p>
     {live && arena && <ReleaseOdds row={live} contestants={arena.contestants} unit={release.unit} />}
     {live && <ForecastPush row={live} unit={release.unit} />}
+    {author && <AuthorForecast record={author} unit={release.unit} />}
     {note && <p className="briefing-arena-link briefing-note-link">
       <a href={noteSearch(note.slug)}>Read the economist's note for this release <Icon name="arrow-right" size={16} /></a>
     </p>}
@@ -81,6 +84,8 @@ function ReleaseCard({ release, informationDate, arena }: { release: BriefingRel
 export function Briefing() {
   const { state, retry } = useResource(loadBriefing);
   const arenaState = useResource(loadArena).state;
+  const trackState = useResource(loadLedgerTrack).state;
+  const authors = trackState.kind === "ready" ? trackState.data.author_forecasts ?? [] : [];
   const arena = arenaState.kind === "ready" ? arenaState.data : null;
   if (state.kind !== "ready") {
     return <div className="briefing-page page-fade">
@@ -121,7 +126,7 @@ export function Briefing() {
       {data.releases.length === 0
         ? <p className="state-banner">No upcoming releases are listed in the current briefing.</p>
         : <div className="briefing-grid">
-          {data.releases.map((release) => <ReleaseCard key={`${release.target}:${release.period}`} release={release} informationDate={data.information_date} arena={arena} />)}
+          {data.releases.map((release) => <ReleaseCard key={`${release.target}:${release.period}`} release={release} informationDate={data.information_date} arena={arena} author={authors.find((row) => row.target === release.target && row.reference_period === release.period)} />)}
         </div>}
     </section>
 

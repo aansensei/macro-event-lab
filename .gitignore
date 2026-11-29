@@ -1,6 +1,7 @@
 # Python
 venv/
 .venv/
+.venv-models/
 env/
 __pycache__/
 *.py[cod]
@@ -20,6 +21,8 @@ __pycache__/
 
 # Web build
 web/node_modules/
+web/sql/node_modules/
+web/public/sql/
 web/dist/
 # market-derived JSON copied by `npm run sync-data`; published only after a terms review
 web/public/data/

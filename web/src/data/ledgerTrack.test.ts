@@ -26,3 +26,16 @@ it("loads valid JSON and reports missing or unreachable exports", async () => {
   fetcher.mockRejectedValue(new Error("offline"));
   await expect(loadLedgerTrack(fetcher)).rejects.toThrow(/could not be reached/);
 });
+
+it("accepts optional author records and rejects unsafe or incomplete provenance", () => {
+  const record = { target: "payrolls", reference_period: "2026-11-01", forecast: 100,
+    recorded_at_utc: "2026-11-28T06:00:00Z", release_date: "2026-12-04",
+    note_path: "notes/2026-12-04_payrolls_november.md", note_sha256: "a".repeat(64), status: "pending" };
+  const parse = (changes = {}) => parseLedgerTrack({ ...trackFixture, author_forecasts: [{ ...record, ...changes }] });
+  expect(parse().author_forecasts?.[0]?.forecast).toBe(100);
+  for (const change of [{ note_path: "notes/../../secret.md" }, { note_sha256: "bad" },
+    { recorded_at_utc: "yesterday" }, { status: "won" }, { forecast: Infinity }]) {
+    expect(() => parse(change)).toThrow();
+  }
+  expect(parseLedgerTrack(trackFixture).author_forecasts).toEqual([]);
+});

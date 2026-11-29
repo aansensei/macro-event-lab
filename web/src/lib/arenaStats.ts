@@ -11,9 +11,13 @@ export interface LeaderboardRow extends ArenaScore {
 }
 
 // the periods in which a contestant made a forecast that has been scored, as period start dates
-function scoredPeriods(arena: Arena, target: TargetId, contestant: string): Set<string> {
+function scoredPeriods(arena: Arena, target: TargetId, contestant: string, window: ArenaWindow = "all"): Set<string> {
   const periods = new Set<string>();
+  const audit = window === "clean" ? arena.leakage.find((row) => row.contestant === contestant) : undefined;
+  const foundation = arena.contestants.find((row) => row.id === contestant)?.kind === "foundation";
+  if (window === "clean" && foundation && (!audit || (audit.cutoff_rule !== "none" && audit.cutoff === null))) return periods;
   for (const row of arena.forecasts) {
+    if (audit?.cutoff && row.made_on <= audit.cutoff) continue;
     const value = row.values[contestant];
     if (row.target === target && row.actual !== null && value !== null && value !== undefined) periods.add(row.period);
   }
@@ -42,11 +46,12 @@ export function rmseWithoutYear(arena: Arena, target: TargetId, contestant: stri
   return rmseOverPeriods(arena, target, contestant, scoredPeriods(arena, target, contestant), year);
 }
 
-export function worstPeriodShare(arena: Arena, target: TargetId, contestant: string): number | null {
+export function worstPeriodShare(arena: Arena, target: TargetId, contestant: string, periods?: Set<string>): number | null {
   const squares: number[] = [];
   for (const row of arena.forecasts) {
     const value = row.values[contestant];
     if (row.target !== target || row.actual === null || value === null || value === undefined) continue;
+    if (periods && !periods.has(row.period)) continue;
     squares.push((row.actual - value) ** 2);
   }
   const total = squares.reduce((sum, square) => sum + square, 0);
@@ -63,20 +68,19 @@ export function relativeToNaive(rmse: number | null, naiveRmse: number | null): 
 
 export function leaderboardRows(arena: Arena, target: TargetId, window: ArenaWindow): LeaderboardRow[] {
   const scores = arena.scores.filter((score) => score.target === target && score.window === window);
-  const naiveScore = scores.find((score) => score.contestant === "naive")?.rmse ?? null;
   const ordered = [...scores].sort((a, b) => (a.rmse ?? Infinity) - (b.rmse ?? Infinity)
     || a.contestant.localeCompare(b.contestant));
   let rank = 0;
   return ordered.map((score, index) => {
     // every comparison with the naive forecast uses only the periods this contestant forecast
-    const periods = scoredPeriods(arena, target, score.contestant);
-    const naiveSame = window === "all" ? rmseOverPeriods(arena, target, "naive", periods) : naiveScore;
+    const periods = scoredPeriods(arena, target, score.contestant, window);
+    const naiveSame = rmseOverPeriods(arena, target, "naive", periods);
     const without = window === "all" ? rmseOverPeriods(arena, target, score.contestant, periods, 2020) : null;
     const naiveWithout = window === "all" ? rmseOverPeriods(arena, target, "naive", periods, 2020) : null;
     if (score.rmse !== null && (index === 0 || score.rmse !== ordered[index - 1]?.rmse)) rank = index + 1;
     return { ...score, contestantInfo: arena.contestants.find((entry) => entry.id === score.contestant)!,
       rank: score.rmse === null ? null : rank, relative: relativeToNaive(score.rmse, naiveSame),
-      worstShare: worstPeriodShare(arena, target, score.contestant),
+      worstShare: worstPeriodShare(arena, target, score.contestant, periods),
       rmseWithout2020: without, relativeWithout2020: relativeToNaive(without, naiveWithout) };
   });
 }

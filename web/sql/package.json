@@ -1,0 +1,6 @@
+{
+  "name": "macro-event-lab-browser-sql",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@duckdb/duckdb-wasm": "1.33.1-dev65.0" }
+}

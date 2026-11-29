@@ -7,7 +7,7 @@ from datetime import date
 import numpy as np
 import polars as pl
 
-from macro_event_lab.arena import conformal, contestants
+from macro_event_lab.arena import conformal, contestants, yield_curve
 from macro_event_lab.arena.ensemble import add_ensemble
 from macro_event_lab.arena.targets import data_as_of
 
@@ -101,6 +101,10 @@ def run_walk_forward(
         features, train_x, train_y, train_release, train_made_on = training_panel(
             observations, targets, origins, target,
         )
+        extended = yield_curve.extend_features(observations, target_origins, features)
+        training_periods = [r["period"] for r in target_origins.iter_rows(named=True)
+                            if r["period"] in truth and r["period"] in features]
+        yield_x = np.vstack([extended[p] for p in training_periods]) if training_periods else None
         for origin in target_origins.iter_rows(named=True):
             period, made_on = origin["period"], origin["made_on"]
             if period not in truth:
@@ -109,6 +113,10 @@ def run_walk_forward(
                 target, frame, survey, train_x, train_y, train_release, train_made_on,
                 features.get(period), period, made_on,
             )
+            if yield_x is not None and period in extended:
+                forecasts["yield_ridge"] = yield_curve.forecast(
+                    yield_x, train_y, train_release, train_made_on, extended[period], made_on,
+                )
             for name, value in forecasts.items():
                 if value is None:
                     continue

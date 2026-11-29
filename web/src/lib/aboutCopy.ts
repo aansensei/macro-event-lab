@@ -44,7 +44,7 @@ const FAQ: [string, string][] = [
 ];
 
 const PUBLIC_COPY = {
-  lead: "An auditable, point-in-time forecast arena for US macro releases, built on ALFRED, FRED and professional forecaster surveys. Preliminary results are live for GDP growth, inflation and payrolls. Five contestants have run for each target, the survey median joins for GDP growth, and two planned time series foundation models have not run.",
+  lead: "An auditable, point-in-time forecast arena for US macro releases, built on ALFRED, FRED and professional forecaster surveys. Preliminary results cover GDP growth, inflation and payrolls, with classical models, an online ensemble and two zero-shot foundation models. The survey median joins for GDP growth. Foundation results have a separate cutoff audit and a short clean window.",
   glance: [
     [
       "The problem",
@@ -109,7 +109,7 @@ const PUBLIC_COPY = {
     ],
     [
       "Contestants",
-      "A naive baseline, an autoregression, ridge regression, ridge on principal components and LASSO for every target, plus the survey median for GDP growth. All are written for this project and refit at every forecast date. Two time series foundation models are planned and have not run.",
+      "A naive baseline, autoregression, ridge, principal component ridge and LASSO, plus an online ensemble, a separate ridge with the yield spread, LightGBM and the GDP survey median. Chronos-2 and TimesFM 2.5 run zero-shot on first prints available at each origin. Their clean windows use public repository dates as proxies for unpublished training cutoffs.",
     ],
     [
       "Pipeline",
@@ -135,7 +135,7 @@ const PUBLIC_COPY = {
     ],
     [
       "Which contestants are included, and how are they estimated?",
-      "A naive baseline, an autoregression, ridge regression, ridge on principal components and LASSO for GDP growth, inflation and payrolls, plus the survey median for GDP growth only. Every model is refit at each forecast date on the information available then. Two time series foundation models are planned and have not run.",
+      "The Arena includes baselines, classical models, an online ensemble, LightGBM, a separate ridge with the yield spread and two foundation models. The survey median covers GDP growth only. Classical fits use the public training window; Chronos-2 and TimesFM 2.5 use pinned pretrained weights without fine-tuning. The cutoff audit states the limitations of their clean windows.",
     ],
     [
       "Against which outcome is a forecast scored, and why not the revised value?",
