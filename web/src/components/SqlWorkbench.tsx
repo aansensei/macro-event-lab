@@ -21,6 +21,8 @@ export function SqlWorkbench({ createSession = loadSqlSession }: { createSession
     if (active.current) return;
     let query: string;
     try { query = limitedSql(sql); } catch (failure) {
+      // a refused query shows only its reason, never the table of the query before it
+      setResult(null); setMessage("The query did not run.");
       setError(failure instanceof Error ? failure.message : "Check the query."); return;
     }
     const controller = new AbortController();
@@ -39,7 +41,7 @@ export function SqlWorkbench({ createSession = loadSqlSession }: { createSession
       if (mounted.current) setMessage("Running your query.");
       const answer = await Promise.race([session.query(query), cancelled]);
       if (mounted.current && !controller.signal.aborted) {
-        setResult(answer); setMessage(answer.truncated ? `Showing the first ${SQL_ROW_LIMIT} rows. Narrow the query to see a smaller result.` : `${answer.rows.length} rows returned.`);
+        setResult(answer); setMessage(answer.truncated ? `Showing the first ${SQL_ROW_LIMIT} rows. Narrow the query to see a smaller result.` : `${answer.rows.length} ${answer.rows.length === 1 ? "row" : "rows"} returned.`);
       }
     } catch (failure) {
       if (!mounted.current) return;

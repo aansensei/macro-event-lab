@@ -25,6 +25,25 @@ it("loads nothing before Run and renders real zero, NULL and escaped text values
   expect(host.textContent).toContain("3 rows returned");
 });
 
+it("clears the earlier table when the next query is refused, and counts a single row in the singular", async () => {
+  const query = vi.fn().mockResolvedValue({ columns: ["n"], rows: [["746"]], truncated: false });
+  const createSession = vi.fn<SqlSessionFactory>().mockResolvedValue({ query, close: vi.fn() });
+  await act(async () => root.render(createElement(SqlWorkbench, { createSession })));
+  const run = () => host.querySelector<HTMLButtonElement>(".sql-actions button")!.click();
+  await act(async () => run());
+  expect(host.querySelector('[role="status"]')?.textContent).toBe("1 row returned.");
+  const editor = host.querySelector("textarea")!;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")!.set!.call(editor, "DROP TABLE revisions");
+    editor.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await act(async () => run());
+  expect(host.querySelector('[role="alert"]')?.textContent).toContain("Use one SELECT query");
+  expect(host.querySelector('[role="status"]')?.textContent).toBe("The query did not run.");
+  expect(host.querySelector("table")).toBeNull();
+  expect(query).toHaveBeenCalledTimes(1);
+});
+
 it("keeps no rows and truncated results distinct", async () => {
   const answer: SqlResult = { columns: ["value"], rows: [], truncated: false };
   const query = vi.fn().mockResolvedValue(answer);
