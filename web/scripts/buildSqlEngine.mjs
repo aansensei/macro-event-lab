@@ -20,6 +20,10 @@ await build({ configFile: false, root, base: "./", publicDir: false,
     rollupOptions: { input: join(root, "sql/engine.ts"), preserveEntrySignatures: "strict", output: { entryFileNames: "engine.js" } },
   },
 });
+// the bundler turns a templated asset path into a lookup in an empty object, which asks the server for "undefined"
+if (readFileSync(join(output, "engine.js"), "utf8").includes("Object.assign({})[")) {
+  throw new Error("The SQL engine bundle holds an empty address lookup; its table downloads would fail.");
+}
 const files = [];
 const pending = [""];
 while (pending.length) {

@@ -1,3 +1,9 @@
+/** The published copy of a table, one folder above the engine file that asks for it. The address of the engine is a
+ * parameter because the bundler rewrites a templated path that sits next to import.meta.url into an empty lookup. */
+export function tableUrl(name: string, engineUrl: string): URL {
+  return new URL(`../data/${name}.csv`, engineUrl);
+}
+
 /** Load the published tables before locking the database against external access. */
 export async function prepareDatabase(
   db: { registerFileBuffer(name: string, bytes: Uint8Array): unknown },

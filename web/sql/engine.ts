@@ -4,7 +4,7 @@ import mvpWorker from "@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url
 import eh from "@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url";
 import ehWorker from "@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url";
 import { readSqlResult, type SqlSession } from "../src/lib/sqlQuery";
-import { prepareDatabase } from "./setup";
+import { prepareDatabase, tableUrl } from "./setup";
 
 export async function createSession(signal: AbortSignal): Promise<SqlSession> {
   const bundle = await duckdb.selectBundle({ mvp: { mainModule: mvp, mainWorker: mvpWorker }, eh: { mainModule: eh, mainWorker: ehWorker } });
@@ -19,7 +19,7 @@ export async function createSession(signal: AbortSignal): Promise<SqlSession> {
     await db.open({ maximumThreads: 1 });
     const connection = await db.connect();
     await prepareDatabase(db, connection, async (name) => {
-      const response = await fetch(new URL(`../data/${name}.csv`, import.meta.url), { signal });
+      const response = await fetch(tableUrl(name, import.meta.url), { signal });
       if (!response.ok) throw new Error(`The ${name} table could not be loaded. Try again.`);
       return new Uint8Array(await response.arrayBuffer());
     }, signal);
