@@ -199,7 +199,10 @@ def test_a_push_that_changes_only_the_site_reuses_the_published_data() -> None:
     optional_match = re.search(r"for optional in ([^;]+); do", mode_step)
     optional_fetched = set(optional_match.group(1).split()) if optional_match else set()
     assert fetched <= _public_assets_allowlist()
-    assert optional_fetched == {"reactions.json"}
+    assert optional_fetched == {"reactions.json", "monitoring.json", "monitoring.csv",
+                                "run_manifest.json"}
+    # only the JSON files are checked as JSON, so the optional table is not thrown away
+    assert 'case "$optional" in *.json) jq empty' in mode_step
     assert optional_fetched <= _public_assets_allowlist()
     copy_step = _find_step(steps, "Copy only the public files into the site")
     copied = set(re.findall(r"web_public/([A-Za-z0-9_.]+)", copy_step))

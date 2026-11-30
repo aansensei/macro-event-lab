@@ -34,6 +34,9 @@ ALLOWED_PUBLIC_DATA_FILES = {
     "arena_forecasts.csv",
     "arena_scores.csv",
     "revisions.csv",
+    "monitoring.json",
+    "monitoring.csv",
+    "run_manifest.json",
 }
 
 

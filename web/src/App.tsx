@@ -17,6 +17,7 @@ import { Play } from "./pages/Play";
 import { Reactions } from "./pages/Reactions";
 import { Data } from "./pages/Data";
 import { Journal } from "./pages/Journal";
+import { Monitoring } from "./pages/Monitoring";
 import { Notes } from "./pages/Notes";
 
 export function App() {
@@ -41,6 +42,7 @@ export function App() {
     {route.page === "glossary" && <Glossary />}
     {route.page === "about" && <About />}
     {route.page === "journal" && <Journal />}
+    {route.page === "monitoring" && <Monitoring />}
     {route.page === "notes" && <Notes slug={route.note ?? null} onSelectNote={navigation.openNote} />}
   </AppShell>;
 }

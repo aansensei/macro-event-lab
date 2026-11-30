@@ -71,6 +71,17 @@ Intervals are 90 percent split conformal intervals from the last 40 errors. Diff
 
 The foundation training cutoffs are not published. Their clean windows use the earlier of each public repository's creation and first commit dates as a proxy, not proof of no overlap. The saved historical outputs and the steps to reproduce them are in [`models/README.md`](models/README.md). The default daily build validates and scores those outputs without downloading model weights or changing older contestants' predictions.
 
+## Model monitoring
+
+The Model monitoring page follows each contestant over rolling windows: error beside the naive forecast on the same periods, and the share of first prints inside the 90 percent range with its Wilson interval. A window is flagged when even the upper end of that interval is below 90 percent. Every build also publishes `run_manifest.json` with versions, model settings and content hashes of its inputs.
+
+Two exploratory studies sit on the same page: quantile trees beside the conformal range of LightGBM, and ridge and LASSO without one group of indicators at a time. Their points are saved in `models/` with a hash of every input panel, and a study whose inputs have changed is not shown. To run them again:
+
+```powershell
+python -m macro_event_lab.study ablation --out models/indicator_ablation.json
+.\.venv-models\Scripts\python.exe -m macro_event_lab.study intervals --out models/lightgbm_quantiles.json
+```
+
 ## Repo layout
 
 | Folder | What | Stack |

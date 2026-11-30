@@ -17,9 +17,11 @@ from macro_event_lab.briefing import write_briefing
 from macro_event_lab.build import build_silver
 from macro_event_lab.config import Paths
 from macro_event_lab.first_release import revisions
+from macro_event_lab.monitoring import write_monitoring
 from macro_event_lab.nowcast import coefficient_table, live_nowcast, nowcast_rows, walk_forward
 from macro_event_lab.nowcast_export import export_nowcast
 from macro_event_lab.open_data import write_open_data
+from macro_event_lab.run_manifest import write_manifest
 from macro_event_lab.status_export import build_status
 from macro_event_lab.web_export import _write_json, revisions_payload
 
@@ -38,6 +40,9 @@ PUBLIC_FILES = (
     "arena_forecasts.csv",
     "arena_scores.csv",
     "revisions.csv",
+    "monitoring.json",
+    "monitoring.csv",
+    "run_manifest.json",
 )
 
 
@@ -72,5 +77,7 @@ def build_public(
     write_arena(paths, information_date, out_dir=out, model_results_dir=model_results_dir)
     write_briefing(paths, information_date, out_dir=out)
     write_open_data(out)
+    write_monitoring(out, paths.silver, model_results_dir)
+    write_manifest(paths.silver, out, information_date.isoformat())
     _write_json(out / "status.json", build_status(paths, information_date))
     return {name: df.height for name, df in tables.items()} | {"live": int(live is not None)}

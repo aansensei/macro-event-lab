@@ -41,7 +41,7 @@ const GROUPS: { icon: IconName; title: string; note: string; live?: boolean; ite
       { name: "Hypothesis", role: "property tests" },
       { name: "Vitest", role: "site tests" },
       { name: "ruff", role: "lint" },
-      { name: "40 claims", role: "one command" },
+      { name: "48 claims", role: "one command" },
     ],
   },
   {

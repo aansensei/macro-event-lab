@@ -5,6 +5,7 @@ import { PageGuide } from "../components/PageGuide";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { QualityCheckList } from "../components/QualityCheckList";
 import { RefreshLine } from "../components/RefreshLine";
+import { RunManifestSection } from "../components/RunManifestSection";
 import { ResourceError } from "../components/ResourceError";
 import { SourceFreshnessTable } from "../components/SourceFreshnessTable";
 import { StatusIntro } from "../components/StatusIntro";
@@ -17,6 +18,7 @@ const RAIL: RailSection[] = [
   { id: "status-top", label: "Top" },
   { id: "status-sources", label: "Data sources" },
   { id: "status-checks", label: "Quality checks" },
+  { id: "status-build", label: "This build" },
   { id: "status-guide", label: "What this means" },
 ];
 
@@ -44,6 +46,8 @@ export function Status() {
       <CheckFilter selection={selection} counts={checkCounts(data.checks)} onChange={setSelection} />
       <QualityCheckList checks={data.checks} selection={selection} />
     </section>
+    <RunManifestSection />
+    <p><a href="?page=monitoring">Model monitoring</a>: how errors and interval coverage have moved over time.</p>
     <section className="status-section" aria-labelledby="status-guide">
       <h2 id="status-guide" className="t-h3">What this means</h2>
       <p>A fresh source is within its stated calendar-day threshold. A warning needs inspection; a failed check identifies a rule violation. Passing the listed checks does not guarantee complete data or accurate forecasts.</p>

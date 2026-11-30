@@ -81,6 +81,7 @@ export function Arena() {
       <LiveForecast target={target} contestants={data.contestants} rows={data.live} />
       <section className="arena-section" aria-labelledby="arena-guide"><h2 id="arena-guide" className="t-h3">How to read this page</h2>
         <p>{ARENA_GUIDE}</p><p className="muted">Rankings and relative errors describe the supplied records. A short evaluation window and dependence between economic releases limit inference. The table does not establish a winning method.</p>
+        <p><a href="?page=monitoring">Model monitoring</a> shows how these errors and ranges have moved over time.</p>
       </section>
       <section className="arena-section" aria-labelledby="arena-roadmap"><h2 id="arena-roadmap" className="t-h3">Roadmap</h2>
         {data.contestants.some((entry) => entry.kind === "foundation")

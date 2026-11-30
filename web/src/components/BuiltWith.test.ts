@@ -29,3 +29,11 @@ it("uses no dash as punctuation and no outside link", () => {
   expect(text).not.toMatch(new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`));
   expect(html).not.toContain("<a ");
 });
+
+it("states the same number of claims as the claims ledger holds", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const ledger = readFileSync(join(process.cwd(), "..", "CLAIMS.md"), "utf8");
+  const count = ledger.split("\n").filter((line) => line.startsWith("| CLM-")).length;
+  expect(html).toContain(`<span class="built-tool">${count} claims</span>`);
+});
