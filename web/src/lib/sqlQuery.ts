@@ -11,17 +11,31 @@ export interface SqlResult { columns: string[]; rows: string[][]; truncated: boo
 export interface SqlSession { query(sql: string): Promise<SqlResult>; close(): void }
 export type SqlSessionFactory = (signal: AbortSignal) => Promise<SqlSession>;
 
+const ARROW_DATE_TYPE_ID = 8;
+
+function formatSqlCell(value: unknown, typeId?: number): string {
+  if (value === null || value === undefined) return "NULL";
+  if (typeId === ARROW_DATE_TYPE_ID) {
+    if (value instanceof Date && Number.isFinite(value.getTime())) return value.toISOString().slice(0, 10);
+    if (typeof value === "number" && Number.isFinite(value)) {
+      const date = new Date(value);
+      if (Number.isFinite(date.getTime())) return date.toISOString().slice(0, 10);
+    }
+  }
+  return String(value);
+}
+
 export function readSqlResult(table: {
   numRows: number;
-  schema: { fields: readonly { name: string }[] };
+  schema: { fields: readonly { name: string; type?: { typeId?: number } }[] };
   getChildAt(index: number): { get(index: number): unknown } | null;
 }): SqlResult {
   const columns = table.schema.fields.map((field) => field.name);
+  const typeIds = table.schema.fields.map((field) => field.type?.typeId);
   const vectors = columns.map((_, index) => table.getChildAt(index));
-  const rows = Array.from({ length: Math.min(table.numRows, SQL_ROW_LIMIT) }, (_, row) => vectors.map((vector) => {
-    const value = vector?.get(row);
-    return value === null || value === undefined ? "NULL" : String(value);
-  }));
+  const rows = Array.from({ length: Math.min(table.numRows, SQL_ROW_LIMIT) }, (_, row) => vectors.map((vector, column) => (
+    formatSqlCell(vector?.get(row), typeIds[column])
+  )));
   return { columns, rows, truncated: table.numRows > SQL_ROW_LIMIT };
 }
 

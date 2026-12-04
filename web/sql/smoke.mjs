@@ -23,9 +23,16 @@ for (const variant of ["mvp", "eh"]) {
     for (const example of SQL_EXAMPLES) {
       const result = connection.query(limitedSql(example.sql));
       assert.ok(result.numRows > 0 && result.numRows <= SQL_ROW_LIMIT);
-      assert.equal(readSqlResult(result).rows.length, result.numRows);
+      const formatted = readSqlResult(result);
+      assert.equal(formatted.rows.length, result.numRows);
+      if (example.value === "forecasts" || example.value === "revisions") {
+        assert.match(formatted.rows[0][0], /^\d{4}-\d{2}-\d{2}$/);
+      }
       console.log(`${variant}: ${example.value}: ${result.numRows} rows`);
     }
+    assert.deepEqual(readSqlResult(connection.query("SELECT DATE '2026-09-01' AS d, NULL::DATE AS missing")), {
+      columns: ["d", "missing"], rows: [["2026-09-01", "NULL"]], truncated: false,
+    });
     assert.equal(connection.query(limitedSql("SELECT * FROM range(1000)")).numRows, SQL_ROW_LIMIT + 1);
     assert.deepEqual(readSqlResult(connection.query("SELECT 1 AS value, 2 AS value")), {
       columns: ["value", "value"], rows: [["1", "2"]], truncated: false,

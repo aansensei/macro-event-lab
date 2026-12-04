@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve, sep } from "node:path";
 import { afterEach, expect, it } from "vitest";
@@ -22,6 +22,7 @@ it("requires a complete pinned build and rejects missing, changed or escaping as
   for (const file of files) writeFileSync(join(directory, file.path), bytes);
   const manifest = { schema_version: 1, package_version: SQL_PACKAGE_VERSION, files };
   writeFileSync(join(directory, "manifest.json"), JSON.stringify(manifest));
+  writeFileSync(join(directory, "engine.js"), bytes);
   expect(sqlEngineAvailable(directory)).toBe(true);
   writeFileSync(join(directory, "manifest.json"), JSON.stringify({ ...manifest, files: files.slice(0, -1) }));
   expect(sqlEngineAvailable(directory)).toBe(false);
@@ -33,5 +34,11 @@ it("requires a complete pinned build and rejects missing, changed or escaping as
   writeFileSync(join(directory, "manifest.json"), "invalid");
   expect(sqlEngineAvailable(directory)).toBe(false);
   writeFileSync(join(directory, "manifest.json"), JSON.stringify({ ...manifest, package_version: "unknown" }));
+  expect(sqlEngineAvailable(directory)).toBe(false);
+  writeFileSync(join(directory, "manifest.json"), JSON.stringify(manifest));
+  writeFileSync(join(directory, "engine.js"), bytes);
+  expect(sqlEngineAvailable(directory)).toBe(true);
+  mkdirSync(join(directory, "assets"), { recursive: true });
+  writeFileSync(join(directory, "assets/extra.js"), "extra");
   expect(sqlEngineAvailable(directory)).toBe(false);
 });

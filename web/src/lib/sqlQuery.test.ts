@@ -16,6 +16,30 @@ it("preserves duplicate column values, zero, null and exact large integers witho
   expect(readSqlResult({ numRows: 0, schema: { fields: [] }, getChildAt: () => null })).toEqual({ columns: [], rows: [], truncated: false });
 });
 
+it("formats Arrow date columns as UTC ISO dates while leaving numbers and nulls intact", () => {
+  const columns = [
+    [Date.UTC(2026, 8, 1), Date.UTC(1969, 11, 31), null],
+    [new Date("2026-10-01T00:00:00Z"), null, 0],
+    [1788220800000, -86400000, null],
+  ];
+  const result = readSqlResult({
+    numRows: 3,
+    schema: {
+      fields: [
+        { name: "period", type: { typeId: 8 } },
+        { name: "made_on", type: { typeId: 8 } },
+        { name: "epoch_ms", type: { typeId: 2 } },
+      ],
+    },
+    getChildAt: (column) => ({ get: (row) => columns[column]?.[row] ?? null }),
+  });
+  expect(result.rows).toEqual([
+    ["2026-09-01", "2026-10-01", "1788220800000"],
+    ["1969-12-31", "NULL", "-86400000"],
+    ["NULL", "1970-01-01", "NULL"],
+  ]);
+});
+
 it("resolves the runtime beside the page under a repository base path", () => {
   expect(sqlEngineUrl("./", "https://example.test/macro-event-lab/?page=data")).toBe("https://example.test/macro-event-lab/sql/engine.js");
   expect(sqlEngineUrl("/", "https://example.test/?page=data")).toBe("https://example.test/sql/engine.js");

@@ -1,6 +1,6 @@
 import { build } from "vite";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,12 +11,12 @@ if (!existsSync(packagePath) || JSON.parse(readFileSync(packagePath, "utf8")).ve
   throw new Error("Install the pinned package first: npm install --prefix sql --ignore-scripts");
 }
 const output = join(root, "public/sql");
+rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 const manifest = join(output, "manifest.json");
-if (existsSync(manifest)) readFileSync(manifest, "utf8");
 writeFileSync(manifest, JSON.stringify({ schema_version: 1, files: [] }));
 await build({ configFile: false, root, base: "./", publicDir: false,
-  build: { outDir: output, emptyOutDir: false, assetsInlineLimit: 0,
+  build: { outDir: output, emptyOutDir: true, assetsInlineLimit: 0,
     rollupOptions: { input: join(root, "sql/engine.ts"), preserveEntrySignatures: "strict", output: { entryFileNames: "engine.js" } },
   },
 });
