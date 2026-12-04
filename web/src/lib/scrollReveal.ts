@@ -43,6 +43,26 @@ export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserv
     },
     { rootMargin: "0px 0px -6% 0px" },
   );
+  const revealNow = (block: HTMLElement) => {
+    observer.unobserve(block);
+    pending.delete(block);
+    delete block.dataset.reveal;
+    block.style.removeProperty("--reveal-delay");
+  };
+  const revealAll = () => {
+    for (const block of [...pending]) revealNow(block);
+  };
+  const revealPassed = () => {
+    if (stopped) return;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    for (const block of [...pending]) {
+      const rect = block.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) continue;
+      if (rect.bottom <= 0 || (atBottom && rect.top < window.innerHeight)) {
+        revealNow(block);
+      }
+    }
+  };
   const arm = () => {
     if (stopped) return;
     for (const block of root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)) {
@@ -52,14 +72,23 @@ export function armReveal(root: HTMLElement, Observer: typeof IntersectionObserv
       block.dataset.reveal = "pending";
       observer.observe(block);
     }
+    revealPassed();
   };
   const mutations = new MutationObserver(arm);
   mutations.observe(root, { childList: true, subtree: true });
+  window.addEventListener("scroll", revealPassed, { passive: true });
+  window.addEventListener("resize", revealPassed, { passive: true });
+  window.addEventListener("hashchange", revealPassed);
+  window.addEventListener("beforeprint", revealAll);
   arm();
   return () => {
     stopped = true;
     mutations.disconnect();
     observer.disconnect();
+    window.removeEventListener("scroll", revealPassed);
+    window.removeEventListener("resize", revealPassed);
+    window.removeEventListener("hashchange", revealPassed);
+    window.removeEventListener("beforeprint", revealAll);
     for (const timer of timers) window.clearTimeout(timer);
     for (const block of pending) {
       delete block.dataset.reveal;

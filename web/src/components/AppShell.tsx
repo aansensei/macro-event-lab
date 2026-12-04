@@ -26,6 +26,24 @@ export function AppShell({ route, navigate, navigationKey, children, eventTitle,
   useEffect(() => {
     if (navigationKey > 0) mainRef.current?.focus({ preventScroll: true });
   }, [navigationKey]);
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const scrollToHash = () => {
+      const target = document.getElementById(id);
+      if (!target) return false;
+      target.scrollIntoView({ block: "start", behavior: "auto" });
+      return true;
+    };
+    if (scrollToHash()) return;
+    const element = mainRef.current;
+    if (!element) return;
+    const observer = new MutationObserver(() => {
+      if (scrollToHash()) observer.disconnect();
+    });
+    observer.observe(element, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [route.page, route.note]);
 
   return <>
     <a className="skip-link" href="#app-main" onClick={() => mainRef.current?.focus()}>Skip to content</a>

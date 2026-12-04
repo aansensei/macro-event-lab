@@ -21,6 +21,7 @@ from macro_event_lab.monitoring import write_monitoring
 from macro_event_lab.nowcast import coefficient_table, live_nowcast, nowcast_rows, walk_forward
 from macro_event_lab.nowcast_export import export_nowcast
 from macro_event_lab.open_data import write_open_data
+from macro_event_lab.public_validation import validate_public_inputs
 from macro_event_lab.run_manifest import write_manifest
 from macro_event_lab.status_export import build_status
 from macro_event_lab.web_export import _write_json, revisions_payload
@@ -58,6 +59,7 @@ def build_public(
     Returns row counts. `today` sets the information date of the live nowcast.
     """
     build_silver(paths)
+    validate_public_inputs(paths.silver)
     observations = pl.read_parquet(paths.silver / "alfred_observations.parquet")
     paths.gold.mkdir(parents=True, exist_ok=True)
     rev = revisions(observations)

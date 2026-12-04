@@ -18,6 +18,7 @@ dependencies = [
     "tzdata>=2024.1",  # zoneinfo has no system time zone database on Windows
     "numpy>=2.0",
     "openpyxl>=3.1,<4",
+    "pandera[polars]>=0.36,<0.37",
 ]
 
 [project.optional-dependencies]

@@ -122,3 +122,31 @@ it("lists the blocks to reveal without any dash", () => {
   expect(REVEAL_SELECTOR).not.toContain(".built-card");
   expect(REVEAL_SELECTOR).not.toMatch(new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`));
 });
+
+it("reveals blocks scrolled past above the screen on hash jump or scroll", () => {
+  const root = page();
+  const first = block(root, "#a");
+  const second = block(root, "#b");
+  first.getBoundingClientRect = () => ({ top: -300, bottom: -50, left: 0, right: 100, width: 100, height: 250, x: 0, y: -300, toJSON() {} });
+  second.getBoundingClientRect = () => ({ top: 1200, bottom: 1500, left: 0, right: 100, width: 100, height: 300, x: 0, y: 1200, toJSON() {} });
+  const stop = armReveal(root, Observer);
+  expect(first.hasAttribute("data-reveal")).toBe(false);
+  expect(second.dataset.reveal).toBe("pending");
+  expect(observed).toEqual([second]);
+  second.getBoundingClientRect = () => ({ top: -400, bottom: -100, left: 0, right: 100, width: 100, height: 300, x: 0, y: -400, toJSON() {} });
+  window.dispatchEvent(new Event("hashchange"));
+  expect(second.hasAttribute("data-reveal")).toBe(false);
+  expect(observed).toHaveLength(0);
+  stop();
+});
+
+it("reveals all pending blocks before printing", () => {
+  const root = page();
+  const stop = armReveal(root, Observer);
+  const first = block(root, "#a");
+  expect(first.dataset.reveal).toBe("pending");
+  window.dispatchEvent(new Event("beforeprint"));
+  expect(first.hasAttribute("data-reveal")).toBe(false);
+  expect(observed).toHaveLength(0);
+  stop();
+});

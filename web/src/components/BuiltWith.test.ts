@@ -12,7 +12,7 @@ it("shows the four cards with their titles", () => {
 });
 
 it("gives every tool a name and a role", () => {
-  for (const [tool, role] of [["Python", "pipeline"], ["Polars", "tables"], ["React 19", "pages"], ["Charts", "plain SVG"], ["Chart library", "none"], ["pytest", "pipeline tests"], ["GitHub Pages", "hosting"]]) {
+  for (const [tool, role] of [["Python", "pipeline"], ["Polars", "tables"], ["React 19", "pages"], ["Charts", "plain SVG"], ["Chart library", "none"], ["pytest", "pipeline tests"], ["Pandera", "input schemas"], ["GitHub Pages", "hosting"]]) {
     expect(html).toContain(`<span class="built-tool">${tool}</span><span class="built-role mono">${role}</span>`);
   }
   expect(html.match(/class="built-tool"/g)?.length).toBe(html.match(/class="built-role mono"/g)?.length);

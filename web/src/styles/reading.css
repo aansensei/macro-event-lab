@@ -33,6 +33,18 @@
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
+@media (max-width: 639px) {
+  .term:hover::after, .term:focus-visible::after {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: 72px;
+    bottom: auto;
+    z-index: 50;
+    width: auto;
+    max-width: none;
+  }
+}
 
 /* the plain words reading sits first on an event page, as a quiet tinted panel */
 /* the plain words card sits on the quiet surface with a faint accent rim, so it never outshines the numbers */

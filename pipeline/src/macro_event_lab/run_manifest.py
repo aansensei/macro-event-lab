@@ -18,7 +18,7 @@ from macro_event_lab import monitoring, nowcast
 from macro_event_lab.arena import boosting, conformal, contestants
 
 SCHEMA_VERSION = 1
-PACKAGES = ("numpy", "polars", "duckdb", "httpx", "pyarrow")
+PACKAGES = ("numpy", "polars", "duckdb", "httpx", "pyarrow", "pandera")
 INPUT_TABLES = ("alfred_observations", "spf_forecasts", "release_calendar")
 
 

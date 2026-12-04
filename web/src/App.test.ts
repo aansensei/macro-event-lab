@@ -274,3 +274,20 @@ it("falls back to a scored event when a linked identifier is not in the manifest
   await render("?event=unknown-release&h=1");
   expect(host.querySelector("[data-event]")?.getAttribute("data-event")).toBe("scored-release");
 });
+
+it("scrolls to a section matching the location hash on page render", async () => {
+  const scrollIntoView = vi.fn();
+  const original = HTMLElement.prototype.scrollIntoView;
+  HTMLElement.prototype.scrollIntoView = scrollIntoView;
+  const target = document.createElement("div");
+  target.id = "data-notes";
+  document.body.append(target);
+  try {
+    window.history.replaceState(null, "", "/?page=about#data-notes");
+    await act(async () => root.render(createElement(App)));
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "start", behavior: "auto" });
+  } finally {
+    target.remove();
+    HTMLElement.prototype.scrollIntoView = original;
+  }
+});

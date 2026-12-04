@@ -39,9 +39,10 @@ const GROUPS: { icon: IconName; title: string; note: string; live?: boolean; ite
     items: [
       { name: "pytest", role: "pipeline tests" },
       { name: "Hypothesis", role: "property tests" },
+      { name: "Pandera", role: "input schemas" },
       { name: "Vitest", role: "site tests" },
       { name: "ruff", role: "lint" },
-      { name: "48 claims", role: "one command" },
+      { name: "49 claims", role: "one command" },
     ],
   },
   {
@@ -57,27 +58,67 @@ const GROUPS: { icon: IconName; title: string; note: string; live?: boolean; ite
   },
 ];
 
-// each card fades up when it scrolls into view, one after the other; without IntersectionObserver the cards simply stay visible
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+// each card fades up when it scrolls into view, one after the other; reduced motion and printing keep every card visible
 function useRevealOnScroll() {
   const ref = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root || typeof IntersectionObserver === "undefined") return;
+    const media = window.matchMedia?.(REDUCED_MOTION);
     const cards = Array.from(root.querySelectorAll<HTMLElement>(".built-card"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
+    let observer: IntersectionObserver | null = null;
+    const showAll = () => {
+      for (const card of cards) card.classList.add("is-in");
+    };
+    const revealPassed = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      for (const card of cards) {
+        if (card.classList.contains("is-in")) continue;
+        const rect = card.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) continue;
+        if (rect.bottom <= 0 || (atBottom && rect.top < window.innerHeight)) {
+          card.classList.add("is-in");
+          observer?.unobserve(card);
         }
-      },
-      { threshold: 0.15 },
-    );
-    setArmed(true);
-    for (const card of cards) observer.observe(card);
-    return () => observer.disconnect();
+      }
+    };
+    const start = () => {
+      observer?.disconnect();
+      observer = null;
+      if (media?.matches) {
+        setArmed(false);
+        showAll();
+        return;
+      }
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("is-in");
+            observer?.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.15 },
+      );
+      setArmed(true);
+      for (const card of cards) observer.observe(card);
+      revealPassed();
+    };
+    start();
+    media?.addEventListener("change", start);
+    window.addEventListener("scroll", revealPassed, { passive: true });
+    window.addEventListener("resize", revealPassed, { passive: true });
+    window.addEventListener("beforeprint", showAll);
+    return () => {
+      media?.removeEventListener("change", start);
+      window.removeEventListener("scroll", revealPassed);
+      window.removeEventListener("resize", revealPassed);
+      window.removeEventListener("beforeprint", showAll);
+      observer?.disconnect();
+    };
   }, []);
   return { ref, armed };
 }
