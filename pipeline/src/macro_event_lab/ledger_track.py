@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -13,6 +13,13 @@ ORDER = ("naive", "ar", "ridge", "factor_ridge", "lasso", "ensemble", "spf")
 
 def model_order(model: str) -> tuple[int, str]:
     return (ORDER.index(model) if model in ORDER else len(ORDER), model)
+
+
+def _utc_date(timestamp: str) -> date:
+    parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        return parsed.date()
+    return parsed.astimezone(UTC).date()
 
 
 def score_ledger(
@@ -24,17 +31,20 @@ def score_ledger(
     pending: Counter[tuple[str, str]] = Counter()
     late = 0
     for row in rows:
+        forecast = float(row["point_forecast"])
+        if not math.isfinite(forecast):
+            raise ValueError("Track record values must be finite.")
         key = (row["target"], row["reference_period"])
         actual = prints.get(key)
         if actual is None:
             pending[key] += 1
             continue
         released = date.fromisoformat(actual["release_date"])
-        if date.fromisoformat(row["recorded_at_utc"][:10]) >= released:
+        if _utc_date(str(row["recorded_at_utc"])) >= released:
             late += 1
             continue
-        forecast, value = float(row["point_forecast"]), float(actual["first_print"])
-        if not math.isfinite(forecast) or not math.isfinite(value):
+        value = float(actual["first_print"])
+        if not math.isfinite(value):
             raise ValueError("Track record values must be finite.")
         scored.append({
             "target": key[0], "reference_period": key[1], "model_id": row["model_id"],
@@ -65,6 +75,28 @@ def score_ledger(
             ),
         })
     scored.sort(key=lambda r: (r["target"], r["reference_period"], model_order(r["model_id"])))
+    author_forecasts = []
+    seen_author: set[tuple[str, str]] = set()
+    for r in rows:
+        if r["model_id"] != "author" or "note_sha256" not in r:
+            continue
+        key = (r["target"], r["reference_period"])
+        if key in seen_author:
+            continue
+        seen_author.add(key)
+        actual = prints.get(key)
+        status = (
+            "pending" if actual is None else
+            "scored" if _utc_date(str(r["recorded_at_utc"])) < date.fromisoformat(
+                actual["release_date"]
+            ) else "late"
+        )
+        author_forecasts.append({
+            "target": r["target"], "reference_period": r["reference_period"],
+            "forecast": r["point_forecast"], "recorded_at_utc": r["recorded_at_utc"],
+            "release_date": r["release_date"], "note_path": r["note_path"],
+            "note_sha256": r["note_sha256"], "status": status,
+        })
     return {
         "schema_version": 1,
         "scored": [{**r, **{k: round(r[k], 4) for k in ("forecast", "actual", "abs_error")}}
@@ -73,13 +105,5 @@ def score_ledger(
         "pending": [{"target": t, "reference_period": p, "rows": n}
                     for (t, p), n in sorted(pending.items())],
         "summary": summary, "ledger_rows": len(rows),
-        "author_forecasts": [{
-            "target": r["target"], "reference_period": r["reference_period"],
-            "forecast": r["point_forecast"], "recorded_at_utc": r["recorded_at_utc"],
-            "release_date": r["release_date"], "note_path": r["note_path"],
-            "note_sha256": r["note_sha256"],
-            "status": ("pending" if (r["target"], r["reference_period"]) not in prints else
-                       "scored" if r["recorded_at_utc"][:10] <
-                       prints[(r["target"], r["reference_period"])]["release_date"] else "late"),
-        } for r in rows if r["model_id"] == "author" and "note_sha256" in r],
+        "author_forecasts": author_forecasts,
     }

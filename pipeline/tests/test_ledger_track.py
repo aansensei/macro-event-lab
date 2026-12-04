@@ -86,3 +86,32 @@ def test_cli_writes_track_and_refuses_tampered_chain(tmp_path, monkeypatch, caps
         cli.main(["ledger-track", "--file", str(path), "--out", str(refused)])
     assert exc.value.code == 1
     assert not refused.exists()
+
+
+def test_non_utc_offset_non_finite_pending_and_duplicate_author_records():
+    prints = [{"target": "payrolls", "reference_period": "2026-11-01",
+               "release_date": "2026-12-04", "first_print": 130.0}]
+    late_offset = {
+        **record("author", period="2026-11-01", forecast=100.0, recorded="2026-12-03"),
+        "target": "payrolls",
+        "recorded_at_utc": "2026-12-03T22:00:00-05:00",
+        "release_date": "2026-12-04",
+        "note_path": "notes/2026-12-04_payrolls.md",
+        "note_sha256": "a" * 64,
+    }
+    res = score_ledger([late_offset], prints)
+    assert res["late"] == 1
+    assert res["scored"] == []
+    assert res["author_forecasts"][0]["status"] == "late"
+
+    nan_pending = {**late_offset, "point_forecast": float("nan")}
+    with pytest.raises(ValueError, match="finite"):
+        score_ledger([nan_pending], [])
+
+    first_author = {
+        **late_offset, "recorded_at_utc": "2026-11-28T06:00:00Z", "point_forecast": 100.0,
+    }
+    second_author = {**first_author, "sequence": 2, "point_forecast": 200.0}
+    dedup = score_ledger([first_author, second_author], [])
+    assert len(dedup["author_forecasts"]) == 1
+    assert dedup["author_forecasts"][0]["forecast"] == 100.0
