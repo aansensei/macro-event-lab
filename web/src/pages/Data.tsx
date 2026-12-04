@@ -2,7 +2,7 @@ import { ExternalLink } from "../components/ExternalLink";
 import { PageGuide } from "../components/PageGuide";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { SqlWorkbench } from "../components/SqlWorkbench";
-import { formatFileSize, OPEN_DATA_FILES, OPEN_DATA_SIZES } from "../lib/openData";
+import { ALL_OPEN_DATA_FILES, formatFileSize, OPEN_DATA_SIZES } from "../lib/openData";
 
 const DUCKDB_QUERY =
   `SELECT contestant, rmse FROM 'https://aansensei.dev/macro-event-lab/data/arena_scores.parquet' WHERE target = 'gdp' AND "window" = 'all' ORDER BY rmse;`;
@@ -30,7 +30,7 @@ const RAIL: RailSection[] = [
   { id: "data-top", label: "Top" },
   { id: "data-sizes", label: "File sizes" },
   { id: "data-query", label: "Query without downloading" },
-  ...OPEN_DATA_FILES.map((entry) => ({ id: sectionId(entry.parquet), label: entry.title })),
+  ...ALL_OPEN_DATA_FILES.map((entry) => ({ id: sectionId(entry.file), label: entry.title })),
   { id: "data-notes", label: "Units and sources" },
 ];
 
@@ -42,18 +42,18 @@ export function Data({ fileSizes = OPEN_DATA_SIZES }: { fileSizes?: Record<strin
       <p className="about-lead">Analytical tables are published as Parquet: typed, compressed and columnar. CSV copies are provided for spreadsheet programs.</p>
     </header>
     <PageGuide
-      purpose="Download the public forecast, score, and revision tables as Parquet or CSV with column definitions."
+      purpose="Download the public forecast, score, revision and monitoring tables with column definitions."
       lookAt="Each file's column dictionary before loading it into an analysis script or spreadsheet."
       limit="Live model weights or private market series. Only public government data and the forecasts of the arena are included." />
     <section className="data-section" aria-labelledby="data-sizes">
       <h2 className="t-h3" id="data-sizes">File sizes</h2>
       <div className="table-scroll" tabIndex={0} role="region" aria-label="Open data file sizes">
         <table className="data-dict-table">
-          <caption className="sr-only">Parquet and CSV file sizes from the site build</caption>
+          <caption className="sr-only">Available Parquet and CSV file sizes from the site build</caption>
           <thead><tr><th scope="col">Table</th><th scope="col">Parquet</th><th scope="col">CSV</th></tr></thead>
-          <tbody>{OPEN_DATA_FILES.map((entry) => <tr key={entry.parquet}>
+          <tbody>{ALL_OPEN_DATA_FILES.map((entry) => <tr key={entry.file}>
             <th scope="row">{entry.title}</th>
-            <td className="mono">{formatFileSize(fileSizes[entry.parquet])}</td>
+            <td className="mono">{entry.parquet ? formatFileSize(fileSizes[entry.parquet]) : "Not published"}</td>
             <td className="mono">{formatFileSize(fileSizes[entry.file])}</td>
           </tr>)}</tbody>
         </table>
@@ -67,21 +67,23 @@ export function Data({ fileSizes = OPEN_DATA_SIZES }: { fileSizes?: Record<strin
       <p>In Python with Polars on the same address:</p>
       <pre className="data-code"><code>{POLARS_QUERY}</code></pre>
     </section>
-    {OPEN_DATA_FILES.map((entry) => {
-      const id = sectionId(entry.parquet);
-      return <section className="data-section" key={entry.parquet} aria-labelledby={id}>
+    {ALL_OPEN_DATA_FILES.map((entry) => {
+      const id = sectionId(entry.file);
+      return <section className="data-section" key={entry.file} aria-labelledby={id}>
         <h2 className="t-h3" id={id}>{entry.title}</h2>
         <p>{entry.description}</p>
-        <div className="data-downloads">
-          <a className="data-download" href={`data/${entry.parquet}`} download={entry.parquet}>
+        {!entry.parquet && fileSizes[entry.file] === undefined
+          ? <p className="state-banner">This export is not available in this build. Its column definitions are shown below.</p>
+          : <div className="data-downloads">
+          {entry.parquet && <a className="data-download" href={`data/${entry.parquet}`} download={entry.parquet}>
             <span>Download {entry.parquet}</span>
             <span className="data-format-note">Recommended for analysis</span>
-          </a>
+          </a>}
           <a className="data-download data-download-secondary" href={`data/${entry.file}`} download={entry.file}>
             <span>Download {entry.file}</span>
             <span className="data-format-note">For spreadsheets</span>
           </a>
-        </div>
+        </div>}
         <div className="table-scroll" tabIndex={0} role="region" aria-label={`${entry.title} columns`}>
           <table className="data-dict-table">
             <caption className="sr-only">{entry.title} column dictionary</caption>

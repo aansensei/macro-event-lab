@@ -35,6 +35,8 @@ A second, local research edition replays hour by hour prediction market odds aro
 
 How it is built: a Python pipeline (Polars, DuckDB, Parquet; raw, silver and gold layers) tested with pytest and Hypothesis, a React and TypeScript website tested with Vitest, and a daily rebuild on GitHub Actions that deploys the public edition to GitHub Pages.
 
+Read the [one page overview](docs/OVERVIEW.md) for the project question and evidence, or the [model card](docs/MODEL_CARD.md) for intended use, evaluation limits and monitoring. The Open data page also documents the rolling windows in `monitoring.csv`.
+
 ## How it works
 
 Five ideas carry the whole project.
@@ -72,6 +74,8 @@ Intervals are 90 percent split conformal intervals from the last 40 errors. Diff
 The foundation training cutoffs are not published. Their clean windows use the earlier of each public repository's creation and first commit dates as a proxy, not proof of no overlap. The saved historical outputs and the steps to reproduce them are in [`models/README.md`](models/README.md). The default daily build validates and scores those outputs without downloading model weights or changing older contestants' predictions.
 
 ## Model monitoring
+
+Before a full public build calculates results, Pandera validates the typed ALFRED observations and any available release calendar and survey tables. Invalid types, duplicate keys, nonfinite values and inconsistent publication dates stop the build before gold tables or public outputs are written. Source missing observations remain nullable, and validation never changes input values. The run manifest records the validation package version alongside the other dependencies.
 
 The Model monitoring page follows each contestant over rolling windows: error beside the naive forecast on the same periods, and the share of first prints inside the 90 percent range with its Wilson interval. A window is flagged when even the upper end of that interval is below 90 percent. Every build also publishes `run_manifest.json` with versions, model settings and content hashes of its inputs.
 

@@ -47,6 +47,8 @@ it("matches the CSV header names in exact order for each file", () => {
       "rmse",
       "coverage_90",
       "dm_vs_naive_p",
+      "n_intervals", "coverage_90_lo", "coverage_90_hi", "pinball_05", "pinball_50",
+      "pinball_95", "aci_n", "aci_coverage_90", "crps", "crps_n",
     ],
     [
       "series",

@@ -60,3 +60,30 @@ it("renders the lead sentence, Parquet and CSV links in order, sizes table, quer
   expect(host.textContent).toContain("Federal Reserve Bank of Philadelphia");
   expect(host.textContent).toContain("Results are preliminary. No file ranks the contestants.");
 });
+
+it("makes the monitoring export discoverable with its schema and no invented Parquet download", async () => {
+  await act(async () => root.render(createElement(Data, { fileSizes: { "monitoring.csv": 4096 } })));
+  const heading = host.querySelector("#data-monitoring");
+  const section = heading?.closest("section");
+  expect(heading?.textContent).toBe("Model monitoring windows");
+  expect(host.querySelector('a[href="#data-monitoring"]')).not.toBeNull();
+  expect(section?.querySelector('a[href="data/monitoring.csv"]')?.getAttribute("download")).toBe("monitoring.csv");
+  expect(host.querySelector('a[href="data/monitoring.parquet"]')).toBeNull();
+  expect(Array.from(section!.querySelectorAll("tbody th")).map((cell) => cell.textContent)).toEqual([
+    "target", "contestant", "kind", "start", "end", "n", "rmse", "mae", "naive_rmse",
+    "naive_mae", "coverage_90", "coverage_90_lo", "coverage_90_hi", "mean_width", "flagged",
+  ]);
+  expect(section?.textContent).toContain("identical periods");
+  expect(section?.textContent).toContain("unrounded Wilson upper bound");
+  const sizeRow = Array.from(host.querySelectorAll("tr")).find((row) => row.textContent?.includes("4.0 KB"));
+  expect(sizeRow?.textContent).toContain("Not published");
+  expect(sizeRow?.textContent).toContain("Model monitoring windows");
+});
+
+it("keeps the monitoring dictionary but withholds its download in older builds without that export", async () => {
+  await act(async () => root.render(createElement(Data, { fileSizes: {} })));
+  const section = host.querySelector("#data-monitoring")?.closest("section");
+  expect(section?.textContent).toContain("This export is not available in this build");
+  expect(section?.querySelector("table")).not.toBeNull();
+  expect(host.querySelector('a[href="data/monitoring.csv"]')).toBeNull();
+});
