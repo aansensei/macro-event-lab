@@ -30,6 +30,7 @@ What the public site shows:
 - **Economist's notes:** a prediction and its reasoning written before a release and never edited afterwards, and a **build journal** of what went wrong and how it was fixed.
 - **Play:** forecast a past release yourself with only what was known then and compare your miss with every contestant.
 - Open data: the arena and revisions tables as Parquet files, recommended for analysis, with CSV copies for spreadsheet programs, and a DuckDB query you can run straight on the web address.
+- A Tableau starter: unchanged public CSV files, an import guide and a manifest with row counts and file hashes in one download. The [guide](pipeline/src/macro_event_lab/templates/tableau.md) explains target filters, units and separate data sources. The archive does not contain a finished workbook or publish a dashboard.
 
 A second, local research edition replays hour by hour prediction market odds around each release. It uses market data from Kalshi and is not published, because Kalshi's terms require written permission before anything derived from its data is made public.
 

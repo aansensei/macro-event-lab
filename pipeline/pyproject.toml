@@ -37,7 +37,7 @@ mel = "macro_event_lab.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-macro_event_lab = ["seeds/*.csv"]
+macro_event_lab = ["seeds/*.csv", "templates/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

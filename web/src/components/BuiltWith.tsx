@@ -42,7 +42,7 @@ const GROUPS: { icon: IconName; title: string; note: string; live?: boolean; ite
       { name: "Pandera", role: "input schemas" },
       { name: "Vitest", role: "site tests" },
       { name: "ruff", role: "lint" },
-      { name: "49 claims", role: "one command" },
+      { name: "50 claims", role: "one command" },
     ],
   },
   {

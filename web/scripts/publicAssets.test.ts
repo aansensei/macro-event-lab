@@ -73,3 +73,14 @@ it("rejects restricted identifiers even in an allowed filename", () => {
   expect(collectPublicAssets(join(root, "missing"))).toEqual([]);
   expect(collectOpenDataSizes(join(root, "missing"))).toEqual({});
 });
+
+it("includes the named Tableau archive and its size while excluding arbitrary archives", () => {
+  const root = mkdtempSync(join(tmpdir(), "public-tableau-"));
+  roots.push(root);
+  mkdirSync(join(root, "data"));
+  const zip = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+  writeFileSync(join(root, "data", "tableau_starter.zip"), zip);
+  writeFileSync(join(root, "data", "private.zip"), zip);
+  expect(collectPublicAssets(root).map((asset) => asset.fileName)).toEqual(["data/tableau_starter.zip"]);
+  expect(collectOpenDataSizes(root)).toEqual({ "tableau_starter.zip": zip.length });
+});

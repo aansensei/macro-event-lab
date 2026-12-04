@@ -24,6 +24,7 @@ from macro_event_lab.open_data import write_open_data
 from macro_event_lab.public_validation import validate_public_inputs
 from macro_event_lab.run_manifest import write_manifest
 from macro_event_lab.status_export import build_status
+from macro_event_lab.tableau_export import write_tableau_bundle
 from macro_event_lab.web_export import _write_json, revisions_payload
 
 # the only files the public website reads; anything else in the folder is a mistake
@@ -44,6 +45,7 @@ PUBLIC_FILES = (
     "monitoring.json",
     "monitoring.csv",
     "run_manifest.json",
+    "tableau_starter.zip",
 )
 
 
@@ -80,6 +82,7 @@ def build_public(
     write_briefing(paths, information_date, out_dir=out)
     write_open_data(out)
     write_monitoring(out, paths.silver, model_results_dir)
+    write_tableau_bundle(out)
     write_manifest(paths.silver, out, information_date.isoformat())
     _write_json(out / "status.json", build_status(paths, information_date))
     return {name: df.height for name, df in tables.items()} | {"live": int(live is not None)}

@@ -55,7 +55,7 @@ jobs:
                 case "$name" in *.json) jq empty "web/public/data/$name" || { reuse=0; break; } ;; esac
               done
               if [ "$reuse" = 1 ]; then
-                for optional in reactions.json monitoring.json monitoring.csv run_manifest.json; do
+                for optional in reactions.json monitoring.json monitoring.csv run_manifest.json tableau_starter.zip; do
                   if curl -fsSL --retry 2 -o "web/public/data/$optional" "$SITE/data/$optional"; then
                     case "$optional" in *.json) jq empty "web/public/data/$optional" || rm -f "web/public/data/$optional" ;; esac
                   else
@@ -175,7 +175,7 @@ jobs:
         if: steps.mode.outputs.full == 'true'
         run: |
           mkdir -p web/public/data
-          cp "$MEL_DATA_DIR/web_public/revisions.json" "$MEL_DATA_DIR/web_public/nowcast.json" "$MEL_DATA_DIR/web_public/status.json" "$MEL_DATA_DIR/web_public/arena.json" "$MEL_DATA_DIR/web_public/briefing.json" "$MEL_DATA_DIR/web_public/ledger.json" "$MEL_DATA_DIR/web_public/ledger_track.json" "$MEL_DATA_DIR/web_public/calendar.ics" "$MEL_DATA_DIR/web_public/feed.xml" "$MEL_DATA_DIR/web_public/arena_forecasts.parquet" "$MEL_DATA_DIR/web_public/arena_scores.parquet" "$MEL_DATA_DIR/web_public/revisions.parquet" "$MEL_DATA_DIR/web_public/arena_forecasts.csv" "$MEL_DATA_DIR/web_public/arena_scores.csv" "$MEL_DATA_DIR/web_public/revisions.csv" "$MEL_DATA_DIR/web_public/monitoring.json" "$MEL_DATA_DIR/web_public/monitoring.csv" "$MEL_DATA_DIR/web_public/run_manifest.json" web/public/data/
+          cp "$MEL_DATA_DIR/web_public/revisions.json" "$MEL_DATA_DIR/web_public/nowcast.json" "$MEL_DATA_DIR/web_public/status.json" "$MEL_DATA_DIR/web_public/arena.json" "$MEL_DATA_DIR/web_public/briefing.json" "$MEL_DATA_DIR/web_public/ledger.json" "$MEL_DATA_DIR/web_public/ledger_track.json" "$MEL_DATA_DIR/web_public/calendar.ics" "$MEL_DATA_DIR/web_public/feed.xml" "$MEL_DATA_DIR/web_public/arena_forecasts.parquet" "$MEL_DATA_DIR/web_public/arena_scores.parquet" "$MEL_DATA_DIR/web_public/revisions.parquet" "$MEL_DATA_DIR/web_public/arena_forecasts.csv" "$MEL_DATA_DIR/web_public/arena_scores.csv" "$MEL_DATA_DIR/web_public/revisions.csv" "$MEL_DATA_DIR/web_public/monitoring.json" "$MEL_DATA_DIR/web_public/monitoring.csv" "$MEL_DATA_DIR/web_public/run_manifest.json" "$MEL_DATA_DIR/web_public/tableau_starter.zip" web/public/data/
           reactions_file="$MEL_DATA_DIR/web_public/reactions.json"
           if [ -f "$reactions_file" ]; then cp "$reactions_file" web/public/data/; fi
       - uses: actions/setup-node@v7

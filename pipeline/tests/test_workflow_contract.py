@@ -37,6 +37,7 @@ ALLOWED_PUBLIC_DATA_FILES = {
     "monitoring.json",
     "monitoring.csv",
     "run_manifest.json",
+    "tableau_starter.zip",
 }
 
 

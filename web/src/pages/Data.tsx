@@ -30,6 +30,7 @@ const RAIL: RailSection[] = [
   { id: "data-top", label: "Top" },
   { id: "data-sizes", label: "File sizes" },
   { id: "data-query", label: "Query without downloading" },
+  { id: "data-tableau", label: "Use in Tableau" },
   ...ALL_OPEN_DATA_FILES.map((entry) => ({ id: sectionId(entry.file), label: entry.title })),
   { id: "data-notes", label: "Units and sources" },
 ];
@@ -66,6 +67,21 @@ export function Data({ fileSizes = OPEN_DATA_SIZES }: { fileSizes?: Record<strin
       <pre className="data-code"><code>{DUCKDB_QUERY}</code></pre>
       <p>In Python with Polars on the same address:</p>
       <pre className="data-code"><code>{POLARS_QUERY}</code></pre>
+    </section>
+    <section className="data-section" aria-labelledby="data-tableau">
+      <h2 className="t-h3" id="data-tableau">Use in Tableau</h2>
+      <p>A snapshot of the four public CSV tables, an import guide and a manifest with row counts and file hashes. These are historical replay results. The archive contains data and instructions; it does not contain a finished workbook or publish a dashboard.</p>
+      {fileSizes["tableau_starter.zip"] === undefined
+        ? <p className="state-banner">The Tableau starter is not available in this build. The individual tables below are still available.</p>
+        : <div className="data-downloads"><a className="data-download" href="data/tableau_starter.zip" download="tableau_starter.zip">
+          <span>Download tableau_starter.zip</span><span className="data-format-note">{formatFileSize(fileSizes["tableau_starter.zip"])}</span>
+        </a></div>}
+      <ol>
+        <li>Extract the archive and connect to arena_scores.csv as a text file in Tableau.</li>
+        <li>Choose one target and one evaluation window. Put contestant on Rows and the average of rmse on Columns, with n in the tooltip.</li>
+        <li>Use the other files as separate data sources. Their rows describe different things, so joining them can multiply counts.</li>
+      </ol>
+      <p className="muted">Keep the target, window and sample count visible. Contestants can cover different periods. Results are preliminary and do not establish a winner. Downloaded files are a snapshot and need a new download to refresh.</p>
     </section>
     {ALL_OPEN_DATA_FILES.map((entry) => {
       const id = sectionId(entry.file);

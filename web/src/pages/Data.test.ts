@@ -87,3 +87,17 @@ it("keeps the monitoring dictionary but withholds its download in older builds w
   expect(section?.querySelector("table")).not.toBeNull();
   expect(host.querySelector('a[href="data/monitoring.csv"]')).toBeNull();
 });
+
+it("offers the Tableau snapshot with its size, recipe and limitations only when the archive exists", async () => {
+  await act(async () => root.render(createElement(Data, { fileSizes: { "tableau_starter.zip": 2048 } })));
+  const section = host.querySelector("#data-tableau")?.closest("section");
+  expect(section?.querySelector('a[href="data/tableau_starter.zip"]')?.getAttribute("download")).toBe("tableau_starter.zip");
+  expect(section?.textContent).toContain("2.0 KB");
+  expect(section?.textContent).toContain("historical replay");
+  expect(section?.textContent).toContain("separate data sources");
+  expect(section?.textContent).toContain("does not contain a finished workbook");
+  expect(host.querySelector('a[href="#data-tableau"]')).not.toBeNull();
+  await act(async () => root.render(createElement(Data, { fileSizes: {} })));
+  expect(host.querySelector('a[href="data/tableau_starter.zip"]')).toBeNull();
+  expect(host.querySelector("#data-tableau")?.closest("section")?.textContent).toContain("not available in this build");
+});

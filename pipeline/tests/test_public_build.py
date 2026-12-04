@@ -1,4 +1,5 @@
 import json
+import zipfile
 from datetime import date
 
 import polars as pl
@@ -61,6 +62,12 @@ def test_public_build_writes_only_the_public_files(tmp_path, monkeypatch):
                             assert "kx" not in lowered
                             assert "kalshi" not in lowered
             else:
-                content = path.read_text(encoding="utf-8").lower()
+                if path.suffix == ".zip":
+                    with zipfile.ZipFile(path) as archive:
+                        content = "\n".join(
+                            archive.read(name).decode("utf-8") for name in archive.namelist()
+                        ).lower()
+                else:
+                    content = path.read_text(encoding="utf-8").lower()
                 assert "kx" not in content
                 assert "kalshi" not in content

@@ -21,12 +21,13 @@ export const PUBLIC_DATA_FILES = [
   "monitoring.json",
   "monitoring.csv",
   "run_manifest.json",
+  "tableau_starter.zip",
 ] as const;
 
 export function collectOpenDataSizes(publicDir: string): Record<string, number> {
   const sizes: Record<string, number> = {};
   for (const name of PUBLIC_DATA_FILES) {
-    if (!name.endsWith(".parquet") && !name.endsWith(".csv")) continue;
+    if (!name.endsWith(".parquet") && !name.endsWith(".csv") && !name.endsWith(".zip")) continue;
     const path = join(publicDir, "data", name);
     if (!existsSync(path)) continue;
     sizes[name] = statSync(path).size;
@@ -55,6 +56,10 @@ export function collectPublicAssets(publicDir: string): { fileName: string; sour
     const path = join(publicDir, fileName);
     if (!existsSync(path)) continue;
     const source = readFileSync(path);
+    if (name.endsWith(".zip")) {
+      assets.push({ fileName, source });
+      continue;
+    }
     if (!name.endsWith(".parquet") && /kalshi|KX/i.test(source.toString("utf8"))) {
       throw new Error(`Public data contains a restricted source identifier: ${fileName}. Rebuild public data first.`);
     }
