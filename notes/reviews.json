@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "target": "payrolls",
+      "reference_period": "2026-11-01",
+      "release_date": "2026-12-04",
+      "first_print": -6.0,
+      "note_path": "notes/2026-12-04_payrolls_november_review.md",
+      "note_sha256": "3123e1aeb13d65ae119df236b16408580a9d9efcdbb451406186f6631299a0a0",
+      "reviewed_at_utc": "2026-12-05T08:00:08Z"
+    }
+  ]
+}

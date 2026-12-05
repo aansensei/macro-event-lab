@@ -243,7 +243,7 @@ jobs:
           if [ -n "$issue_number" ]; then
             gh issue comment "$issue_number" --repo "$GH_REPO" --body "$body"
           else
-            gh issue create --repo "$GH_REPO" --title "Daily build problem" --body "$body"
+            gh issue create --repo "$GH_REPO" --title "Daily build problem" --body "@${GH_REPO%%/*} ${body}"
           fi
 
   deploy:

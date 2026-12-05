@@ -1,0 +1,47 @@
+name: Release reminders
+
+on:
+  workflow_run:
+    workflows: ["Public site"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "notes/reviews.json"
+      - "notes/*_review.md"
+      - "pipeline/src/macro_event_lab/reminders.py"
+      - ".github/workflows/reminders.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: release-reminders
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    if: github.repository == 'aansensei/macro-event-lab' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check observed outcomes and published reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          REVIEW_OWNER: aansensei
+          PARENT_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
+          PYTHONPATH: pipeline/src
+        run: python -m macro_event_lab.reminders --apply
