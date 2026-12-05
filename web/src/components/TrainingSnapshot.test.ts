@@ -71,3 +71,148 @@ it("shows ranges and cutoff checks only when the supplied run contains them", as
   expect(text).not.toContain("GDP error is higher");
   await act(async () => root.unmount());
 });
+
+async function renderReport(report: TrainingReport, check: (host: HTMLDivElement, text: string) => void) {
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  await act(async () => root.render(createElement(TrainingSnapshot, { report })));
+  try {
+    check(host, host.textContent ?? "");
+  } finally {
+    await act(async () => root.unmount());
+  }
+}
+
+function makeReport(forecasts: TrainingReport["forecasts"]): TrainingReport {
+  return {
+    created_at_utc: "2026-12-05T04:00:00Z",
+    latest_source_vintage: "2026-12-04",
+    forecasts,
+    evaluations: [{ target: "cpi", unit: "percent m/m", n: 40, rmse: 0.23, naive_rmse: 0.27 }],
+  };
+}
+
+it("withholds the range column when calibration_n is below 40", async () => {
+  await renderReport(
+    makeReport([
+      {
+        target: "cpi", label: "Inflation", unit: "percent m/m", period: "2026-11-01",
+        value: 0.2, release_date: "2026-12-10", lo: -0.1, hi: 0.5, calibration_n: 39, interval_level: 0.9,
+      },
+    ]),
+    (host, text) => {
+      const headers = Array.from(host.querySelectorAll("th")).map((cell) => cell.textContent);
+      expect(headers).not.toContain("90% range");
+      expect(text).toContain("0.20");
+      expect(text).toContain("No 90% range is issued");
+      expect(text).not.toContain("-0.10 to 0.50");
+      expect(text).not.toContain("Actual coverage can differ");
+    },
+  );
+});
+
+it("withholds the range column when interval_level is not 0.9", async () => {
+  await renderReport(
+    makeReport([
+      {
+        target: "cpi", label: "Inflation", unit: "percent m/m", period: "2026-11-01",
+        value: 0.2, release_date: "2026-12-10", lo: -0.1, hi: 0.5, calibration_n: 40, interval_level: 0.8,
+      },
+      {
+        target: "gdp", label: "GDP growth", unit: "annualized percent q/q", period: "2026-10-01",
+        value: 2.0, release_date: "2027-01-28", lo: 0.5, hi: 3.5, calibration_n: 40, interval_level: 0.95,
+      },
+    ]),
+    (host, text) => {
+      const headers = Array.from(host.querySelectorAll("th")).map((cell) => cell.textContent);
+      expect(headers).not.toContain("90% range");
+      expect(text).toContain("0.20");
+      expect(text).toContain("2.00");
+      expect(text).toContain("No 90% range is issued");
+      expect(text).not.toContain("-0.10 to 0.50");
+      expect(text).not.toContain("0.50 to 3.50");
+    },
+  );
+});
+
+it("withholds ranges with NaN, infinite bounds, or non-finite point forecasts", async () => {
+  await renderReport(
+    makeReport([
+      {
+        target: "cpi", label: "Inflation", unit: "percent m/m", period: "2026-11-01",
+        value: 0.2, release_date: "2026-12-10", lo: Number.NaN, hi: 0.5, calibration_n: 40, interval_level: 0.9,
+      },
+      {
+        target: "gdp", label: "GDP growth", unit: "annualized percent q/q", period: "2026-10-01",
+        value: 2.0, release_date: "2027-01-28", lo: -Infinity, hi: 3.5, calibration_n: 40, interval_level: 0.9,
+      },
+      {
+        target: "payrolls", label: "Payrolls", unit: "thousands of jobs", period: "2026-12-01",
+        value: Number.POSITIVE_INFINITY, release_date: "2027-01-08", lo: 10, hi: 100, calibration_n: 40, interval_level: 0.9,
+      },
+    ]),
+    (host, text) => {
+      const headers = Array.from(host.querySelectorAll("th")).map((cell) => cell.textContent);
+      expect(headers).not.toContain("90% range");
+      expect(text).toContain("0.20");
+      expect(text).toContain("2.00");
+      expect(text).toContain("No 90% range is issued");
+      expect(text).not.toContain("10.00 to 100.00");
+    },
+  );
+});
+
+it("withholds ranges when bounds are inverted or exclude the point forecast", async () => {
+  await renderReport(
+    makeReport([
+      {
+        target: "cpi", label: "Inflation", unit: "percent m/m", period: "2026-11-01",
+        value: 0.2, release_date: "2026-12-10", lo: 0.5, hi: -0.1, calibration_n: 40, interval_level: 0.9,
+      },
+      {
+        target: "gdp", label: "GDP growth", unit: "annualized percent q/q", period: "2026-10-01",
+        value: 2.0, release_date: "2027-01-28", lo: 2.5, hi: 4.0, calibration_n: 40, interval_level: 0.9,
+      },
+    ]),
+    (host, text) => {
+      const headers = Array.from(host.querySelectorAll("th")).map((cell) => cell.textContent);
+      expect(headers).not.toContain("90% range");
+      expect(text).toContain("0.20");
+      expect(text).toContain("2.00");
+      expect(text).toContain("No 90% range is issued");
+      expect(text).not.toContain("0.50 to -0.10");
+      expect(text).not.toContain("2.50 to 4.00");
+    },
+  );
+});
+
+it("renders a mixed table showing only the valid range and withholding invalid rows", async () => {
+  await renderReport(
+    makeReport([
+      {
+        target: "cpi", label: "Inflation", unit: "percent m/m", period: "2026-11-01",
+        value: 0.2, release_date: "2026-12-10", lo: -0.1, hi: 0.5, calibration_n: 40, interval_level: 0.9,
+      },
+      {
+        target: "gdp", label: "GDP growth", unit: "annualized percent q/q", period: "2026-10-01",
+        value: 2.0, release_date: "2027-01-28", lo: 1.0, hi: 3.0, calibration_n: 39, interval_level: 0.9,
+      },
+      {
+        target: "payrolls", label: "Payrolls", unit: "thousands of jobs", period: "2026-12-01",
+        value: 65.0, release_date: "2027-01-08", lo: 90.0, hi: 40.0, calibration_n: 40, interval_level: 0.9,
+      },
+    ]),
+    (host, text) => {
+      const headers = Array.from(host.querySelectorAll("th")).map((cell) => cell.textContent);
+      expect(headers).toContain("90% range");
+      expect(text).toContain("-0.10 to 0.50");
+      expect(text.match(/Not issued/g)).toHaveLength(2);
+      expect(text).toContain("0.20");
+      expect(text).toContain("2.00");
+      expect(text).toContain("65.00");
+      expect(text).not.toContain("1.00 to 3.00");
+      expect(text).not.toContain("90.00 to 40.00");
+      expect(text).toContain("Actual coverage can differ");
+    },
+  );
+});

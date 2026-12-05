@@ -21,11 +21,25 @@ export interface TrainingReport {
 const saved: TrainingReport = JSON.parse(snapshotText);
 const reviewed: TrainingReport = JSON.parse(reviewedText);
 
+function hasValidRange(row: Forecast): row is Forecast & { lo: number; hi: number } {
+  return row.interval_level === 0.9
+    && typeof row.calibration_n === "number"
+    && Number.isFinite(row.calibration_n)
+    && row.calibration_n >= 40
+    && typeof row.lo === "number"
+    && typeof row.hi === "number"
+    && Number.isFinite(row.lo)
+    && Number.isFinite(row.hi)
+    && Number.isFinite(row.value)
+    && row.lo <= row.value
+    && row.value <= row.hi;
+}
+
 export function TrainingSnapshot({ report: supplied }: { report?: TrainingReport }) {
   const [showOriginal, setShowOriginal] = useState(false);
   const report = supplied ?? (showOriginal ? saved : reviewed);
   const recordPath = showOriginal ? "lightgbm_release_20261205.json" : "lightgbm_release_20261205_review.json";
-  const hasRanges = report.forecasts.some((row) => typeof row.lo === "number" && typeof row.hi === "number");
+  const hasRanges = report.forecasts.some(hasValidRange);
   const hasRecent = report.evaluations.some((row) => row.recent_12);
   const higherError = report.evaluations.filter((row) => row.rmse !== null && row.naive_rmse !== null && row.rmse > row.naive_rmse)
     .map((row) => row.target === "payrolls" ? "Payrolls" : row.target.toUpperCase());
@@ -49,13 +63,13 @@ export function TrainingSnapshot({ report: supplied }: { report?: TrainingReport
           <th scope="row">{row.label}, {referenceLabel(row.period, row.target === "gdp")}</th>
           <td className="num">{row.value.toFixed(2)}</td><td>{row.unit}</td>
           <td>{row.release_date ?? "Schedule unconfirmed"}</td>
-          {hasRanges && <td className="num">{typeof row.lo === "number" && typeof row.hi === "number"
+          {hasRanges && <td className="num">{hasValidRange(row)
             ? `${row.lo.toFixed(2)} to ${row.hi.toFixed(2)}` : "Not issued"}</td>}
         </tr>)}</tbody>
       </table>
     </div>
     {hasRanges ? <p>90% conformal ranges use the last 40 prior public errors. Actual coverage can differ when the economy changes.</p>
-      : <p>No 90% range is issued from this short run: the protocol needs 40 prior public errors.</p>}
+      : <p>No 90% range is issued for this view. Ranges need at least 40 prior public errors and valid bounds.</p>}
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Recent LightGBM replay versus naive">
       <table className="monitoring-table">
         <caption>Recent historical replay, with an independent fit at every origin. Lower RMSE is closer. Each baseline uses the same periods as the model.</caption>
