@@ -1,0 +1,55 @@
+{
+  "timezone": "America/Chicago",
+  "date_basis": "First repository commit introducing the article, displayed in Chicago. Commit time is not a verified push timestamp.",
+  "entries": {
+    "2026-12-04_payrolls_november": {
+      "publishedDate": "2026-11-25",
+      "publishedAt": "2026-11-25T07:29:10Z",
+      "commit": "15cecd2",
+      "image": "payroll-preview.jpg",
+      "alt": "A researcher inspects job applicant cards beside a calendar.",
+      "caption": "A forecast of hiring, written before the release."
+    },
+    "2026-12-10_cpi_november": {
+      "publishedDate": "2026-11-25",
+      "publishedAt": "2026-11-25T17:47:11Z",
+      "commit": "0f29869",
+      "image": "cpi-preview.jpg",
+      "alt": "A grocery basket, blank price tags and a pencil.",
+      "caption": "Reading the next inflation number from the information already available."
+    },
+    "2026-12-10_cpi_lightgbm_run": {
+      "publishedDate": "2026-12-04",
+      "publishedAt": "2026-12-05T03:02:26Z",
+      "commit": "4b7a529",
+      "forecastRole": "model",
+      "image": "cpi-model.jpg",
+      "alt": "A researcher examines a branching tree beside a price tag and notebook.",
+      "caption": "A dated model forecast, kept for comparison with the first release."
+    },
+    "2026-12-04_payrolls_november_review": {
+      "publishedDate": "2026-12-05",
+      "publishedAt": "2026-12-05T08:00:08Z",
+      "commit": "e5e59c2",
+      "image": "payroll-review.jpg",
+      "alt": "An open envelope, locked notebook and new review sheet.",
+      "caption": "Review the result. Keep the original forecast intact."
+    },
+    "2026-12-10_cpi_process_review": {
+      "publishedDate": "2026-12-05",
+      "publishedAt": "2026-12-05T08:00:08Z",
+      "commit": "e5e59c2",
+      "image": "publication-clock.jpg",
+      "alt": "A calendar and clock beside a gate admitting sheets of information.",
+      "caption": "A forecast can only use information that has already arrived."
+    },
+    "2027-01-28_gdp_backtest_review": {
+      "publishedDate": "2026-12-05",
+      "publishedAt": "2026-12-05T08:00:08Z",
+      "commit": "e5e59c2",
+      "image": "gdp-windows.jpg",
+      "alt": "A researcher compares a longer and a shorter strip of observation cards.",
+      "caption": "A longer history and a recent window answer different questions."
+    }
+  }
+}

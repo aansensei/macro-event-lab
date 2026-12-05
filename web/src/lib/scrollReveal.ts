@@ -1,7 +1,7 @@
 // the blocks of every page that fade up when they scroll into view: sections, figures and cards
 export const REVEAL_SELECTOR = [
   ".about-section", ".arena-section", ".data-section", ".status-section", ".reactions-section", ".play-section",
-  ".briefing-section", ".chart-figure", ".method-figure", ".rev-figure", ".lineage-figure", ".note-art",
+  ".briefing-section", ".chart-figure", ".method-figure", ".rev-figure", ".lineage-figure", ".note-art:not(.note-hero)",
   ".headline-card", ".note-card", ".briefing-card", ".score-card", ".live-proof", ".release-file",
   ".public-findings", ".public-explore", ".public-next-releases", ".journal-trouble", ".journal-entry",
 ].join(", ");

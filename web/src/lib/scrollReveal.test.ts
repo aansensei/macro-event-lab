@@ -52,6 +52,17 @@ it("marks only the matching blocks as waiting and observes them", () => {
   expect(observed).toHaveLength(2);
 });
 
+it("never hides an article hero behind the scroll reveal observer", () => {
+  const root = page();
+  const hero = document.createElement("figure");
+  hero.className = "note-art note-hero";
+  root.append(hero);
+  const stop = armReveal(root, Observer);
+  expect(hero.hasAttribute("data-reveal")).toBe(false);
+  expect(observed).not.toContain(hero);
+  stop();
+});
+
 it("shows a block when it enters the screen and clears the mark a second later", () => {
   const root = page();
   armReveal(root, Observer);

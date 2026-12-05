@@ -1,4 +1,5 @@
 import { headingId } from "./markdown";
+import { notePresentation } from "./notePresentation";
 import { isNoteTarget, releaseTimestampUtc, type NoteTarget } from "./notesMeta";
 
 export type NoteStatus = "open" | "released";
@@ -18,6 +19,9 @@ export interface NoteSection {
 export interface NoteEntry {
   kind: "forecast" | "review";
   publishedDate?: string;
+  publishedAt?: string;
+  writtenDate?: string;
+  forecastRole?: "author" | "model";
   slug: string;
   releaseDate: string;
   releaseTimestamp: string;
@@ -147,10 +151,15 @@ export function buildNotesIndex(
     }
     const content = review ? normalized.slice(review[0].length) : raw;
     const { title, body } = splitTitleAndBody(content, parsed.slug);
+    const presentation = notePresentation(parsed.slug);
+    const publishedDate = presentation?.publishedDate ?? review?.[1];
     entries.push({
       slug: parsed.slug,
       kind: review ? "review" : "forecast",
-      ...(review ? { publishedDate: review[1] } : {}),
+      ...(review ? { writtenDate: review[1] } : {}),
+      ...(publishedDate ? { publishedDate } : {}),
+      ...(presentation ? { publishedAt: presentation.publishedAt } : {}),
+      ...(presentation?.forecastRole ? { forecastRole: presentation.forecastRole } : {}),
       releaseDate: parsed.releaseDate,
       releaseTimestamp: releaseTimestampUtc(parsed.releaseDate, parsed.target),
       target: parsed.target,
@@ -162,13 +171,25 @@ export function buildNotesIndex(
       sections: extractSections(body),
     });
   }
-  return entries.sort((a, b) => {
-    const timeDiff = Date.parse(b.publishedDate ?? b.releaseTimestamp) - Date.parse(a.publishedDate ?? a.releaseTimestamp);
-    return timeDiff !== 0 ? timeDiff : b.slug.localeCompare(a.slug);
+  return sortNotes(entries, "newest");
+}
+
+export type NoteSort = "newest" | "oldest" | "title";
+
+export function sortNotes(notes: readonly NoteEntry[], order: NoteSort): NoteEntry[] {
+  return [...notes].sort((a, b) => {
+    const title = a.title.localeCompare(b.title, "en") || a.slug.localeCompare(b.slug, "en");
+    if (order === "title") return title;
+    const aTime = a.publishedAt ?? a.publishedDate;
+    const bTime = b.publishedAt ?? b.publishedDate;
+    if (!aTime) return bTime ? 1 : title;
+    if (!bTime) return -1;
+    const difference = Date.parse(aTime) - Date.parse(bTime);
+    return (order === "oldest" ? difference : -difference) || title;
   });
 }
 
-// returns the older (previous) and newer (next) neighbouring notes in release-date order
+// Neighbours follow publication order, independently of any temporary list filter or sort.
 export function adjacentNotes(
   notes: readonly NoteEntry[],
   slug: string,
@@ -192,7 +213,8 @@ export const NOTES: NoteEntry[] = buildNotesIndex(RAW_NOTES);
 // the note written for one scheduled release, found by its target and release date
 export function noteForRelease(target: string, releaseDate: string | null, notes: readonly NoteEntry[] = NOTES): NoteEntry | undefined {
   if (releaseDate === null) return undefined;
-  return notes.find((entry) => entry.kind !== "review" && entry.target === target && entry.releaseDate === releaseDate);
+  return notes.find((entry) => entry.kind !== "review" && entry.forecastRole !== "model"
+    && entry.target === target && entry.releaseDate === releaseDate);
 }
 
 export function getNoteBySlug(slug: string, notes: readonly NoteEntry[] = NOTES): NoteEntry | undefined {

@@ -106,14 +106,52 @@ describe("Notes page", () => {
     const post = renderToStaticMarkup(createElement(Notes, {
       slug: notes[0]!.slug, notes, now: new Date("2026-12-06T00:00:00Z"),
     }));
-    expect(post).toContain("Written 2026-12-05");
+    expect(post).toContain("Published 2026-12-05");
     expect(post).toContain("Dated review");
-    expect(post).toContain("forecast-review.png");
+    expect(post).toContain("payroll-review.jpg");
     expect(post).not.toContain("This note was written before the release.");
     expect(post).not.toContain("Released, result below");
     const index = renderToStaticMarkup(createElement(Notes, { notes }));
-    expect(index).toContain("Written 2026-12-05");
+    expect(index).toContain("Published 2026-12-05");
     expect(index).not.toContain("Open, written before the release");
     expect(index).not.toContain("kind: review");
+  });
+
+  it("changes sort order through the designed dropdown and preserves it when filtering", async () => {
+    await act(async () => root.render(createElement(Notes, { notes: FIXTURE_NOTES })));
+    const titles = () => [...host.querySelectorAll(".note-card-title")].map((node) => node.textContent);
+    expect(titles()).toEqual(["November CPI", "November payrolls"]);
+    const choose = async (label: string) => {
+      const trigger = host.querySelector<HTMLButtonElement>('.notes-sort button[aria-haspopup="listbox"]')!;
+      await act(async () => trigger.click());
+      const option = [...host.querySelectorAll<HTMLElement>('[role="option"]')].find((node) => node.textContent?.includes(label))!;
+      await act(async () => option.click());
+    };
+    await choose("Oldest first");
+    expect(titles()).toEqual(["November payrolls", "November CPI"]);
+    await act(async () => root.render(createElement(Notes, { notes: FIXTURE_NOTES, slug: "2026-12-04_payrolls_november" })));
+    await act(async () => root.render(createElement(Notes, { notes: FIXTURE_NOTES })));
+    expect(titles()).toEqual(["November payrolls", "November CPI"]);
+    const chips = [...host.querySelectorAll<HTMLButtonElement>(".notes-filter-chip")];
+    await act(async () => chips.find((b) => b.textContent === "Payrolls")!.click());
+    expect(titles()).toEqual(["November payrolls"]);
+    expect(host.querySelector(".notes-sort")!.textContent).toContain("Oldest first");
+    await act(async () => chips.find((b) => b.textContent === "All")!.click());
+    await choose("Title A to Z");
+    expect(titles()).toEqual(["November CPI", "November payrolls"]);
+  });
+
+  it("loads the article image immediately and distinguishes publication from release", () => {
+    const html = renderToStaticMarkup(createElement(Notes, {
+      notes: FIXTURE_NOTES, slug: "2026-12-10_cpi_november",
+    }));
+    expect(html).toContain("Published 2026-11-25");
+    expect(html).toContain("Release 2026-12-10");
+    expect(html).toContain("cpi-preview.jpg");
+    expect(html).toContain('loading="eager"');
+    expect(html).toContain('fetchPriority="high"');
+    expect(html).toContain('width="768" height="341"');
+    expect(html).not.toContain('loading="lazy"');
+    expect(html).not.toContain('class="note-post page-fade"');
   });
 });

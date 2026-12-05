@@ -11,6 +11,7 @@ import {
   noteForRelease,
   noteStatus,
   parseNoteFilename,
+  sortNotes,
 } from "./notesIndex";
 
 describe("notesIndex", () => {
@@ -110,9 +111,30 @@ describe("notesIndex", () => {
     }, onError)).toEqual([]);
     expect(onError).toHaveBeenCalledTimes(2);
   });
+
+  it("orders by publication rather than the future release date and leaves its input unchanged", () => {
+    const original = NOTES.map((note) => note.slug);
+    const newest = sortNotes(NOTES, "newest");
+    expect(newest[0]!.publishedDate).toBe("2026-12-05");
+    const gdp = newest.find((note) => note.target === "gdp")!;
+    expect(gdp.releaseDate).toBe("2027-01-28");
+    expect(gdp.publishedDate).toBe("2026-12-05");
+    expect(sortNotes(NOTES, "oldest")[0]!.slug).toBe("2026-12-04_payrolls_november");
+    expect(sortNotes(NOTES, "oldest")[1]!.slug).toBe("2026-12-10_cpi_november");
+    expect(sortNotes(NOTES, "title").map((n) => n.title)).toEqual(
+      [...NOTES].map((n) => n.title).sort((a, b) => a.localeCompare(b, "en")),
+    );
+    expect(NOTES.map((note) => note.slug)).toEqual(original);
+    const unknown = { ...NOTES[0]!, slug: "undated", publishedDate: undefined, publishedAt: undefined };
+    expect(sortNotes([unknown, ...NOTES], "newest").at(-1)?.slug).toBe("undated");
+    expect(sortNotes([unknown, ...NOTES], "oldest").at(-1)?.slug).toBe("undated");
+  });
 });
 
 describe("noteForRelease", () => {
+  it("keeps the author's CPI reasoning link when a newer model article is published", () => {
+    expect(noteForRelease("cpi", "2026-12-10")?.slug).toBe("2026-12-10_cpi_november");
+  });
   it("finds the note written for a release by target and date and nothing else", () => {
     const payrolls = NOTES.find((entry) => entry.target === "payrolls" && entry.kind === "forecast");
     expect(payrolls).toBeDefined();

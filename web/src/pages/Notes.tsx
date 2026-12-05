@@ -3,12 +3,15 @@ import { useState, type MouseEvent } from "react";
 import { Icon } from "../components/Icon";
 import { NoteArt } from "../components/NoteArt";
 import { NoteCard } from "../components/NoteCard";
+import { NoteHero } from "../components/NoteHero";
+import { Select } from "../components/Select";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { StatusChip } from "../components/StatusChip";
 import { renderMarkdown } from "../lib/markdown";
-import { adjacentNotes, getNoteBySlug, NOTES, noteStatus, type NoteEntry } from "../lib/notesIndex";
+import { adjacentNotes, getNoteBySlug, NOTES, noteStatus, sortNotes, type NoteEntry, type NoteSort } from "../lib/notesIndex";
 import { formatReleaseDateTime, NOTE_TARGET_META, NOTE_TARGETS, type NoteTarget } from "../lib/notesMeta";
 import { noteSearch, pageSearch } from "../lib/url";
+import { warmNoteImage } from "../lib/notePresentation";
 
 type FilterValue = "all" | NoteTarget;
 
@@ -27,17 +30,24 @@ function NotesIndexView({
   notes,
   now,
   onSelectNote,
+  filter,
+  setFilter,
+  sort,
+  setSort,
 }: {
   notes: readonly NoteEntry[];
   now?: Date;
   onSelectNote?: (slug: string | null) => void;
+  filter: FilterValue;
+  setFilter: (value: FilterValue) => void;
+  sort: NoteSort;
+  setSort: (value: NoteSort) => void;
 }) {
-  const [filter, setFilter] = useState<FilterValue>("all");
 
   const availableTargets = NOTE_TARGETS.filter((target) => notes.some((note) => note.target === target));
   const showFilters = notes.length > 1;
   const activeFilter: FilterValue = filter === "all" || availableTargets.includes(filter) ? filter : "all";
-  const visibleNotes = activeFilter === "all" ? notes : notes.filter((note) => note.target === activeFilter);
+  const visibleNotes = sortNotes(activeFilter === "all" ? notes : notes.filter((note) => note.target === activeFilter), sort);
 
   return (
     <div className="notes-page page-fade">
@@ -50,6 +60,7 @@ function NotesIndexView({
       <NoteArt caption={ART_CAPTION} />
 
       {showFilters && (
+        <div className="notes-toolbar">
         <div className="notes-filters" role="group" aria-label="Filter notes by target">
           <button
             type="button"
@@ -71,16 +82,25 @@ function NotesIndexView({
             </button>
           ))}
         </div>
+        <div className="notes-sort">
+          <span className="notes-sort-label"><Icon name="list" size={16} /> Sort by</span>
+          <Select label="Sort notes" value={sort} align="end"
+            options={[{ value: "newest", label: "Newest first" }, { value: "oldest", label: "Oldest first" }, { value: "title", label: "Title A to Z" }]}
+            onChange={(value) => { if (value === "newest" || value === "oldest" || value === "title") setSort(value); }} />
+        </div>
+        </div>
       )}
+      {notes.length > 0 && <p className="notes-count t-micro muted" role="status">{visibleNotes.length} {visibleNotes.length === 1 ? "note" : "notes"}</p>}
 
       {visibleNotes.length === 0 ? (
         <p className="notes-empty muted">No notes have been published yet.</p>
       ) : (
         <ol className="notes-list">
-          {visibleNotes.map((note) => (
+          {visibleNotes.map((note, index) => (
             <li key={note.slug}>
               <NoteCard
                 note={note}
+                priority={index < 2}
                 now={now}
                 onSelect={onSelectNote ? (selectedSlug) => onSelectNote(selectedSlug) : undefined}
               />
@@ -145,7 +165,7 @@ function NotePostView({
   }));
 
   const article = (
-    <article className="note-post page-fade">
+    <article className="note-post">
       <a className="notes-back" href={pageSearch("notes")} onClick={goIndex}>
         <span aria-hidden="true">&larr;</span>
         <span>All notes</span>
@@ -155,21 +175,14 @@ function NotePostView({
         <p className="note-target mono">{meta.monoLabel}</p>
         <h1 className="t-h1" id="note-top">{note.title}</h1>
         <div className="note-post-meta">
-          {note.kind === "review" && <span className="mono num muted">Written {note.publishedDate}</span>}
+          <span className="mono num muted">{note.publishedDate ? <time dateTime={note.publishedAt ?? note.publishedDate}>Published {note.publishedDate}</time> : "Publication date unavailable"}</span>
           <span className="mono num muted">{formatReleaseDateTime(note.releaseDate, note.target)}</span>
           <span className="mono num muted">{note.readingMinutes} min read</span>
           {note.kind === "review" ? <span className="note-status">Dated review</span> : <StatusChip status={status} />}
         </div>
       </header>
 
-      {note.kind === "review" ? (
-        <figure className="note-art">
-          <img className="note-art-svg" src={`${import.meta.env.BASE_URL}notes/forecast-review.png`}
-            alt="A small researcher studies an opened forecast envelope beside an untouched notebook and a new review sheet."
-            width="1536" height="1024" loading="lazy" />
-          <figcaption className="note-art-caption mono">A new review leaves the original forecast intact. Illustration, not a data chart.</figcaption>
-        </figure>
-      ) : <NoteArt target={note.target} caption={ART_CAPTION} />}
+      <NoteHero slug={note.slug} target={note.target} />
 
       <div className="note-body">{renderMarkdown(note.body)}</div>
 
@@ -177,7 +190,7 @@ function NotePostView({
         <h2 className="t-h3" id="note-about-title">About this note</h2>
         {note.kind === "review" ? (
           <ul className="note-about-lines">
-            <li>This review was written on {note.publishedDate}.</li>
+            <li>This review was written on {note.writtenDate ?? note.publishedDate}.</li>
             <li>It is a retrospective or method review, not a new forecast for this release.</li>
             <li>The original forecast, reasoning and score remain unchanged.</li>
           </ul>
@@ -196,17 +209,19 @@ function NotePostView({
       {(previous || next) && (
         <nav className="note-pager" aria-label="Neighbouring notes">
           {previous && (
-            <a className="note-pager-link note-pager-prev" href={noteSearch(previous.slug)} onClick={goNote(previous.slug)}>
+            <a className="note-pager-link note-pager-prev" href={noteSearch(previous.slug)} onClick={goNote(previous.slug)}
+              onPointerEnter={() => warmNoteImage(previous.slug)} onFocus={() => warmNoteImage(previous.slug)}>
               <span className="mono muted">Previous note</span>
               <span className="note-pager-title">{previous.title}</span>
-              <span className="t-micro mono num muted">{previous.kind === "review" ? `Written ${previous.publishedDate}` : previous.releaseDate}</span>
+              <span className="t-micro mono num muted">{previous.publishedDate ? `Published ${previous.publishedDate}` : "Publication date unavailable"}</span>
             </a>
           )}
           {next && (
-            <a className="note-pager-link note-pager-next" href={noteSearch(next.slug)} onClick={goNote(next.slug)}>
+            <a className="note-pager-link note-pager-next" href={noteSearch(next.slug)} onClick={goNote(next.slug)}
+              onPointerEnter={() => warmNoteImage(next.slug)} onFocus={() => warmNoteImage(next.slug)}>
               <span className="mono muted">Next note</span>
               <span className="note-pager-title">{next.title}</span>
-              <span className="t-micro mono num muted">{next.kind === "review" ? `Written ${next.publishedDate}` : next.releaseDate}</span>
+              <span className="t-micro mono num muted">{next.publishedDate ? `Published ${next.publishedDate}` : "Publication date unavailable"}</span>
               <Icon name="arrow-right" size={16} className="note-pager-arrow" />
             </a>
           )}
@@ -230,6 +245,9 @@ export function Notes({
   now?: Date;
   onSelectNote?: (slug: string | null) => void;
 }) {
+  const [filter, setFilter] = useState<FilterValue>("all");
+  const [sort, setSort] = useState<NoteSort>("newest");
   if (slug) return <NotePostView slug={slug} notes={notes} now={now} onSelectNote={onSelectNote} />;
-  return <NotesIndexView notes={notes} now={now} onSelectNote={onSelectNote} />;
+  return <NotesIndexView notes={notes} now={now} onSelectNote={onSelectNote}
+    filter={filter} setFilter={setFilter} sort={sort} setSort={setSort} />;
 }
