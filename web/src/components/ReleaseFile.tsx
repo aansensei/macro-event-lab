@@ -7,6 +7,8 @@ import type { Revisions } from "../data/types";
 import { formatReleaseValue, pickReleaseCase, releaseSentence, type ReleaseStage } from "../lib/releaseFile";
 import { periodLabel } from "../lib/revisionWords";
 import { pageSearch } from "../lib/url";
+import { noteSearch } from "../lib/url";
+import { reviewForPeriod } from "../lib/notesIndex";
 import { HowToRead } from "./HowToRead";
 import { TargetSwitch } from "./TargetSwitch";
 
@@ -44,6 +46,7 @@ export function ReleaseFile({ arena, revisions }: { arena: Arena; revisions: Rev
   const span = high - low || 1;
   const x = (value: number) => PAD + ((value - low) / span) * (WIDTH - 2 * PAD);
   const summary = releaseSentence(release, stage);
+  const review = reviewForPeriod(chosen, release.period, release.actual);
   const advance = () => setStage(stage === 0 ? 1 : stage === 1 && release.latest !== null ? 2 : 0);
   const advanceLabel = stage === 0 ? "Reveal the first published number"
     : stage === 1 && release.latest !== null ? "Show what it became" : "Start again";
@@ -121,5 +124,6 @@ export function ReleaseFile({ arena, revisions }: { arena: Arena; revisions: Rev
     <p className="muted t-micro">
       Forecasts come from the preliminary forecast arena. <a href={pageSearch("arena")}>See every contestant and the scoring rules</a>.
     </p>
+    {stage >= 1 && review && <p className="public-note-link"><a href={noteSearch(review.slug)}>Read the dated review: {review.title}</a></p>}
   </section>;
 }

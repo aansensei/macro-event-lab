@@ -20,6 +20,7 @@ it("renders without LearnMenu in the public edition", async () => {
   const html = renderToStaticMarkup(createElement(Header, { page: "overview", onNavigate: vi.fn() }));
   expect(html).toContain("Home");
   expect(html).toContain("GDP nowcast");
+  expect(html).toContain("Econ Notes");
   expect(html).not.toContain('class="learn-menu"');
   expect(html).not.toContain(">Learn<");
 });

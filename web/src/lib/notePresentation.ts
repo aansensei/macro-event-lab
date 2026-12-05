@@ -8,6 +8,7 @@ export interface NotePresentation {
   alt: string;
   caption: string;
   forecastRole?: "author" | "model";
+  featured?: boolean;
 }
 
 const entries = catalog.entries as Record<string, NotePresentation>;

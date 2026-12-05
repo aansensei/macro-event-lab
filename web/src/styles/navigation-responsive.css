@@ -1,6 +1,11 @@
 .learn-menu .select-trigger { border: 0; background: transparent; font-size: 14px; padding: 6px 8px; min-height: 36px; color: var(--text-muted); }
 .learn-menu .select-list { min-width: 180px; z-index: 60; }
 @media (min-width: 800px) and (max-width: 1000px) {
+  .header-inner:not(:has(.learn-menu)) .logo-slot { order: 1; }
+  .header-inner:not(:has(.learn-menu)) > .theme-group { order: 2; margin-left: auto; }
+  .header-inner:not(:has(.learn-menu)) .header-nav { order: 3; flex-basis: 100%; flex-wrap: wrap; margin: 4px 0 8px; }
+}
+@media (min-width: 800px) and (max-width: 1000px) {
   .header-inner:has(.learn-menu) .logo-slot { order: 1; }
   .header-inner:has(.learn-menu) .theme-group { order: 2; }
   .header-inner:has(.learn-menu) .header-nav { order: 3; flex-basis: 100%; flex-wrap: wrap; margin: 4px 0 8px; overflow: visible; }

@@ -17,6 +17,13 @@ date, timestamp and introduction commit in the catalog. Do not borrow another po
 Set `forecastRole` to `model` for a model-run article so it cannot replace the author's
 reasoning link when publication sorting puts the newer model article first.
 
+Econ Notes is a primary navigation tab. The catalog's `featured` flag selects the lead
+review on Home and the editorial Notes page. The featured article appears once in the
+default list; changing sort or target filters restores the ordinary chronological list.
+Home also links the two most recent other articles without waiting for data API requests.
+Acknowledged result reviews can be linked from their matching release case once the first
+estimate has been revealed. See REVIEW_REMINDERS.md for completion metadata.
+
 The six current JPEG illustrations are each 768 by 341 pixels and below 60 KB. The article
 image is eager and high priority, with explicit dimensions to reserve its layout space.
 It is excluded from scroll reveal and the article has no entry fade. Cards reuse the exact

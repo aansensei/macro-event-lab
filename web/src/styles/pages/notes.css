@@ -1,5 +1,16 @@
 /* economist's notes: index cards, filter chips and long-form reading layout */
 .notes-page, .note-post { max-width: 760px; min-width: 0; }
+.notes-editorial-head { margin-bottom: 28px; }
+.notes-editorial-head h1 { margin-block: 6px 12px; }
+.notes-editorial-head .about-lead { max-width: 48ch; }
+.notes-editorial-rule { max-width: 70ch; line-height: 1.7; padding-left: 12px; border-left: 2px solid var(--accent); }
+.notes-featured { padding: clamp(14px, 3vw, 22px); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.notes-featured > .section-kicker { margin: 0 0 14px; }
+.notes-featured .note-card { border: 0; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.notes-featured .note-card.note-card-with-cover { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 24px; }
+.notes-featured .note-card-title { font-size: clamp(21px, 2.3vw, 27px); line-height: 1.25; }
+.notes-featured .note-card:hover { transform: none; }
+@media (max-width: 600px) { .notes-featured .note-card.note-card-with-cover { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 .notes-filters {
   display: flex;
   flex-wrap: wrap;

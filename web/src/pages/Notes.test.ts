@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { buildNotesIndex } from "../lib/notesIndex";
+import { buildNotesIndex, NOTES } from "../lib/notesIndex";
 import { About } from "./About";
 import { Journal } from "./Journal";
 import { Notes } from "./Notes";
@@ -31,6 +31,13 @@ afterEach(async () => {
 });
 
 describe("Notes page", () => {
+  it("opens with a featured review without duplicating it in the article list", () => {
+    const html = renderToStaticMarkup(createElement(Notes));
+    expect(html).toContain("In focus");
+    expect(html).toContain("Econ Notes");
+    expect((html.match(/I expected hiring to slow/g) ?? []).length).toBe(1);
+    expect((html.match(/class="note-card /g) ?? []).length).toBe(NOTES.length);
+  });
   it("shows a single plain sentence when no notes exist", () => {
     const html = renderToStaticMarkup(createElement(Notes, { notes: [] }));
     expect(html).toContain("No notes have been published yet.");

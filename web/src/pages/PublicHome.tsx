@@ -3,6 +3,7 @@ import { ExternalLink } from "../components/ExternalLink";
 import { HeadlineStrip } from "../components/HeadlineStrip";
 import { Icon } from "../components/Icon";
 import { LiveProof } from "../components/LiveProof";
+import { HomeNotes } from "../components/HomeNotes";
 import { ReleaseFile } from "../components/ReleaseFile";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { loadArena } from "../data/arena";
@@ -20,6 +21,7 @@ import { noteSearch, pageSearch, type Page } from "../lib/url";
 
 const RAIL: RailSection[] = [
   { id: "home-top", label: "Top" },
+  { id: "home-econ-notes", label: "Econ Notes" },
   { id: "release-file-title", label: "The release file" },
   { id: "live-proof-title", label: "Live proof" },
   { id: "start-here", label: "Start here" },
@@ -57,6 +59,8 @@ export function PublicHome() {
       This site replays real releases using only what was known at the time, shows how much each number changed
       afterwards, and scores forecasters and models against the first version. It is rebuilt every day from public data.
     </p>
+
+    <HomeNotes />
 
     {(arena.kind === "ready" || revisions.kind === "ready") && (
       <HeadlineStrip

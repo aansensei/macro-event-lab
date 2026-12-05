@@ -32,6 +32,7 @@
       "publishedAt": "2026-12-05T08:00:08Z",
       "commit": "e5e59c2",
       "image": "payroll-review.jpg",
+      "featured": true,
       "alt": "An open envelope, locked notebook and new review sheet.",
       "caption": "Review the result. Keep the original forecast intact."
     },

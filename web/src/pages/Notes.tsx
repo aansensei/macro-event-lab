@@ -1,7 +1,6 @@
 import { useState, type MouseEvent } from "react";
 
 import { Icon } from "../components/Icon";
-import { NoteArt } from "../components/NoteArt";
 import { NoteCard } from "../components/NoteCard";
 import { NoteHero } from "../components/NoteHero";
 import { Select } from "../components/Select";
@@ -11,12 +10,9 @@ import { renderMarkdown } from "../lib/markdown";
 import { adjacentNotes, getNoteBySlug, NOTES, noteStatus, sortNotes, type NoteEntry, type NoteSort } from "../lib/notesIndex";
 import { formatReleaseDateTime, NOTE_TARGET_META, NOTE_TARGETS, type NoteTarget } from "../lib/notesMeta";
 import { noteSearch, pageSearch } from "../lib/url";
-import { warmNoteImage } from "../lib/notePresentation";
+import { notePresentation, warmNoteImage } from "../lib/notePresentation";
 
 type FilterValue = "all" | NoteTarget;
-
-// the line under the illustration on every notes page
-const ART_CAPTION = "Keep the original forecast. Date the review.";
 
 function isPlainClick(event: MouseEvent<HTMLAnchorElement>): boolean {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -48,16 +44,22 @@ function NotesIndexView({
   const showFilters = notes.length > 1;
   const activeFilter: FilterValue = filter === "all" || availableTargets.includes(filter) ? filter : "all";
   const visibleNotes = sortNotes(activeFilter === "all" ? notes : notes.filter((note) => note.target === activeFilter), sort);
+  const featured = activeFilter === "all" && sort === "newest"
+    ? visibleNotes.find((note) => notePresentation(note.slug)?.featured) : undefined;
+  const listedNotes = visibleNotes.filter((note) => note.slug !== featured?.slug);
 
   return (
     <div className="notes-page page-fade">
-      <p className="section-kicker">Economist's notes</p>
-      <h1 className="t-h1">Forecasts, results and what changed</h1>
-      <p className="about-lead">
-        Forecast notes record a prediction before a scheduled release. Their original text stays unchanged.
-        Separately dated reviews examine the result, the reasoning and changes to the forecasting process.
-      </p>
-      <NoteArt caption={ART_CAPTION} />
+      <header className="notes-editorial-head">
+        <p className="section-kicker">The reasoning behind the numbers</p>
+        <h1 className="t-h1">Econ Notes</h1>
+        <p className="about-lead">What the models predict, what I expect, and what the first release tells us.</p>
+        <p className="notes-editorial-rule t-micro muted">Forecasts recorded before publication. Reviews dated afterwards. The original call stays on the record.</p>
+      </header>
+      {featured && <section className="notes-featured" aria-labelledby="notes-featured-title">
+        <h2 id="notes-featured-title" className="section-kicker">In focus</h2>
+        <NoteCard note={featured} now={now} priority onSelect={onSelectNote ? (slug) => onSelectNote(slug) : undefined} />
+      </section>}
 
       {showFilters && (
         <div className="notes-toolbar">
@@ -96,7 +98,7 @@ function NotesIndexView({
         <p className="notes-empty muted">No notes have been published yet.</p>
       ) : (
         <ol className="notes-list">
-          {visibleNotes.map((note, index) => (
+          {listedNotes.map((note, index) => (
             <li key={note.slug}>
               <NoteCard
                 note={note}

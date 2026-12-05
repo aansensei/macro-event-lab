@@ -1,5 +1,6 @@
 import { headingId } from "./markdown";
 import { notePresentation } from "./notePresentation";
+import reviewRegistry from "../../../notes/reviews.json";
 import { isNoteTarget, releaseTimestampUtc, type NoteTarget } from "./notesMeta";
 
 export type NoteStatus = "open" | "released";
@@ -219,4 +220,10 @@ export function noteForRelease(target: string, releaseDate: string | null, notes
 
 export function getNoteBySlug(slug: string, notes: readonly NoteEntry[] = NOTES): NoteEntry | undefined {
   return notes.find((entry) => entry.slug === slug);
+}
+
+export function reviewForPeriod(target: string, period: string, actual?: number): NoteEntry | undefined {
+  const entry = reviewRegistry.reviews.find((review) => review.target === target && review.reference_period === period
+    && (actual === undefined || review.first_print === actual));
+  return entry ? getNoteBySlug(entry.note_path.replace(/^notes\//, "").replace(/\.md$/, "")) : undefined;
 }

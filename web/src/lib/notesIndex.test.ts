@@ -12,6 +12,7 @@ import {
   noteStatus,
   parseNoteFilename,
   sortNotes,
+  reviewForPeriod,
 } from "./notesIndex";
 
 describe("notesIndex", () => {
@@ -132,6 +133,11 @@ describe("notesIndex", () => {
 });
 
 describe("noteForRelease", () => {
+  it("links an outcome review only to its reference period and matching first estimate", () => {
+    expect(reviewForPeriod("payrolls", "2026-11-01", -6)?.slug).toBe("2026-12-04_payrolls_november_review");
+    expect(reviewForPeriod("payrolls", "2026-11-01", 6)).toBeUndefined();
+    expect(reviewForPeriod("cpi", "2026-11-01")).toBeUndefined();
+  });
   it("keeps the author's CPI reasoning link when a newer model article is published", () => {
     expect(noteForRelease("cpi", "2026-12-10")?.slug).toBe("2026-12-10_cpi_november");
   });
