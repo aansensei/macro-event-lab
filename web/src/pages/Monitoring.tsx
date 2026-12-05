@@ -8,6 +8,7 @@ import { RollingChart } from "../components/RollingChart";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { Select } from "../components/Select";
 import { TargetSwitch } from "../components/TargetSwitch";
+import { TrainingSnapshot } from "../components/TrainingSnapshot";
 import type { ArenaTarget, TargetId } from "../data/arena";
 import { loadLedgerTrack, type LedgerTrack } from "../data/ledgerTrack";
 import { loadMonitoring, type Monitoring as MonitoringData, type MonitoringSeries } from "../data/monitoring";
@@ -16,6 +17,7 @@ import { contestantName, flaggedStretches, referenceLabel, stretchText } from ".
 
 const RAIL: RailSection[] = [
   { id: "monitoring-top", label: "Top" },
+  { id: "training-snapshot", label: "Training snapshot" },
   { id: "monitoring-now", label: "Latest windows" },
   { id: "monitoring-error", label: "Rolling error" },
   { id: "monitoring-coverage", label: "Rolling coverage" },
@@ -147,6 +149,7 @@ export function Monitoring() {
     <PageGuide purpose="See whether a forecast has drifted: larger errors than before, or a range that stopped holding the number as often as promised."
       lookAt="The latest windows, then one contestant's two charts."
       limit="Why something drifted, or what happens next. A flag is a description, not a test." />
+    <TrainingSnapshot />
     <Body data={state.data} />
   </div></RailPage>;
 }

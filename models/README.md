@@ -1,5 +1,12 @@
 # Reproducible optional model results
 
+The separate `lightgbm_release_20261205.json` is a dated release experiment, not an input to
+the historical contestant loader. Its three fixed forecasts are displayed in Monitoring and
+recorded separately in the ledger. It also contains 36 recent refitted evaluation points,
+matched naive comparisons, runtime versions and source and recipe hashes. See
+[the run documentation](../docs/TRAINING_RUN.md). Keep it unchanged after publication;
+new runs use new dated files.
+
 These small JSON files contain actual historical point forecasts, not weights or raw source data. The default build loads them, reconstructs each point-in-time context and rejects unknown, duplicate or changed context hashes. It adds their scores and intervals without changing the existing contestants' forecasts. New origins need a new local model run; a historical replay does not invent a live prediction.
 
 | Result | Package | Pinned checkpoint revision | Point | Cutoff proxy |

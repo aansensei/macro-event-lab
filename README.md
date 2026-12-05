@@ -27,6 +27,7 @@ What the public site shows:
 - **Next releases:** the scheduled CPI, jobs and GDP releases with available live forecasts, a countdown, a calendar file and a news feed, and each eligible contestant's chance, estimated from its own recent errors, that the number ends above a chosen level. Recorded author forecasts link to their reasoning notes.
 - **Reactions:** how the 2 and 10 year Treasury yields moved on release days against the size of the surprise, described and never read as a cause.
 - **Live proof:** the forecast ledger (each row hashed with the one before it), the time of the last data refresh and the next release, each linked to its evidence.
+- **Dated model run:** [LightGBM training evidence](docs/TRAINING_RUN.md), with 36 refitted evaluation points, matched naive comparisons and three fixed release forecasts. The monitoring page preserves the snapshot and its schedule warnings alongside the daily results.
 - **Economist's notes:** a prediction and its reasoning written before a release and never edited afterwards, and a **build journal** of what went wrong and how it was fixed.
 - **Play:** forecast a past release yourself with only what was known then and compare your miss with every contestant.
 - Open data: the arena and revisions tables as Parquet files, recommended for analysis, with CSV copies for spreadsheet programs, and a DuckDB query you can run straight on the web address.

@@ -115,6 +115,7 @@ export function Briefing() {
         Each upcoming US release date paired with the forecasts as of{" "}
         <time dateTime={data.information_date}>{data.information_date}</time> and the previous first published number.
       </p>
+      <p><a href={`${pageSearch("monitoring")}#training-snapshot`}>View the dated LightGBM training run and three fixed release forecasts</a>.</p>
     </header>
     <PageGuide
       purpose="See the next scheduled release dates, the current forecasts made before publication, and subscribe by calendar or news feed."
