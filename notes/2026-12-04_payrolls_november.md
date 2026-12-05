@@ -51,3 +51,13 @@ Conditional statements:
 ## 5. After the release (written after publication)
 
 Which links of the chain held and which did not, in three sentences, and whether the miss came from the model, the reasoning or noise: To be added in a dated section after the release.
+
+## 6. Outcome recorded on 5 December 2026 UTC
+
+The [BLS release of 4 December 2026](https://www.bls.gov/news.release/archives/empsit_12042026.htm) reported an initial November payroll change of minus 6 thousand jobs. BLS assessed the overall employment change as small. This is the first published estimate used for scoring, not a later revision.
+
+The author forecast recorded on 28 November was plus 100 thousand jobs. Its absolute error is 106 thousand jobs. The first estimate also falls outside the original judgement range of 30 to 170 thousand. The point forecast overstated hiring in this release. This result alone does not identify the cause of the miss.
+
+The later LightGBM forecast for December payrolls concerns a different reference month and does not replace this November forecast or its score. No new November prediction is recorded after observing the result.
+
+The complete pre-release text above is preserved. Its SHA-256, recorded with the original forecast, is `5c83a0d817cfa2d957d447109c830afb6be8129eb63cf1dc5689b988994b32e0`. This dated section was added after publication and is not part of that original hash.

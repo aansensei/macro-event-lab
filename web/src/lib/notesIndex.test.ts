@@ -78,12 +78,14 @@ describe("notesIndex", () => {
     expect(getNoteBySlug("2026-12-04_payrolls_november", list)?.title).toBe("November payrolls");
   });
 
-  it("loads the real note from notes/ and extracts its five numbered sections", () => {
+  it("loads the real note with the original sections and its dated outcome addition", () => {
     const note = getNoteBySlug("2026-12-04_payrolls_november", NOTES);
     expect(note).toBeDefined();
     expect(note!.target).toBe("payrolls");
     expect(note!.releaseDate).toBe("2026-12-04");
-    expect(extractSections(note!.body)).toHaveLength(5);
+    const sections = extractSections(note!.body);
+    expect(sections).toHaveLength(6);
+    expect(sections[5]!.label).toContain("Outcome recorded on 5 December 2026 UTC");
   });
 });
 

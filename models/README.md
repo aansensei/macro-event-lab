@@ -1,5 +1,11 @@
 # Reproducible optional model results
 
+The separate `lightgbm_release_20261205_review.json` expands the dated experiment to forty
+origins per target and checks the exact publication clock. It retains the latest twelve
+origin diagnostics and adds conformal ranges from forty prior errors. The earlier result
+is unchanged and the original ledger points remain the prospective scoring records. See
+[the review](../docs/TRAINING_REVIEW.md) for the matched comparisons and schedule evidence.
+
 The separate `lightgbm_release_20261205.json` is a dated release experiment, not an input to
 the historical contestant loader. Its three fixed forecasts are displayed in Monitoring and
 recorded separately in the ledger. It also contains 36 recent refitted evaluation points,

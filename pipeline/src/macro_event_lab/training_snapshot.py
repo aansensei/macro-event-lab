@@ -22,8 +22,24 @@ from macro_event_lab.arena.targets import (
     data_as_of,
     first_print_targets,
 )
-from macro_event_lab.briefing import next_first_print
+from macro_event_lab.briefing import RELEASE_BY_TARGET, next_first_print
 from macro_event_lab.config import get_paths
+
+
+def available_frame(frame: pl.DataFrame, now: datetime) -> pl.DataFrame:
+    """Use only observations with a known publication timestamp at the actual cutoff."""
+    if now.tzinfo is None:
+        raise ValueError("The publication cutoff timestamp must include a timezone.")
+    if frame.is_empty():
+        return frame
+    if "known_from" not in frame.columns:
+        raise ValueError("Training inputs require publication timestamps in known_from.")
+    dtype = frame.schema["known_from"]
+    if not isinstance(dtype, pl.Datetime) or dtype.time_zone is None:
+        raise ValueError("Training publication timestamps must include a timezone.")
+    if frame["known_from"].null_count():
+        raise ValueError("Training publication timestamps cannot be missing.")
+    return frame.filter(pl.col("known_from") <= now.astimezone(UTC))
 
 
 def snapshot(
@@ -37,6 +53,10 @@ def snapshot(
         raise ValueError("Install the pinned LightGBM version before training.")
     now = now.astimezone(UTC)
     today = now.date()
+    observation_count = observations.height
+    survey_count = survey.height if survey is not None else 0
+    observations = available_frame(observations, now)
+    survey = available_frame(survey, now) if survey is not None else None
     targets = first_print_targets(observations)
     origins = build_origins(targets, survey)
     jobs = boosting.context_jobs(observations, targets, origins)
@@ -68,7 +88,12 @@ def snapshot(
         baseline_errors = [p["actual"] - p["naive"] for p in points]
         evaluations.append({"target": target, "unit": unit, "n": len(points),
                             "rmse": metrics.rmse(errors), "mae": metrics.mae(errors),
-                            "naive_rmse": metrics.rmse(baseline_errors), "rows": points})
+                            "naive_rmse": metrics.rmse(baseline_errors), "rows": points,
+                            "recent_12": {
+                                "n": len(points[-12:]),
+                                "rmse": metrics.rmse(errors[-12:]),
+                                "naive_rmse": metrics.rmse(baseline_errors[-12:]),
+                            }})
         known = data_as_of(frame, today)
         if known.is_empty():
             skipped.append({"target": target, "reason": "No released training target."})
@@ -98,26 +123,43 @@ def snapshot(
             continue
         # A short evaluation window cannot supply the protocol's forty-error headline range.
         band = conformal.interval(point, conformal.conformal_half_width(errors))
+        release_sources = []
+        if scheduled and {"release", "release_date", "source"} <= set(calendar.columns):
+            release_sources = calendar.filter(
+                (pl.col("release") == RELEASE_BY_TARGET[target])
+                & (pl.col("release_date") == scheduled[0])
+            )["source"].unique().sort().to_list()
         forecasts.append({"target": target, "label": label, "unit": unit,
                           "period": period.isoformat(), "value": point,
                           "recorded_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                           "release_date": scheduled[0].isoformat() if scheduled else None,
+                          "release_sources": release_sources,
                           "schedule_confirmed": scheduled is not None,
                           "train_rows": sum(d <= today for d in releases),
-                          "lo": band[0] if band else None, "hi": band[1] if band else None})
+                          "lo": band[0] if band else None, "hi": band[1] if band else None,
+                          "interval_level": conformal.LEVEL if band else None,
+                          "calibration_n": min(len(errors), conformal.WINDOW)})
     return {"schema_version": 1, "model": "lightgbm", "package_version": boosting.SPEC["version"],
             "created_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evaluation_rule": "Latest eligible origins per target, refitted independently "
             "with inner walk forward penalty selection. Descriptive replay, "
             "not an untouched holdout.",
-            "evaluations": evaluations, "forecasts": forecasts, "skipped": skipped}
+            "evaluations": evaluations, "forecasts": forecasts, "skipped": skipped,
+            "availability": {
+                "cutoff_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "observation_rows": observations.height,
+                "withheld_observation_rows": observation_count - observations.height,
+                "survey_rows": survey.height if survey is not None else 0,
+                "withheld_survey_rows": survey_count - (survey.height if survey is not None else 0),
+                "rule": "known_from must be timezone-aware and no later than cutoff_utc",
+            }}
 
 
 def main() -> None:
     """Save a separate experiment; refuse to replace an existing dated result."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--evaluation-size", type=int, default=12)
+    parser.add_argument("--evaluation-size", type=int, default=40)
     args = parser.parse_args()
     if args.out.exists():
         raise SystemExit("Choose a new output path; recorded experiments are immutable.")

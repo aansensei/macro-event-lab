@@ -1,0 +1,1339 @@
+{
+  "schema_version": 1,
+  "model": "lightgbm",
+  "package_version": "4.6.0",
+  "created_at_utc": "2026-12-05T03:58:08Z",
+  "evaluation_rule": "Latest eligible origins per target, refitted independently with inner walk forward penalty selection. Descriptive replay, not an untouched holdout.",
+  "evaluations": [
+    {
+      "target": "gdp",
+      "unit": "annualized percent q/q",
+      "n": 40,
+      "rmse": 7.190542458917391,
+      "mae": 3.0952606909578666,
+      "naive_rmse": 12.478481478128659,
+      "rows": [
+        {
+          "target": "gdp",
+          "period": "2016-10-01",
+          "made_on": "2016-11-14",
+          "context_sha256": "508906a6b3734ffe4660e9b178c000a66258c18700c0b960b0b200708621303c",
+          "value": 2.2252570668859,
+          "actual": 1.9,
+          "naive": 2.9,
+          "train_rows": 67
+        },
+        {
+          "target": "gdp",
+          "period": "2017-01-01",
+          "made_on": "2017-02-10",
+          "context_sha256": "ac0dbd03f1abf326bd3fbda2885e386381f3deae3e75a2c1f104cba14c04d90c",
+          "value": 1.589357767665951,
+          "actual": 0.7,
+          "naive": 1.9,
+          "train_rows": 68
+        },
+        {
+          "target": "gdp",
+          "period": "2017-04-01",
+          "made_on": "2017-05-12",
+          "context_sha256": "f656aec1f7faf4020afe0a4e31c0efcdcc4732560a505878c8426fb2f4adbf35",
+          "value": 2.127174265425085,
+          "actual": 2.6,
+          "naive": 0.7,
+          "train_rows": 69
+        },
+        {
+          "target": "gdp",
+          "period": "2017-07-01",
+          "made_on": "2017-08-11",
+          "context_sha256": "f734f8a15e512e0499745c810c3088e00b5cc6153256626efab2c4c7726f117f",
+          "value": 1.9497075659706917,
+          "actual": 3.0,
+          "naive": 2.6,
+          "train_rows": 70
+        },
+        {
+          "target": "gdp",
+          "period": "2017-10-01",
+          "made_on": "2017-11-13",
+          "context_sha256": "4e27737442bad4be3d8a1c40449f1634ab34b86f11db9fb8f8716726ab884aef",
+          "value": 2.1936204459563338,
+          "actual": 2.6,
+          "naive": 3.0,
+          "train_rows": 71
+        },
+        {
+          "target": "gdp",
+          "period": "2018-01-01",
+          "made_on": "2018-02-09",
+          "context_sha256": "0a632a89bc37db15529720dfd9045065afad0b860a32d5b8e00e3acfeda25147",
+          "value": 2.037940438568208,
+          "actual": 2.3,
+          "naive": 2.6,
+          "train_rows": 72
+        },
+        {
+          "target": "gdp",
+          "period": "2018-04-01",
+          "made_on": "2018-05-11",
+          "context_sha256": "c58a98f1aa5572c06c2ca220858e89297b8af45f75d98020e5983a2266519b38",
+          "value": 2.2916446705628086,
+          "actual": 4.1,
+          "naive": 2.3,
+          "train_rows": 73
+        },
+        {
+          "target": "gdp",
+          "period": "2018-07-01",
+          "made_on": "2018-08-10",
+          "context_sha256": "7b3c927dd9a4d4354c02305975a3357fbd4b6743f35888aa7632473218389634",
+          "value": 2.409242686837407,
+          "actual": 3.5,
+          "naive": 4.1,
+          "train_rows": 74
+        },
+        {
+          "target": "gdp",
+          "period": "2018-10-01",
+          "made_on": "2018-11-13",
+          "context_sha256": "9cdb2b6441510f3439c36eb32c59100a3e1018356b5bbbde584abae7be4fc05e",
+          "value": 2.5171609766575735,
+          "actual": 2.6,
+          "naive": 3.5,
+          "train_rows": 75
+        },
+        {
+          "target": "gdp",
+          "period": "2019-01-01",
+          "made_on": "2019-03-22",
+          "context_sha256": "0fea23d3fa58a2482551ddc88a5075627aaf081e0105db64a9c5a47565f40b5b",
+          "value": 2.6128161780197483,
+          "actual": 3.2,
+          "naive": 2.6,
+          "train_rows": 76
+        },
+        {
+          "target": "gdp",
+          "period": "2019-04-01",
+          "made_on": "2019-05-10",
+          "context_sha256": "c12d8c8a2b185f59f13ae7159a9311b554307908049346537e3420b7c602063c",
+          "value": 2.5417836164762835,
+          "actual": 2.1,
+          "naive": 3.2,
+          "train_rows": 77
+        },
+        {
+          "target": "gdp",
+          "period": "2019-07-01",
+          "made_on": "2019-08-09",
+          "context_sha256": "cf0d36e11174651e06cd73413f524722f8a3d1809b0940da9c20d85d8f596f31",
+          "value": 1.862501738380586,
+          "actual": 1.9,
+          "naive": 2.1,
+          "train_rows": 78
+        },
+        {
+          "target": "gdp",
+          "period": "2019-10-01",
+          "made_on": "2019-11-15",
+          "context_sha256": "2f2b702ebe27cf25f89a4e8594052978ece31892ee641537a1df1c68c5440b78",
+          "value": 1.8339884780581195,
+          "actual": 2.1,
+          "naive": 1.9,
+          "train_rows": 79
+        },
+        {
+          "target": "gdp",
+          "period": "2020-01-01",
+          "made_on": "2020-02-14",
+          "context_sha256": "6e5628e5e710263a8d9b3a9bd47e03e498e3cd2d03d0f437fbf013ab2a6a37f9",
+          "value": 2.422689699217943,
+          "actual": -4.8,
+          "naive": 2.1,
+          "train_rows": 80
+        },
+        {
+          "target": "gdp",
+          "period": "2020-04-01",
+          "made_on": "2020-05-15",
+          "context_sha256": "88df77f8e4cd69cb426485588a6961e09a982223e6783d7fba1885d7783a6f65",
+          "value": -1.8070970988030226,
+          "actual": -32.9,
+          "naive": -4.8,
+          "train_rows": 81
+        },
+        {
+          "target": "gdp",
+          "period": "2020-07-01",
+          "made_on": "2020-08-14",
+          "context_sha256": "2f7cb207c7aa2edbe591cfd6c19aa3e844424706e0a8a72741b041064884bd44",
+          "value": 3.328980170560881,
+          "actual": 33.1,
+          "naive": -32.9,
+          "train_rows": 82
+        },
+        {
+          "target": "gdp",
+          "period": "2020-10-01",
+          "made_on": "2020-11-16",
+          "context_sha256": "be4a6aa216b532a65ad25eab2580ce53f16ddfcec41bf61ca98644fc034961dd",
+          "value": 2.887564086699286,
+          "actual": 4.0,
+          "naive": 33.1,
+          "train_rows": 83
+        },
+        {
+          "target": "gdp",
+          "period": "2021-01-01",
+          "made_on": "2021-02-12",
+          "context_sha256": "6fcaca5096107e0dd00d6ef5a7bfaa8beb9d175a11d9fcebfc3adc427b6807b3",
+          "value": 3.5633661962795617,
+          "actual": 6.4,
+          "naive": 4.0,
+          "train_rows": 84
+        },
+        {
+          "target": "gdp",
+          "period": "2021-04-01",
+          "made_on": "2021-05-14",
+          "context_sha256": "16a57c0c25529a336a169dbcd662c9967653e025b069cb483dd4988199d530b4",
+          "value": 11.396029663963427,
+          "actual": 6.5,
+          "naive": 6.4,
+          "train_rows": 85
+        },
+        {
+          "target": "gdp",
+          "period": "2021-07-01",
+          "made_on": "2021-08-13",
+          "context_sha256": "1bea28e2cf858059c958f729f1ca43c096849f13fe10d63d41b46a2399d7fb9a",
+          "value": 5.624256672333113,
+          "actual": 2.0,
+          "naive": 6.5,
+          "train_rows": 86
+        },
+        {
+          "target": "gdp",
+          "period": "2021-10-01",
+          "made_on": "2021-11-15",
+          "context_sha256": "7de8b75ff39fced3753098a6c5b592ba8dd0e5271210bcf35c6999f08e158248",
+          "value": 3.7976616494717814,
+          "actual": 6.9,
+          "naive": 2.0,
+          "train_rows": 87
+        },
+        {
+          "target": "gdp",
+          "period": "2022-01-01",
+          "made_on": "2022-02-11",
+          "context_sha256": "7191a76c80dda967b75dca4f9ec8f40d79475496e604e751ea3894abb9cc2484",
+          "value": 2.4183869753967437,
+          "actual": -1.4,
+          "naive": 6.9,
+          "train_rows": 88
+        },
+        {
+          "target": "gdp",
+          "period": "2022-04-01",
+          "made_on": "2022-05-13",
+          "context_sha256": "de6e30aa6b4bdd97c882e18b1311f0bd0c12c0d3e949219067263586afb449a0",
+          "value": -2.1544129626636543,
+          "actual": -0.9,
+          "naive": -1.4,
+          "train_rows": 89
+        },
+        {
+          "target": "gdp",
+          "period": "2022-07-01",
+          "made_on": "2022-08-12",
+          "context_sha256": "ab657602ed45ac85830d255e88fd474b00a4cddd5a7b5580bb4e7a16d37c2a83",
+          "value": -2.705058982841362,
+          "actual": 2.6,
+          "naive": -0.9,
+          "train_rows": 90
+        },
+        {
+          "target": "gdp",
+          "period": "2022-10-01",
+          "made_on": "2022-11-14",
+          "context_sha256": "91a3b4e1614615a5b15b0cd5e0f6edaf1523f1b89ae430f5d3e1f8389416620c",
+          "value": 2.310296493146699,
+          "actual": 2.9,
+          "naive": 2.6,
+          "train_rows": 91
+        },
+        {
+          "target": "gdp",
+          "period": "2023-01-01",
+          "made_on": "2023-02-10",
+          "context_sha256": "33345262c6c2be1ad95ca967d8c73ccc8c3849f1aee0263cf4968698b67d54b1",
+          "value": 2.2682633319125256,
+          "actual": 1.1,
+          "naive": 2.9,
+          "train_rows": 92
+        },
+        {
+          "target": "gdp",
+          "period": "2023-04-01",
+          "made_on": "2023-05-12",
+          "context_sha256": "b6692fe8f6257b5063260cc2d7d813c13599a49e9e4e58dd40f15410d6c7203c",
+          "value": 2.285759740013245,
+          "actual": 2.4,
+          "naive": 1.1,
+          "train_rows": 93
+        },
+        {
+          "target": "gdp",
+          "period": "2023-07-01",
+          "made_on": "2023-08-11",
+          "context_sha256": "fd405ed775f9cd16202896ba72df63a78bc56dcc7915da499a6b61728db2bc16",
+          "value": 2.2988817304533176,
+          "actual": 4.9,
+          "naive": 2.4,
+          "train_rows": 94
+        },
+        {
+          "target": "gdp",
+          "period": "2023-10-01",
+          "made_on": "2023-11-13",
+          "context_sha256": "87932853265212ad7571d6dd931e52e6e3e95c30fcd1022c5fe0a404397a6066",
+          "value": 2.3499929024353574,
+          "actual": 3.3,
+          "naive": 4.9,
+          "train_rows": 95
+        },
+        {
+          "target": "gdp",
+          "period": "2024-01-01",
+          "made_on": "2024-02-09",
+          "context_sha256": "b9d00ede6ea9cdc3d68a6435d037a7d6d480d329683b7252e3ddd3a663730d91",
+          "value": 2.3134675851010957,
+          "actual": 1.6,
+          "naive": 3.3,
+          "train_rows": 96
+        },
+        {
+          "target": "gdp",
+          "period": "2024-04-01",
+          "made_on": "2024-05-10",
+          "context_sha256": "bac4939aa8efd5b0fe1a0874590fec9dc469649eb8572816849ca806f61a72d1",
+          "value": 1.371804009801258,
+          "actual": 2.8,
+          "naive": 1.6,
+          "train_rows": 97
+        },
+        {
+          "target": "gdp",
+          "period": "2024-07-01",
+          "made_on": "2024-08-09",
+          "context_sha256": "dd658cd4538b0127d6265f8c4ca263233b8ff99a2057246aebf71a13f5a6a0bf",
+          "value": 1.4663631446704797,
+          "actual": 2.8,
+          "naive": 2.8,
+          "train_rows": 98
+        },
+        {
+          "target": "gdp",
+          "period": "2024-10-01",
+          "made_on": "2024-11-15",
+          "context_sha256": "984e1316870fa0c8d048123f3318a8bfd6905abaa473e56de54debca33f36058",
+          "value": 2.3200847693447786,
+          "actual": 2.3,
+          "naive": 2.8,
+          "train_rows": 99
+        },
+        {
+          "target": "gdp",
+          "period": "2025-01-01",
+          "made_on": "2025-02-14",
+          "context_sha256": "899f2001d0ec9ecfca0e3e225150b69ae11128ebb3473a94efc87ec08141c64f",
+          "value": 5.192396856671128,
+          "actual": -0.3,
+          "naive": 2.3,
+          "train_rows": 100
+        },
+        {
+          "target": "gdp",
+          "period": "2025-04-01",
+          "made_on": "2025-05-16",
+          "context_sha256": "5f1aff1efc7b4ae94fb8bac4cc40297e563a429f279f7046781ac37aeb460aa0",
+          "value": 1.9089629091380476,
+          "actual": 3.0,
+          "naive": -0.3,
+          "train_rows": 101
+        },
+        {
+          "target": "gdp",
+          "period": "2025-07-01",
+          "made_on": "2025-08-15",
+          "context_sha256": "305b49d64f390bc432a96f2796fa185dcc4c47c8e99fc1b2288368b559fc5a5f",
+          "value": 2.2871615401606826,
+          "actual": 4.3,
+          "naive": 3.0,
+          "train_rows": 102
+        },
+        {
+          "target": "gdp",
+          "period": "2025-10-01",
+          "made_on": "2025-11-17",
+          "context_sha256": "214e934f9666a981de0bb63b918073ecf31d32de3e43bcf71d45e6b8dd968fc0",
+          "value": 2.255917469518037,
+          "actual": 1.4,
+          "naive": 3.0,
+          "train_rows": 102
+        },
+        {
+          "target": "gdp",
+          "period": "2026-01-01",
+          "made_on": "2026-03-06",
+          "context_sha256": "bbd1227c7c47dcf6499c2f1c604c3555e21b2367d922c1825a68b5a0047fdd77",
+          "value": 2.6114752368833885,
+          "actual": 2.0,
+          "naive": 1.4,
+          "train_rows": 104
+        },
+        {
+          "target": "gdp",
+          "period": "2026-04-01",
+          "made_on": "2026-05-15",
+          "context_sha256": "23e1be22b92f2cd26cde04a9f19950f31001fd7f1eac407936368ff59f0da333",
+          "value": 3.2651719215110746,
+          "actual": 1.5,
+          "naive": 2.0,
+          "train_rows": 105
+        },
+        {
+          "target": "gdp",
+          "period": "2026-07-01",
+          "made_on": "2026-08-14",
+          "context_sha256": "2be7f9ff6eec07a6083f4b56497fb149970a865bb1998079dd8b96642052018a",
+          "value": 2.0938938240015563,
+          "actual": 3.4,
+          "naive": 1.5,
+          "train_rows": 106
+        }
+      ],
+      "recent_12": {
+        "n": 12,
+        "rmse": 1.9699160238514746,
+        "naive_rmse": 1.664832323889306
+      }
+    },
+    {
+      "target": "cpi",
+      "unit": "percent m/m",
+      "n": 40,
+      "rmse": 0.22983477153290358,
+      "mae": 0.17407976275636722,
+      "naive_rmse": 0.2706473720544872,
+      "rows": [
+        {
+          "target": "cpi",
+          "period": "2023-04-01",
+          "made_on": "2023-04-13",
+          "context_sha256": "94e709c3402e95adde242d3cfec907c0591ef964cad75ec20140c1b495da86ea",
+          "value": 0.16021526422924295,
+          "actual": 0.4,
+          "naive": 0.1,
+          "train_rows": 278
+        },
+        {
+          "target": "cpi",
+          "period": "2023-05-01",
+          "made_on": "2023-05-11",
+          "context_sha256": "d37ccc31906277e4bdba99e77e9e3440c408ffe58ada34bb272e6f9824b2a2e5",
+          "value": 0.30587349610650566,
+          "actual": 0.1,
+          "naive": 0.4,
+          "train_rows": 279
+        },
+        {
+          "target": "cpi",
+          "period": "2023-06-01",
+          "made_on": "2023-06-14",
+          "context_sha256": "815916859cb4923bd325436817aa91a8fa92d963614e8235ee19fe7e236e89af",
+          "value": 0.10564587042537772,
+          "actual": 0.2,
+          "naive": 0.1,
+          "train_rows": 280
+        },
+        {
+          "target": "cpi",
+          "period": "2023-07-01",
+          "made_on": "2023-07-13",
+          "context_sha256": "bfd4e8d5c2dcab9eb48eb89f2c471b8c3cd7e88e6387a0e0e4060d049a1f78f3",
+          "value": 0.16729420343425025,
+          "actual": 0.2,
+          "naive": 0.2,
+          "train_rows": 281
+        },
+        {
+          "target": "cpi",
+          "period": "2023-08-01",
+          "made_on": "2023-08-11",
+          "context_sha256": "6af300ce79255b1998ce33666c0ec9b36087e056b301c27b0cac758f1f21c36d",
+          "value": 0.20173139509782773,
+          "actual": 0.6,
+          "naive": 0.2,
+          "train_rows": 282
+        },
+        {
+          "target": "cpi",
+          "period": "2023-09-01",
+          "made_on": "2023-09-14",
+          "context_sha256": "898597f85593da87fadd7407f89fa5d833fb951006504602fbf5ed2f444c9ec3",
+          "value": 0.37454537139222355,
+          "actual": 0.4,
+          "naive": 0.6,
+          "train_rows": 283
+        },
+        {
+          "target": "cpi",
+          "period": "2023-10-01",
+          "made_on": "2023-10-13",
+          "context_sha256": "7ee01c1a2ae33cd16b0a6edea3e31fb271e31e9fd5d1964b0e80a604838ddbdc",
+          "value": 0.22653419587131526,
+          "actual": 0.0,
+          "naive": 0.4,
+          "train_rows": 284
+        },
+        {
+          "target": "cpi",
+          "period": "2023-11-01",
+          "made_on": "2023-11-15",
+          "context_sha256": "0715c4f4b8d57b913e068ce02700f7f8c0def6bd8bc132108114fd69f89c0ccb",
+          "value": 0.07243934841192765,
+          "actual": 0.1,
+          "naive": 0.0,
+          "train_rows": 285
+        },
+        {
+          "target": "cpi",
+          "period": "2023-12-01",
+          "made_on": "2023-12-13",
+          "context_sha256": "1466851545ea7d7ef9f35671320d5f48784eb3fb995ae50fd6ac5481a9a6a4d5",
+          "value": 0.23289074134615964,
+          "actual": 0.3,
+          "naive": 0.1,
+          "train_rows": 286
+        },
+        {
+          "target": "cpi",
+          "period": "2024-01-01",
+          "made_on": "2024-01-12",
+          "context_sha256": "6855a78a7ced3be12fc73d0950a76211f10ab34f9270997f7139f6a37746f852",
+          "value": 0.24442564266431138,
+          "actual": 0.3,
+          "naive": 0.3,
+          "train_rows": 287
+        },
+        {
+          "target": "cpi",
+          "period": "2024-02-01",
+          "made_on": "2024-02-14",
+          "context_sha256": "f13a3556b153439144caad12a622c574bd7ac630a513479f5cdd8a35269a47bb",
+          "value": 0.16686946470563652,
+          "actual": 0.4,
+          "naive": 0.3,
+          "train_rows": 288
+        },
+        {
+          "target": "cpi",
+          "period": "2024-03-01",
+          "made_on": "2024-03-13",
+          "context_sha256": "2780a479bf9ada83b453ea0ac4da0a3dde861c490266bea713554741fc4738f6",
+          "value": 0.330225932697348,
+          "actual": 0.4,
+          "naive": 0.4,
+          "train_rows": 289
+        },
+        {
+          "target": "cpi",
+          "period": "2024-04-01",
+          "made_on": "2024-04-11",
+          "context_sha256": "520cdf880551b3d4111c1da50f9c1f250bf13c02db4e7ebb4e05477281f00b33",
+          "value": 0.21710644299383788,
+          "actual": 0.3,
+          "naive": 0.4,
+          "train_rows": 290
+        },
+        {
+          "target": "cpi",
+          "period": "2024-05-01",
+          "made_on": "2024-05-16",
+          "context_sha256": "39b43b8498b73f7351d8413d1b2400b75eb1337e3bf63d8b119a809fa7168302",
+          "value": 0.18327390272074534,
+          "actual": 0.0,
+          "naive": 0.3,
+          "train_rows": 291
+        },
+        {
+          "target": "cpi",
+          "period": "2024-06-01",
+          "made_on": "2024-06-13",
+          "context_sha256": "63d7bef00aa751735b256a78721c4951ae2dc4cb67475a9e44852da07efca3f8",
+          "value": 0.09163236889370711,
+          "actual": -0.1,
+          "naive": 0.0,
+          "train_rows": 292
+        },
+        {
+          "target": "cpi",
+          "period": "2024-07-01",
+          "made_on": "2024-07-12",
+          "context_sha256": "b10d1f6512455e280a53d544bc262fdc3826ddc2f41a0cd9f483042c92bd3911",
+          "value": 0.1129633008302411,
+          "actual": 0.2,
+          "naive": -0.1,
+          "train_rows": 293
+        },
+        {
+          "target": "cpi",
+          "period": "2024-08-01",
+          "made_on": "2024-08-15",
+          "context_sha256": "ff1d402d8a820145d542668dc3fdc71287e3f23b93644a09771a054f87a4b495",
+          "value": 0.27773074984294804,
+          "actual": 0.2,
+          "naive": 0.2,
+          "train_rows": 294
+        },
+        {
+          "target": "cpi",
+          "period": "2024-09-01",
+          "made_on": "2024-09-12",
+          "context_sha256": "15ddbd69671dd8bd1cf3137796c66ff8229c6b6dcd7bb3ccd8f27fc94456bc4f",
+          "value": 0.24375658085455656,
+          "actual": 0.2,
+          "naive": 0.2,
+          "train_rows": 295
+        },
+        {
+          "target": "cpi",
+          "period": "2024-10-01",
+          "made_on": "2024-10-11",
+          "context_sha256": "e61851c43799b1199f1e76e466f2f3f447ff4fd4099c853bbc984ec063985892",
+          "value": 0.186630037591203,
+          "actual": 0.2,
+          "naive": 0.2,
+          "train_rows": 296
+        },
+        {
+          "target": "cpi",
+          "period": "2024-11-01",
+          "made_on": "2024-11-14",
+          "context_sha256": "b943ac6e04828ac31dc283f6831c1d110d27d0271f30545e0efd88516e38f7c3",
+          "value": 0.1962425285515428,
+          "actual": 0.3,
+          "naive": 0.2,
+          "train_rows": 297
+        },
+        {
+          "target": "cpi",
+          "period": "2024-12-01",
+          "made_on": "2024-12-12",
+          "context_sha256": "27dbe9f9820a3d685e777cd02c712e5f323046ae1e7269aacf7fb0891821171d",
+          "value": 0.18105928145789102,
+          "actual": 0.4,
+          "naive": 0.3,
+          "train_rows": 298
+        },
+        {
+          "target": "cpi",
+          "period": "2025-01-01",
+          "made_on": "2025-01-16",
+          "context_sha256": "6706afcbfd76d000300cdfbd8b595948f494be644b5c11801592098c8e254ba1",
+          "value": 0.23334631037254797,
+          "actual": 0.5,
+          "naive": 0.4,
+          "train_rows": 299
+        },
+        {
+          "target": "cpi",
+          "period": "2025-02-01",
+          "made_on": "2025-02-13",
+          "context_sha256": "72d5f815bad3a4363c896bec8d8f3efbb406bcc2ef04bc8643d591f5f2865408",
+          "value": 0.3457020872770951,
+          "actual": 0.2,
+          "naive": 0.5,
+          "train_rows": 300
+        },
+        {
+          "target": "cpi",
+          "period": "2025-03-01",
+          "made_on": "2025-03-13",
+          "context_sha256": "91171c57f9f1108ce62e6bad0acfef80f3b49fa1e80766b3a6643865476ee461",
+          "value": 0.1735630146106622,
+          "actual": -0.1,
+          "naive": 0.2,
+          "train_rows": 301
+        },
+        {
+          "target": "cpi",
+          "period": "2025-04-01",
+          "made_on": "2025-04-11",
+          "context_sha256": "c0b1a405ae37875a9564c66d0f2e38c70197c55545b0830c5c155c3865427050",
+          "value": 0.15996932236645228,
+          "actual": 0.2,
+          "naive": -0.1,
+          "train_rows": 302
+        },
+        {
+          "target": "cpi",
+          "period": "2025-05-01",
+          "made_on": "2025-05-14",
+          "context_sha256": "592371215373654f9aefd8db876b07b8379627c375c3502f992ece525581d571",
+          "value": 0.3076266583054103,
+          "actual": 0.1,
+          "naive": 0.2,
+          "train_rows": 303
+        },
+        {
+          "target": "cpi",
+          "period": "2025-06-01",
+          "made_on": "2025-06-12",
+          "context_sha256": "7a5fb83c4d459f4a50cb664c9c4ee8e401563addd930b146c9b352d149671b10",
+          "value": 0.21064327708430464,
+          "actual": 0.3,
+          "naive": 0.1,
+          "train_rows": 304
+        },
+        {
+          "target": "cpi",
+          "period": "2025-07-01",
+          "made_on": "2025-07-16",
+          "context_sha256": "346cfc2797be48e59ed4d9f123f8c07b8da49525ed06e8a0fc436920fe1597a1",
+          "value": 0.14338110550393218,
+          "actual": 0.2,
+          "naive": 0.3,
+          "train_rows": 305
+        },
+        {
+          "target": "cpi",
+          "period": "2025-08-01",
+          "made_on": "2025-08-13",
+          "context_sha256": "1556c15bf108ce22148a6284691b225c6a0db08f3391752b9529cdc95128f793",
+          "value": 0.1364667475182035,
+          "actual": 0.4,
+          "naive": 0.2,
+          "train_rows": 306
+        },
+        {
+          "target": "cpi",
+          "period": "2025-09-01",
+          "made_on": "2025-09-12",
+          "context_sha256": "7109a5fbb9908ef75b75e478a0c4351c647575bb0f99e0de58e919c3e7e8d186",
+          "value": 0.3058929573364089,
+          "actual": 0.3,
+          "naive": 0.4,
+          "train_rows": 307
+        },
+        {
+          "target": "cpi",
+          "period": "2026-01-01",
+          "made_on": "2026-01-14",
+          "context_sha256": "e40a393ba8c9953dc54baae2835a301e77ef4cc992d341083fb6e3f7d8c606de",
+          "value": 0.44675921042715006,
+          "actual": 0.2,
+          "naive": 0.3,
+          "train_rows": 308
+        },
+        {
+          "target": "cpi",
+          "period": "2026-02-01",
+          "made_on": "2026-02-14",
+          "context_sha256": "f43ea507ef401cf1cd1b648d9bb5ddea507fcfd46fd446a679621f7f33b6c4d4",
+          "value": 0.21063861405137305,
+          "actual": 0.3,
+          "naive": 0.2,
+          "train_rows": 309
+        },
+        {
+          "target": "cpi",
+          "period": "2026-03-01",
+          "made_on": "2026-03-12",
+          "context_sha256": "4034525bb650205fc7d85e6d2e60715eec1b26fe4235d3fdd0e148d17e119e31",
+          "value": 0.329879428667325,
+          "actual": 0.9,
+          "naive": 0.3,
+          "train_rows": 310
+        },
+        {
+          "target": "cpi",
+          "period": "2026-04-01",
+          "made_on": "2026-04-11",
+          "context_sha256": "8526d8a0691c83e750241847604370cce934fbcf9f247a3bbd154f086653ed77",
+          "value": 0.31455530222550454,
+          "actual": 0.6,
+          "naive": 0.9,
+          "train_rows": 311
+        },
+        {
+          "target": "cpi",
+          "period": "2026-05-01",
+          "made_on": "2026-05-13",
+          "context_sha256": "3f00961d011282528846d452499b3df88a4e21d54ae4bac289501042f48eee60",
+          "value": 0.20495494788570526,
+          "actual": 0.5,
+          "naive": 0.6,
+          "train_rows": 312
+        },
+        {
+          "target": "cpi",
+          "period": "2026-06-01",
+          "made_on": "2026-06-11",
+          "context_sha256": "39af0bd71db35124b43e168ffb95000b818d394ab8b1b99560b069fe54b9bfa8",
+          "value": 0.35798098574173803,
+          "actual": -0.4,
+          "naive": 0.5,
+          "train_rows": 313
+        },
+        {
+          "target": "cpi",
+          "period": "2026-07-01",
+          "made_on": "2026-07-15",
+          "context_sha256": "719f324e1bb210e121da8be47e38bdaee8a0185afe23274730f2ef6f9dc11e43",
+          "value": -0.03299542221040576,
+          "actual": 0.1,
+          "naive": -0.4,
+          "train_rows": 314
+        },
+        {
+          "target": "cpi",
+          "period": "2026-08-01",
+          "made_on": "2026-08-13",
+          "context_sha256": "5b5fd2865a666a61e8a9108e82f42401654f733884866d63790560aa33520615",
+          "value": 0.2201553592612283,
+          "actual": 0.4,
+          "naive": 0.1,
+          "train_rows": 315
+        },
+        {
+          "target": "cpi",
+          "period": "2026-09-01",
+          "made_on": "2026-09-12",
+          "context_sha256": "4bde632c4bd923832a09bbddb3088e3e0048d1256aa53ef9ca0bc6ccddaad412",
+          "value": 0.3053432832775682,
+          "actual": 0.6,
+          "naive": 0.4,
+          "train_rows": 316
+        },
+        {
+          "target": "cpi",
+          "period": "2026-10-01",
+          "made_on": "2026-10-15",
+          "context_sha256": "c2147c235b128e9df7949236c050dfc27566692afd2f32e56bcd0262599f2263",
+          "value": 0.31651259590079367,
+          "actual": 0.4,
+          "naive": 0.6,
+          "train_rows": 317
+        }
+      ],
+      "recent_12": {
+        "n": 12,
+        "rmse": 0.33544591847901445,
+        "naive_rmse": 0.38297084310253526
+      }
+    },
+    {
+      "target": "payrolls",
+      "unit": "thousands of jobs",
+      "n": 40,
+      "rmse": 101.51426569378388,
+      "mae": 77.93004136871956,
+      "naive_rmse": 121.34516883667021,
+      "rows": [
+        {
+          "target": "payrolls",
+          "period": "2023-07-01",
+          "made_on": "2023-07-08",
+          "context_sha256": "46250eabf1dc4c244df36a79cc2978511eec9449f78c653249b86398a22995ab",
+          "value": 202.22134238092764,
+          "actual": 187.0,
+          "naive": 209.0,
+          "train_rows": 281
+        },
+        {
+          "target": "payrolls",
+          "period": "2023-08-01",
+          "made_on": "2023-08-05",
+          "context_sha256": "e997dbe4650feaccd983e001a2e6ff3cb740046ef2e0c0391cc77971a0527088",
+          "value": 185.48913492782233,
+          "actual": 187.0,
+          "naive": 187.0,
+          "train_rows": 282
+        },
+        {
+          "target": "payrolls",
+          "period": "2023-09-01",
+          "made_on": "2023-09-02",
+          "context_sha256": "1966e44f275f7ef540f07f3da6f2ceea952208b75fffd58bf70a4be997ac969d",
+          "value": 166.2183984431241,
+          "actual": 336.0,
+          "naive": 187.0,
+          "train_rows": 283
+        },
+        {
+          "target": "payrolls",
+          "period": "2023-10-01",
+          "made_on": "2023-10-07",
+          "context_sha256": "64018a9a36bfa4a959217e3882c0b113db02f9ca6d663d8857806743bab88e46",
+          "value": 179.03679809716908,
+          "actual": 150.0,
+          "naive": 336.0,
+          "train_rows": 284
+        },
+        {
+          "target": "payrolls",
+          "period": "2023-11-01",
+          "made_on": "2023-11-04",
+          "context_sha256": "00190c799908b3953bdfd3329b2056a4c1950a02fb9d8fe2ca61a10b756b3e38",
+          "value": 155.42823287257994,
+          "actual": 199.0,
+          "naive": 150.0,
+          "train_rows": 285
+        },
+        {
+          "target": "payrolls",
+          "period": "2023-12-01",
+          "made_on": "2023-12-09",
+          "context_sha256": "e2bf112c734b76ba3e9512b7825a1c944250084436835c00d22963d95f8c477f",
+          "value": 185.5600788047972,
+          "actual": 216.0,
+          "naive": 199.0,
+          "train_rows": 286
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-01-01",
+          "made_on": "2024-01-06",
+          "context_sha256": "ad8dab7484e42e41b7f8fbc16aa901a26d81ab6c236bd8af92e40aba5af33963",
+          "value": 167.99232922250326,
+          "actual": 353.0,
+          "naive": 216.0,
+          "train_rows": 287
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-02-01",
+          "made_on": "2024-02-03",
+          "context_sha256": "84b05d8605557efe1eda4b87cbd01108b599c5e50eae7eebe22e43b801919b60",
+          "value": 309.0075939145989,
+          "actual": 275.0,
+          "naive": 353.0,
+          "train_rows": 288
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-03-01",
+          "made_on": "2024-03-09",
+          "context_sha256": "75a30c43d32a69972e32cbb295d750d33479b3d52745d5b9e2d425a11a435e79",
+          "value": 190.28324566923635,
+          "actual": 303.0,
+          "naive": 275.0,
+          "train_rows": 289
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-04-01",
+          "made_on": "2024-04-06",
+          "context_sha256": "da8cd484b0d728e9207390cc56e3b3bb7de633995b358964707c252c7be11b6f",
+          "value": 199.1889955056393,
+          "actual": 175.0,
+          "naive": 303.0,
+          "train_rows": 290
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-05-01",
+          "made_on": "2024-05-04",
+          "context_sha256": "e98c6a883852c846e9278f7b5088eb82c1e75ed38aae4614e6b107b85fc9cfd2",
+          "value": 179.6669194300923,
+          "actual": 272.0,
+          "naive": 175.0,
+          "train_rows": 291
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-06-01",
+          "made_on": "2024-06-08",
+          "context_sha256": "0b61829e9fefe9ba7133104ebd9c8d70dde9e456118b54151c2ed74504b420dd",
+          "value": 196.18649672970795,
+          "actual": 206.0,
+          "naive": 272.0,
+          "train_rows": 292
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-07-01",
+          "made_on": "2024-07-06",
+          "context_sha256": "f8abe4e44431fcd13ebde076d891119c7cbd3028d3798193821c28114470c4c3",
+          "value": 175.95789340843433,
+          "actual": 114.0,
+          "naive": 206.0,
+          "train_rows": 293
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-08-01",
+          "made_on": "2024-08-03",
+          "context_sha256": "18f6dd80a4fb28b3aa51f721534ab3f1bb3f808c4f9f020c97e20d15d10871ba",
+          "value": 157.275109718601,
+          "actual": 142.0,
+          "naive": 114.0,
+          "train_rows": 294
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-09-01",
+          "made_on": "2024-09-07",
+          "context_sha256": "d4fc769bb8c70db1547f4c75de0a2fbc778f367b35978d7d6975d1f95d92a23c",
+          "value": 154.57548089134846,
+          "actual": 254.0,
+          "naive": 142.0,
+          "train_rows": 295
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-10-01",
+          "made_on": "2024-10-05",
+          "context_sha256": "78c124de59257d13d6b03d759e55e59b528e539d78fae8d680bee2093a09fd2f",
+          "value": 177.54506977308938,
+          "actual": 12.0,
+          "naive": 254.0,
+          "train_rows": 296
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-11-01",
+          "made_on": "2024-11-02",
+          "context_sha256": "c7bb40e6e5decb8026628fa86606d01d41589df113a875495f1de87d510d7fce",
+          "value": 61.08345315284835,
+          "actual": 227.0,
+          "naive": 12.0,
+          "train_rows": 297
+        },
+        {
+          "target": "payrolls",
+          "period": "2024-12-01",
+          "made_on": "2024-12-07",
+          "context_sha256": "f39154cead75d2ff55580416f923bc6c2ce72efcb252cb1d14645a7c59591179",
+          "value": 156.08677424448,
+          "actual": 256.0,
+          "naive": 227.0,
+          "train_rows": 298
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-01-01",
+          "made_on": "2025-01-11",
+          "context_sha256": "e5732f7ffdcf5fc9cf380a67776e4bf0c23fd334bcd898aaf42b16945d97ec43",
+          "value": 165.32872413019675,
+          "actual": 143.0,
+          "naive": 256.0,
+          "train_rows": 299
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-02-01",
+          "made_on": "2025-02-08",
+          "context_sha256": "5d1afcd9ea25ec8c7eade7864e4677f0311afa7df4a4b0c6ccd0169cc4475777",
+          "value": 158.85624067299437,
+          "actual": 151.0,
+          "naive": 143.0,
+          "train_rows": 300
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-03-01",
+          "made_on": "2025-03-08",
+          "context_sha256": "0d1167227bf0dad3a82aa876eb4427523ea5c0ea3528d2e4c4eed9b8f1f78428",
+          "value": 177.1548043358797,
+          "actual": 228.0,
+          "naive": 151.0,
+          "train_rows": 301
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-04-01",
+          "made_on": "2025-04-05",
+          "context_sha256": "d1d46db72c63ba15c617fe23c9f89d9f4d45a52a5dfcc4b8b4c5b34caab3d7db",
+          "value": 167.06990632201774,
+          "actual": 177.0,
+          "naive": 228.0,
+          "train_rows": 302
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-05-01",
+          "made_on": "2025-05-03",
+          "context_sha256": "8d3aad3e2cae76b9df3270f692e6c8161675f501e609c27ad48217204441270e",
+          "value": 167.19637354683505,
+          "actual": 139.0,
+          "naive": 177.0,
+          "train_rows": 303
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-06-01",
+          "made_on": "2025-06-07",
+          "context_sha256": "2f5fbf769dd506ca080fcec9eb5ee9d41600e9245fcf304e405f25310ed55c6c",
+          "value": 158.57661198582616,
+          "actual": 147.0,
+          "naive": 139.0,
+          "train_rows": 304
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-07-01",
+          "made_on": "2025-07-04",
+          "context_sha256": "b0b5d25a0f4fe3b5767d8a4f8217b578a261d5b2d62e02b8af841db7520bdda1",
+          "value": 178.2492922268412,
+          "actual": 73.0,
+          "naive": 147.0,
+          "train_rows": 305
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-08-01",
+          "made_on": "2025-08-02",
+          "context_sha256": "25fcb4dd84b33dc2e09766d82542a0b1ee3e2f7296d95ce3365e5f7f233b9bce",
+          "value": 135.51125677123855,
+          "actual": 22.0,
+          "naive": 73.0,
+          "train_rows": 306
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-09-01",
+          "made_on": "2025-09-06",
+          "context_sha256": "a2e941bd1dfa27055fd5a8e4308a0b27aa9c3bd9576215f8ca9b1f5cf05064aa",
+          "value": 126.21313129131167,
+          "actual": 119.0,
+          "naive": 22.0,
+          "train_rows": 307
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-10-01",
+          "made_on": "2025-11-21",
+          "context_sha256": "8a3ae74678127465a31b5abe530ed436889cf64f77c0363bada0ba612d7034a2",
+          "value": 122.03269632342983,
+          "actual": -105.0,
+          "naive": 119.0,
+          "train_rows": 308
+        },
+        {
+          "target": "payrolls",
+          "period": "2025-12-01",
+          "made_on": "2025-12-17",
+          "context_sha256": "b2f6482f7be10dc6e1da6b065630ebc51061b032f1baecfa360a6876fd71d5f5",
+          "value": 90.38023266684439,
+          "actual": 50.0,
+          "naive": 64.0,
+          "train_rows": 309
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-01-01",
+          "made_on": "2026-01-10",
+          "context_sha256": "7adf63b5ada70f0564a5d9e4ea33e5219c08554daff0579f1181914da263b90a",
+          "value": 106.73026360487881,
+          "actual": 130.0,
+          "naive": 50.0,
+          "train_rows": 310
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-02-01",
+          "made_on": "2026-02-12",
+          "context_sha256": "69371fd3802b3727e85cff04e21070b352b522df4c03f6c0d61e3e263fadb2f4",
+          "value": 112.88632776546554,
+          "actual": -92.0,
+          "naive": 130.0,
+          "train_rows": 311
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-03-01",
+          "made_on": "2026-03-07",
+          "context_sha256": "734a8c7818936ba2d8c1500d45278a164b3bc2fe1afebd479d302ec20b2bab37",
+          "value": -2.5822011414038695,
+          "actual": 178.0,
+          "naive": -92.0,
+          "train_rows": 312
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-04-01",
+          "made_on": "2026-04-04",
+          "context_sha256": "0f0e98f66f0c12353a0eb282cbfcf1cf1a1b9a287f86c8cfd93c03e4246794eb",
+          "value": 104.31704619794174,
+          "actual": 115.0,
+          "naive": 178.0,
+          "train_rows": 313
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-05-01",
+          "made_on": "2026-05-09",
+          "context_sha256": "01f58170ab1fd40216f8197f86d0231525534a026ba7930417edfa1e4b959b3d",
+          "value": 123.6313093164913,
+          "actual": 172.0,
+          "naive": 115.0,
+          "train_rows": 314
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-06-01",
+          "made_on": "2026-06-06",
+          "context_sha256": "c4bb99b51bb66fa77bb55826c86a6d16cedd7adbd3f00fa4e2495e80537b0eb0",
+          "value": 157.92899762685173,
+          "actual": 57.0,
+          "naive": 172.0,
+          "train_rows": 315
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-07-01",
+          "made_on": "2026-07-03",
+          "context_sha256": "ddd01b6cf0630cd6a64a2ab28e4b79196ea4bfe7f2ca40d0b0f70e7e7f443262",
+          "value": 125.96091438163594,
+          "actual": -23.0,
+          "naive": 57.0,
+          "train_rows": 316
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-08-01",
+          "made_on": "2026-08-08",
+          "context_sha256": "52b39b52482fcc5b4449215d3923c276f1952a1cac309e09d97abe553fff9ddc",
+          "value": 41.650412149173896,
+          "actual": 162.0,
+          "naive": -23.0,
+          "train_rows": 317
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-09-01",
+          "made_on": "2026-09-05",
+          "context_sha256": "49e2050554d4eb339f8da9cc916d86bc160e4b0afda3c7d758c0937695bfd943",
+          "value": 140.88147982785756,
+          "actual": 29.0,
+          "naive": 162.0,
+          "train_rows": 318
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-10-01",
+          "made_on": "2026-10-03",
+          "context_sha256": "5626afa435c8c49deec226b1f29476490273b0cd1eaa00624aca79314ada2f19",
+          "value": 132.0962531754138,
+          "actual": 165.0,
+          "naive": 29.0,
+          "train_rows": 319
+        },
+        {
+          "target": "payrolls",
+          "period": "2026-11-01",
+          "made_on": "2026-11-07",
+          "context_sha256": "cf29b6c421f442a90ce6f9991f7e9c67f6c040b3252e07d990cc7c0f9193aaa8",
+          "value": 148.60491108192753,
+          "actual": -6.0,
+          "naive": 165.0,
+          "train_rows": 320
+        }
+      ],
+      "recent_12": {
+        "n": 12,
+        "rmse": 116.75361476283054,
+        "naive_rmse": 145.85209403136224
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "target": "gdp",
+      "label": "GDP growth",
+      "unit": "annualized percent q/q",
+      "period": "2026-10-01",
+      "value": 2.651466117260165,
+      "recorded_at_utc": "2026-12-05T03:58:08Z",
+      "release_date": "2027-01-28",
+      "release_sources": [
+        "https://www.bea.gov/news/schedule/next-year"
+      ],
+      "schedule_confirmed": true,
+      "train_rows": 107,
+      "lo": -2.8409307394109633,
+      "hi": 8.143862973931293,
+      "interval_level": 0.9,
+      "calibration_n": 40
+    },
+    {
+      "target": "cpi",
+      "label": "Inflation",
+      "unit": "percent m/m",
+      "period": "2026-11-01",
+      "value": 0.13601607731841747,
+      "recorded_at_utc": "2026-12-05T03:58:08Z",
+      "release_date": "2026-12-10",
+      "release_sources": [
+        "fred:release/dates"
+      ],
+      "schedule_confirmed": true,
+      "train_rows": 318,
+      "lo": -0.1590289747958773,
+      "hi": 0.43106112943271224,
+      "interval_level": 0.9,
+      "calibration_n": 40
+    },
+    {
+      "target": "payrolls",
+      "label": "Payrolls",
+      "unit": "thousands of jobs",
+      "period": "2026-12-01",
+      "value": 64.27725483269799,
+      "recorded_at_utc": "2026-12-05T03:58:08Z",
+      "release_date": "2027-01-08",
+      "release_sources": [
+        "https://www.bls.gov/schedule/news_release/empsit.htm"
+      ],
+      "schedule_confirmed": true,
+      "train_rows": 321,
+      "lo": -116.30494630870587,
+      "hi": 244.85945597410185,
+      "interval_level": 0.9,
+      "calibration_n": 40
+    }
+  ],
+  "skipped": [],
+  "availability": {
+    "cutoff_utc": "2026-12-05T03:57:14Z",
+    "observation_rows": 292722,
+    "withheld_observation_rows": 0,
+    "survey_rows": 6415,
+    "withheld_survey_rows": 0,
+    "rule": "known_from must be timezone-aware and no later than cutoff_utc"
+  },
+  "source_sha256": {
+    "alfred_observations.parquet": "3438db308080f22915a760fa6c81adbb07a747fa3ab7275563952d955c8b37fd",
+    "release_calendar.parquet": "24fc8d24cde25229fb46365f39888ac76c5ed82beb242e1fcb614ad306a32d86",
+    "spf_forecasts.parquet": "64ff030f31126c6e43072cebf66e3e918634919509b995ee16ed647f2c82317e"
+  },
+  "latest_source_vintage": "2026-12-04",
+  "started_at_utc": "2026-12-05T03:57:14Z",
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "polars": "2.2.0"
+  },
+  "recipe_sha256": {
+    "training_snapshot.py": "e96fcb13ed87d8344674bc1548b2db36696bcec8a3082b603c46354a0fc3ef77",
+    "arena/boosting.py": "438083ea7bded3e96d1f013b6ccbdd081370560d5ecd1300b9801562c98f48fe",
+    "arena/selection.py": "847dd8d0315243a17be9ccb16a383819ed495e864cde41185d3f264e8e41080f",
+    "arena/harness.py": "7602a077d1f2c4b28c3914715dbf9c35443534e524d9d83197267c7d099cc2ef",
+    "arena/contestants.py": "4e81f11c09c36f40550f59e46ee9d37765594a51d402658fd3b213f7d92e502e",
+    "arena/targets.py": "8c4b1bf2cd1f7a3ff1e7531ed3e052310329becbf13a65710fc9a5be865440c9"
+  }
+}

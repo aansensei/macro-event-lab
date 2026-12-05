@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import polars as pl
@@ -93,3 +94,114 @@ def test_main_refuses_to_overwrite_a_recorded_experiment(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="immutable"):
         experiment.main()
     assert path.read_text() == "preserved"
+
+
+def test_exact_publication_cutoff_excludes_later_values_on_the_same_utc_date():
+    frame = pl.DataFrame({"value": [1., 2., 999.], "known_from": [
+        NOW - timedelta(seconds=1), NOW, NOW + timedelta(seconds=1)]})
+    kept = experiment.available_frame(frame, NOW)
+    assert kept["value"].to_list() == [1., 2.]
+    assert experiment.available_frame(frame, NOW.astimezone(ZoneInfo("America/Chicago"))).equals(
+        kept)
+    with pytest.raises(ValueError, match="timezone"):
+        experiment.available_frame(frame, NOW.replace(tzinfo=None))
+
+
+@pytest.mark.parametrize("frame", [
+    pl.DataFrame({"value": [1.]}),
+    pl.DataFrame({"known_from": [datetime(2026, 12, 1)]}),
+    pl.DataFrame({"known_from": [None]}, schema={"known_from": pl.Datetime("us", "UTC")}),
+])
+def test_unknown_or_ambiguous_publication_time_stops_training(frame):
+    with pytest.raises(ValueError, match="timestamp"):
+        experiment.available_frame(frame, NOW)
+
+
+def test_snapshot_filters_future_observations_and_surveys_before_constructing_panels(
+    panel, monkeypatch,
+):
+    calls = []
+    data = pl.DataFrame({"known_from": [NOW, NOW + timedelta(seconds=1)], "value": [1, 999]})
+    monkeypatch.setattr(experiment, "first_print_targets", lambda obs: calls.append(obs) or panel)
+    monkeypatch.setattr(experiment, "build_origins", lambda targets, survey:
+                        calls.append(survey) or pl.DataFrame(schema=ORIGIN_SCHEMA))
+    report = experiment.snapshot(data, data, pl.DataFrame(), now=NOW)
+    assert [f["value"].to_list() for f in calls] == [[1], [1]]
+    assert report["availability"]["withheld_observation_rows"] == 1
+    assert report["availability"]["withheld_survey_rows"] == 1
+    assert report["evaluations"][0]["recent_12"]["n"] == 9
+
+
+def test_forty_public_errors_produce_a_range_and_separate_recent_diagnostics(panel, monkeypatch):
+    periods = pl.date_range(date(2023, 1, 1), date(2026, 10, 1), "1mo", eager=True).to_list()
+    frame = pl.DataFrame([{"target": "cpi", "period": p, "first_print": float(i),
+                           "release_date": p + timedelta(days=35)}
+                          for i, p in enumerate(periods)], schema=TARGET_SCHEMA)
+    jobs = [{"target": "cpi", "period": p.isoformat(),
+             "made_on": (p + timedelta(days=15)).isoformat(), "context_sha256": "a" * 64,
+             "inputs": (np.ones((20, 2)), [1.] * 20, [date(2023, 1, 1)] * 20,
+                        [date(2023, 1, 1)] * 20, np.ones(2), p + timedelta(days=15))}
+            for p in periods]
+    monkeypatch.setattr(experiment, "first_print_targets", lambda _: frame)
+    monkeypatch.setattr(experiment.boosting, "context_jobs", lambda *args: jobs)
+    calendar = pl.DataFrame({"release": ["cpi"], "release_date": [date(2026, 12, 10)],
+                             "source": ["https://www.bls.gov/schedule/"]})
+    report = experiment.snapshot(pl.DataFrame(), None, calendar, now=NOW, evaluation_size=40)
+    point = report["forecasts"][0]
+    assert point["lo"] < point["value"] < point["hi"]
+    assert point["calibration_n"] == 40 and point["interval_level"] == .9
+    assert point["release_sources"] == ["https://www.bls.gov/schedule/"]
+    assert report["evaluations"][0]["n"] == 40
+    assert report["evaluations"][0]["recent_12"]["n"] == 12
+
+
+def test_source_change_during_training_prevents_a_saved_result(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    silver = tmp_path / "silver"
+    silver.mkdir()
+    source = silver / "alfred_observations.parquet"
+    source.write_bytes(b"initial")
+    (silver / "release_calendar.parquet").write_bytes(b"calendar")
+    output = tmp_path / "result.json"
+    monkeypatch.setattr("sys.argv", ["training", "--out", str(output)])
+    monkeypatch.setattr(experiment, "get_paths", lambda: SimpleNamespace(silver=silver))
+    monkeypatch.setattr(experiment.pl, "read_parquet", lambda _: pl.DataFrame())
+
+    def mutate(*args, **kwargs):
+        source.write_bytes(b"changed")
+        return {}
+
+    monkeypatch.setattr(experiment, "snapshot", mutate)
+    with pytest.raises(SystemExit, match="Source files changed"):
+        experiment.main()
+    assert not output.exists()
+
+
+def test_saved_review_preserves_original_points_and_recomputes_matched_errors_and_ranges():
+    import json
+    import math
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    original = json.loads((root / "models/lightgbm_release_20261205.json").read_text())
+    review = json.loads((root / "models/lightgbm_release_20261205_review.json").read_text())
+    assert {r["target"]: r["value"] for r in original["forecasts"]} == {
+        r["target"]: r["value"] for r in review["forecasts"]}
+    assert review["availability"]["cutoff_utc"] <= review["created_at_utc"]
+    for evaluation in review["evaluations"]:
+        rows = evaluation["rows"]
+        errors = [r["actual"] - r["value"] for r in rows]
+        baseline = [r["actual"] - r["naive"] for r in rows]
+        assert evaluation["n"] == len(rows) == 40
+        assert evaluation["rmse"] == pytest.approx(math.sqrt(sum(e * e for e in errors) / 40))
+        assert evaluation["naive_rmse"] == pytest.approx(
+            math.sqrt(sum(e * e for e in baseline) / 40))
+        point = next(f for f in review["forecasts"] if f["target"] == evaluation["target"])
+        width = sorted(abs(e) for e in errors)[math.ceil(41 * .9) - 1]
+        assert point["lo"] == pytest.approx(point["value"] - width)
+        assert point["hi"] == pytest.approx(point["value"] + width)
+        assert point["release_date"] > review["created_at_utc"][:10]
+    gdp = next(e for e in review["evaluations"] if e["target"] == "gdp")
+    assert any(row["period"].startswith("2020-") for row in gdp["rows"])
+    assert gdp["recent_12"]["rmse"] > gdp["recent_12"]["naive_rmse"]

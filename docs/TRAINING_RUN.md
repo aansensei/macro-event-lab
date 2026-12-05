@@ -1,5 +1,9 @@
 # LightGBM release experiment, 5 December 2026 UTC
 
+A [separate forty-origin review](TRAINING_REVIEW.md) adds a publication-clock guard,
+uncertainty ranges and verified future schedules. This original twelve-origin result stays
+unchanged and can still be selected on the monitoring page.
+
 The dated record is `models/lightgbm_release_20261205.json`. It contains three new model
 forecasts and 36 actual refitted historical forecasts. It does not replace the Arena's
 previous saved experiments or the author's earlier predictions.
