@@ -87,11 +87,34 @@ describe("notesIndex", () => {
     expect(sections).toHaveLength(6);
     expect(sections[5]!.label).toContain("Outcome recorded on 5 December 2026 UTC");
   });
+
+  it("keeps a dated review out of release forecast links and strips its metadata from the article", () => {
+    const notes = buildNotesIndex({
+      "2026-12-04_payrolls_november_review.md": "---\nkind: review\npublished: 2026-12-05\n---\n# Looking back\n\nThe forecast missed.\n\n## Result\n\nA dated review.",
+      "2026-12-04_payrolls_november.md": "# Original forecast\n\nOriginal reasoning.",
+    });
+    const review = notes.find((entry) => entry.kind === "review")!;
+    expect(review.publishedDate).toBe("2026-12-05");
+    expect(review.title).toBe("Looking back");
+    expect(review.excerpt).toBe("The forecast missed.");
+    expect(review.body).not.toContain("kind: review");
+    expect(noteForRelease("payrolls", "2026-12-04", notes)?.title).toBe("Original forecast");
+    expect(noteForRelease("payrolls", "2026-12-04", [review])).toBeUndefined();
+  });
+
+  it("rejects review metadata without a valid writing date", () => {
+    const onError = vi.fn();
+    expect(buildNotesIndex({
+      "2026-12-04_payrolls_review.md": "---\nkind: review\npublished: 2026-02-30\n---\n# Review",
+      "2026-12-10_cpi_review.md": "---\nkind: review\n---\n# Review",
+    }, onError)).toEqual([]);
+    expect(onError).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("noteForRelease", () => {
   it("finds the note written for a release by target and date and nothing else", () => {
-    const payrolls = NOTES.find((entry) => entry.target === "payrolls");
+    const payrolls = NOTES.find((entry) => entry.target === "payrolls" && entry.kind === "forecast");
     expect(payrolls).toBeDefined();
     expect(noteForRelease("payrolls", payrolls!.releaseDate)).toBe(payrolls);
     expect(noteForRelease("cpi", payrolls!.releaseDate)).toBeUndefined();

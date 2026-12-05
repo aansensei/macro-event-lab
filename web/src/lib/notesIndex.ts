@@ -16,6 +16,8 @@ export interface NoteSection {
 }
 
 export interface NoteEntry {
+  kind: "forecast" | "review";
+  publishedDate?: string;
   slug: string;
   releaseDate: string;
   releaseTimestamp: string;
@@ -136,22 +138,32 @@ export function buildNotesIndex(
       onError(`Skipped note file with invalid name: ${path}`);
       continue;
     }
-    const { title, body } = splitTitleAndBody(raw, parsed.slug);
+    // Reviews carry an explicit writing date and never stand in for a recorded forecast.
+    const normalized = raw.replace(/\r\n?/g, "\n");
+    const review = /^---\nkind: review\npublished: (\d{4}-\d{2}-\d{2})\n---\n/.exec(normalized);
+    if (normalized.startsWith("---\n") && (!review || !isValidIsoDate(review[1] ?? ""))) {
+      onError(`Skipped note file with invalid review metadata: ${path}`);
+      continue;
+    }
+    const content = review ? normalized.slice(review[0].length) : raw;
+    const { title, body } = splitTitleAndBody(content, parsed.slug);
     entries.push({
       slug: parsed.slug,
+      kind: review ? "review" : "forecast",
+      ...(review ? { publishedDate: review[1] } : {}),
       releaseDate: parsed.releaseDate,
       releaseTimestamp: releaseTimestampUtc(parsed.releaseDate, parsed.target),
       target: parsed.target,
       period: parsed.period,
       title,
-      excerpt: extractExcerpt(raw),
-      readingMinutes: estimateReadingMinutes(raw),
+      excerpt: extractExcerpt(content),
+      readingMinutes: estimateReadingMinutes(content),
       body,
       sections: extractSections(body),
     });
   }
   return entries.sort((a, b) => {
-    const timeDiff = Date.parse(b.releaseTimestamp) - Date.parse(a.releaseTimestamp);
+    const timeDiff = Date.parse(b.publishedDate ?? b.releaseTimestamp) - Date.parse(a.publishedDate ?? a.releaseTimestamp);
     return timeDiff !== 0 ? timeDiff : b.slug.localeCompare(a.slug);
   });
 }
@@ -180,7 +192,7 @@ export const NOTES: NoteEntry[] = buildNotesIndex(RAW_NOTES);
 // the note written for one scheduled release, found by its target and release date
 export function noteForRelease(target: string, releaseDate: string | null, notes: readonly NoteEntry[] = NOTES): NoteEntry | undefined {
   if (releaseDate === null) return undefined;
-  return notes.find((entry) => entry.target === target && entry.releaseDate === releaseDate);
+  return notes.find((entry) => entry.kind !== "review" && entry.target === target && entry.releaseDate === releaseDate);
 }
 
 export function getNoteBySlug(slug: string, notes: readonly NoteEntry[] = NOTES): NoteEntry | undefined {

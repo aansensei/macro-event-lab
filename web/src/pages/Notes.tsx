@@ -13,7 +13,7 @@ import { noteSearch, pageSearch } from "../lib/url";
 type FilterValue = "all" | NoteTarget;
 
 // the line under the illustration on every notes page
-const ART_CAPTION = "Published once, then edited. The pencil never rests.";
+const ART_CAPTION = "Keep the original forecast. Date the review.";
 
 function isPlainClick(event: MouseEvent<HTMLAnchorElement>): boolean {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -42,11 +42,10 @@ function NotesIndexView({
   return (
     <div className="notes-page page-fade">
       <p className="section-kicker">Economist's notes</p>
-      <h1 className="t-h1">Written before the number comes out</h1>
+      <h1 className="t-h1">Forecasts, results and what changed</h1>
       <p className="about-lead">
-        Each note states a prediction and its economic reasoning before a scheduled release and is never edited
-        afterwards. Once the number is published, a dated section is added at the bottom to record what held and what
-        did not.
+        Forecast notes record a prediction before a scheduled release. Their original text stays unchanged.
+        Separately dated reviews examine the result, the reasoning and changes to the forecasting process.
       </p>
       <NoteArt caption={ART_CAPTION} />
 
@@ -156,25 +155,41 @@ function NotePostView({
         <p className="note-target mono">{meta.monoLabel}</p>
         <h1 className="t-h1" id="note-top">{note.title}</h1>
         <div className="note-post-meta">
+          {note.kind === "review" && <span className="mono num muted">Written {note.publishedDate}</span>}
           <span className="mono num muted">{formatReleaseDateTime(note.releaseDate, note.target)}</span>
           <span className="mono num muted">{note.readingMinutes} min read</span>
-          <StatusChip status={status} />
+          {note.kind === "review" ? <span className="note-status">Dated review</span> : <StatusChip status={status} />}
         </div>
       </header>
 
-      <NoteArt target={note.target} caption={ART_CAPTION} />
+      {note.kind === "review" ? (
+        <figure className="note-art">
+          <img className="note-art-svg" src={`${import.meta.env.BASE_URL}notes/forecast-review.png`}
+            alt="A small researcher studies an opened forecast envelope beside an untouched notebook and a new review sheet."
+            width="1536" height="1024" loading="lazy" />
+          <figcaption className="note-art-caption mono">A new review leaves the original forecast intact. Illustration, not a data chart.</figcaption>
+        </figure>
+      ) : <NoteArt target={note.target} caption={ART_CAPTION} />}
 
       <div className="note-body">{renderMarkdown(note.body)}</div>
 
       <aside className="note-about" aria-labelledby="note-about-title">
         <h2 className="t-h3" id="note-about-title">About this note</h2>
-        <ul className="note-about-lines">
-          <li>This note was written before the release.</li>
-          <li>It is never edited after the release.</li>
-          <li>A correction is a new dated section at the bottom.</li>
-        </ul>
+        {note.kind === "review" ? (
+          <ul className="note-about-lines">
+            <li>This review was written on {note.publishedDate}.</li>
+            <li>It is a retrospective or method review, not a new forecast for this release.</li>
+            <li>The original forecast, reasoning and score remain unchanged.</li>
+          </ul>
+        ) : (
+          <ul className="note-about-lines">
+            <li>This note was written before the release.</li>
+            <li>It is never edited after the release.</li>
+            <li>A correction is a new dated section at the bottom.</li>
+          </ul>
+        )}
         <div className="note-about-status">
-          <StatusChip status={status} />
+          {note.kind === "review" ? <span className="note-status">Dated review</span> : <StatusChip status={status} />}
         </div>
       </aside>
 
@@ -184,14 +199,14 @@ function NotePostView({
             <a className="note-pager-link note-pager-prev" href={noteSearch(previous.slug)} onClick={goNote(previous.slug)}>
               <span className="mono muted">Previous note</span>
               <span className="note-pager-title">{previous.title}</span>
-              <span className="t-micro mono num muted">{previous.releaseDate}</span>
+              <span className="t-micro mono num muted">{previous.kind === "review" ? `Written ${previous.publishedDate}` : previous.releaseDate}</span>
             </a>
           )}
           {next && (
             <a className="note-pager-link note-pager-next" href={noteSearch(next.slug)} onClick={goNote(next.slug)}>
               <span className="mono muted">Next note</span>
               <span className="note-pager-title">{next.title}</span>
-              <span className="t-micro mono num muted">{next.releaseDate}</span>
+              <span className="t-micro mono num muted">{next.kind === "review" ? `Written ${next.publishedDate}` : next.releaseDate}</span>
               <Icon name="arrow-right" size={16} className="note-pager-arrow" />
             </a>
           )}

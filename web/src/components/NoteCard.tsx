@@ -34,12 +34,12 @@ export function NoteCard({
     <a className="note-card" href={href} onClick={handleClick}>
       <div className="note-card-top">
         <span className="note-target mono">{meta.monoLabel}</span>
-        <StatusChip status={status} />
+        {note.kind === "review" ? <span className="note-status">Dated review</span> : <StatusChip status={status} />}
       </div>
       <h2 className="t-h3 note-card-title">{note.title}</h2>
       <p className="note-card-excerpt">{note.excerpt}</p>
       <div className="note-card-meta t-micro muted">
-        <span className="mono num">{formatReleaseDateTime(note.releaseDate, note.target)}</span>
+        <span className="mono num">{note.kind === "review" ? `Written ${note.publishedDate}` : formatReleaseDateTime(note.releaseDate, note.target)}</span>
         <span className="mono num">{note.readingMinutes} min read</span>
         <Icon name="arrow-right" size={18} className="note-card-arrow" />
       </div>

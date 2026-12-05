@@ -98,4 +98,22 @@ describe("Notes page", () => {
     const journalHtml = renderToStaticMarkup(createElement(Journal));
     expect(journalHtml).toContain('href="?page=notes"');
   });
+
+  it("labels a review by its writing date without claiming it was written before release", () => {
+    const notes = buildNotesIndex({
+      "2026-12-04_payrolls_november_review.md": "---\nkind: review\npublished: 2026-12-05\n---\n# Where I missed\n\nThe point was too high.\n\n## Result\n\nA dated review.",
+    });
+    const post = renderToStaticMarkup(createElement(Notes, {
+      slug: notes[0]!.slug, notes, now: new Date("2026-12-06T00:00:00Z"),
+    }));
+    expect(post).toContain("Written 2026-12-05");
+    expect(post).toContain("Dated review");
+    expect(post).toContain("forecast-review.png");
+    expect(post).not.toContain("This note was written before the release.");
+    expect(post).not.toContain("Released, result below");
+    const index = renderToStaticMarkup(createElement(Notes, { notes }));
+    expect(index).toContain("Written 2026-12-05");
+    expect(index).not.toContain("Open, written before the release");
+    expect(index).not.toContain("kind: review");
+  });
 });
