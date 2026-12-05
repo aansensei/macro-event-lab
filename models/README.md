@@ -49,3 +49,8 @@ No overall training cutoff is published for these two models. The frozen protoco
 - [Chronos inference API](https://github.com/amazon-science/chronos-forecasting/blob/main/src/chronos/chronos2/pipeline.py) and [TimesFM 2.5 implementation](https://github.com/google-research/timesfm/tree/master/src/timesfm/timesfm_2p5).
 
 These proxies do not establish what was in training, when the exact revision's weights were trained, or the absence of overlap with public macroeconomic benchmarks. The local clean sample has only two GDP origins for each foundation model. Counts in the cutoff table cover all targets; error units are never pooled across targets. Earlier public residuals may enter conformal calibration, including residuals from origins before the proxy. Raw provider quantiles are not used as the headline interval.
+## Automatic release archive
+
+New release cycles save fitted trees, signed contributions and the public training panel in
+`auto_lightgbm/<target>_<period>.json`. Existing dated experiments remain unchanged.
+See [automatic release forecasts](../docs/AUTOMATIC_LIGHTGBM.md).

@@ -100,6 +100,19 @@ def test_ledger_push_step_retries_four_times_and_aborts_conflicted_rebase() -> N
     assert ledger_step.count("ledger/forecast_ledger.jsonl") == 3
 
 
+def test_new_lightgbm_models_are_recorded_before_other_live_points_and_committed_together() -> None:
+    text = WORKFLOW_PATH.read_text(encoding="utf-8")
+    steps = _split_steps(_extract_job_block(text, "build"))
+    train = _find_step(steps, "Train and explain LightGBM for new release periods")
+    append = _find_step(steps, "Append live forecasts to ledger")
+    push = _find_step(steps, "Verify and push forecast ledger")
+    assert steps.index(train) < steps.index(append) < steps.index(push)
+    assert "steps.mode.outputs.full == 'true'" in train
+    assert "python -m macro_event_lab.auto_lightgbm" in train
+    assert "git add models/auto_lightgbm/" in push
+    assert "models/auto_lightgbm/" in push.split("git commit")[0]
+
+
 def test_ingest_step_records_spf_failure_and_keeps_building() -> None:
     text = WORKFLOW_PATH.read_text(encoding="utf-8")
     steps = _split_steps(_extract_job_block(text, "build"))
@@ -157,7 +170,7 @@ def test_only_allowlisted_public_files_are_copied_to_site() -> None:
     assert "?" not in copy_step
     copied = set(re.findall(r"\$MEL_DATA_DIR/web_public/([^\s\"']+)", copy_step))
     allowed = set(public_build.PUBLIC_FILES) | {
-        "ledger.json", "ledger_track.json", "reactions.json",
+        "ledger.json", "ledger_track.json", "reactions.json", "auto_lightgbm.json",
     }
     assert copied
     assert copied <= allowed
@@ -200,7 +213,7 @@ def test_a_push_that_changes_only_the_site_reuses_the_published_data() -> None:
     optional_fetched = set(optional_match.group(1).split()) if optional_match else set()
     assert fetched <= _public_assets_allowlist()
     assert optional_fetched == {"reactions.json", "monitoring.json", "monitoring.csv",
-                                  "run_manifest.json", "tableau_starter.zip"}
+                                  "run_manifest.json", "tableau_starter.zip", "auto_lightgbm.json"}
     # only the JSON files are checked as JSON, so the optional table is not thrown away
     assert 'case "$optional" in *.json) jq empty' in mode_step
     assert optional_fetched <= _public_assets_allowlist()

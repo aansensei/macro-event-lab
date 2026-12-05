@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AutomaticLightGBM } from "../components/AutomaticLightGBM";
 
 import { HowToRead } from "../components/HowToRead";
 import { MonitoringStudies } from "../components/MonitoringStudies";
@@ -17,6 +18,7 @@ import { contestantName, flaggedStretches, referenceLabel, stretchText } from ".
 
 const RAIL: RailSection[] = [
   { id: "monitoring-top", label: "Top" },
+  { id: "automatic-lightgbm", label: "Automatic LightGBM" },
   { id: "training-snapshot", label: "Training snapshot" },
   { id: "monitoring-now", label: "Latest windows" },
   { id: "monitoring-error", label: "Rolling error" },
@@ -149,6 +151,7 @@ export function Monitoring() {
     <PageGuide purpose="See whether a forecast has drifted: larger errors than before, or a range that stopped holding the number as often as promised."
       lookAt="The latest windows, then one contestant's two charts."
       limit="Why something drifted, or what happens next. A flag is a description, not a test." />
+    <AutomaticLightGBM />
     <TrainingSnapshot />
     <Body data={state.data} />
   </div></RailPage>;

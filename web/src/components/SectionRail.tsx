@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { activeSection } from "../lib/rail";
+import { createPortal } from "react-dom";
+import { BackToTop } from "./BackToTop";
 import { Icon } from "./Icon";
 
 export interface RailSection {
@@ -21,13 +23,15 @@ function glideTo(id: string) {
 
 // wide screens: a column of dots beside a long page, one per section; the current one glows with its name,
 // the others show theirs when the rail is hovered or focused, and a click glides to that section.
-// phones and tablets: a floating pill with the position (1 / 7) that opens a sheet listing every section
+// phones and tablets: a header row with the position and reading controls, above the page content
 export function SectionRail({ sections }: { sections: RailSection[] }) {
   const [active, setActive] = useState(0);
   const [present, setPresent] = useState(sections);
   const [open, setOpen] = useState(false);
   const pillRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const [toolsHost, setToolsHost] = useState<HTMLElement | null>(null);
+  useEffect(() => { setToolsHost(document.getElementById("page-reading-tools")); }, []);
 
   // a page may list sections that only exist once its data has loaded, so the rail keeps the ones on screen
   useEffect(() => {
@@ -50,7 +54,7 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
     };
   }, [present]);
 
-  // the floating back to top button moves down to the pill's line while a pill is on the page
+  // Hide the separate floating button when the header supplies the same control.
   const hasPill = present.length > 1;
   useEffect(() => {
     document.body.classList.toggle("has-contents-pill", hasPill);
@@ -102,6 +106,16 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 
+  const tools = present.length > 1 ? <div className="contents-tools">
+    <button ref={pillRef} type="button" className="contents-pill" aria-haspopup="dialog" aria-expanded={open}
+      onClick={() => setOpen(true)}>
+      <Icon name="list" size={18} /><span>Contents</span>
+      <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
+      <span className="sr-only">section {Math.max(active, 0) + 1} of {present.length}</span>
+    </button>
+    <BackToTop inline />
+  </div> : null;
+
   return (
     <>
       <nav className="section-rail" aria-label="On this page">
@@ -118,12 +132,7 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
       </nav>
       {present.length > 1 && (
         <>
-          <button ref={pillRef} type="button" className="contents-pill" aria-haspopup="dialog" aria-expanded={open}
-            onClick={() => setOpen(true)}>
-            <Icon name="list" size={20} />
-            <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
-            <span className="sr-only">Contents, section {Math.max(active, 0) + 1} of {present.length}</span>
-          </button>
+          {toolsHost ? createPortal(tools, toolsHost) : tools}
           {open && (
             <div className="contents-layer">
               <div className="contents-backdrop" onClick={() => closeSheet(true)} />

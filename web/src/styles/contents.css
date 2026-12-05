@@ -1,26 +1,24 @@
-/* phones and tablets: a floating pill shows the position in the page and opens a bottom sheet of every section */
+/* Reading controls occupy their own header row rather than covering table cells. */
+.header-reading-tools { display: none; }
+.contents-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px; min-height: 56px; }
 .contents-pill {
-  position: fixed;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 46;
+  position: static;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 20px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid var(--border-control);
   border-radius: 999px;
   background-color: var(--surface);
   color: var(--accent);
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(2, 12, 22, 0.28);
 }
 .contents-pill-count { color: var(--text); font-size: 15px; letter-spacing: 0.04em; }
 .contents-pill:hover { background-color: var(--surface-hover); }
 .contents-pill:focus-visible, .contents-close:focus-visible, .contents-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.contents-pill[aria-expanded="true"] { visibility: hidden; }
+.contents-pill[aria-expanded="true"] { background-color: var(--accent-tint); }
 
 .contents-layer { position: fixed; inset: 0; z-index: 70; }
 .contents-backdrop { position: absolute; inset: 0; background-color: rgba(2, 8, 14, 0.55); }
@@ -78,9 +76,13 @@ html.contents-open { overflow: hidden; }
 @keyframes contents-fade { from { opacity: 0; } }
 @keyframes contents-rise { from { translate: 0 24px; opacity: 0; } }
 
-/* the back to top button sits on the pill's line, and the pill and the sheet give way to the side rail on wide screens */
-body.has-contents-pill .back-to-top { bottom: calc(16px + env(safe-area-inset-bottom)); }
+@media (max-width: 1179px) {
+  .header-reading-tools:has(.contents-tools) { display: block; border-top: 1px solid var(--border); }
+  body.has-contents-pill .back-to-top:not(.back-to-top-inline) { display: none; }
+  .contents-tools .back-to-top-inline { position: static; transform: none; box-shadow: none; flex-shrink: 0; }
+  html { scroll-padding-top: calc(var(--site-header-height, 112px) + 12px); }
+}
+@media (min-width: 640px) { .contents-tools { padding-inline: 24px; } }
 @media (min-width: 1180px) {
-  .contents-pill, .contents-layer { display: none; }
-  body.has-contents-pill .back-to-top { bottom: 24px; }
+  .contents-tools, .contents-layer { display: none; }
 }

@@ -35,6 +35,7 @@ ALLOWED_PUBLIC_DATA_FILES = {
     "arena_scores.csv",
     "revisions.csv",
     "monitoring.json",
+    "auto_lightgbm.json",
     "monitoring.csv",
     "run_manifest.json",
     "tableau_starter.zip",

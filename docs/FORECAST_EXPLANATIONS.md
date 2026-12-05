@@ -56,7 +56,9 @@ view. A failed check shows an unavailable message rather than an unrelated chart
 The [LightGBM 4.6.0 prediction documentation](https://lightgbm.readthedocs.io/en/v4.6.0/pythonapi/lightgbm.Booster.html#lightgbm.Booster.predict)
 describes `pred_contrib=True` and its final expected-value column. No additional attribution
 package or new data download is required. The normal site build reads the static result
-and does not fit models or require LightGBM.
+and does not fit models or require LightGBM. The separate daily data workflow now has an
+[automatic release cycle](AUTOMATIC_LIGHTGBM.md) that saves each new fitted model and
+its explanation together. Existing retrospective explanations keep their original provenance.
 
 ## Reproduce with the exact local snapshot
 

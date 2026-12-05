@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import explanationText from "../../../models/lightgbm_release_20261205_explanations.json?raw";
 import type { TargetId } from "../data/arena";
 import { contributionUnit, explanationFor, signedContribution, type RecordedForecast } from "../lib/forecastDrivers";
@@ -8,9 +8,10 @@ const savedExplanation: unknown = JSON.parse(explanationText);
 const LABELS: Record<TargetId, string> = { cpi: "Inflation", gdp: "GDP growth", payrolls: "Payrolls" };
 const ORDER: TargetId[] = ["cpi", "gdp", "payrolls"];
 
-export function ForecastDrivers({ forecasts, record, recordedAt, data = savedExplanation }: {
-  forecasts: RecordedForecast[]; record: string; recordedAt: string; data?: unknown;
+export function ForecastDrivers({ forecasts, record, recordedAt, data = savedExplanation, savedModel = false }: {
+  forecasts: RecordedForecast[]; record: string; recordedAt: string; data?: unknown; savedModel?: boolean;
 }) {
+  const titleId = useId();
   const [chosen, setChosen] = useState<TargetId>("cpi");
   const available = ORDER.filter((target) => forecasts.some((row) => row.target === target));
   const target = available.includes(chosen) ? chosen : available[0];
@@ -22,8 +23,8 @@ export function ForecastDrivers({ forecasts, record, recordedAt, data = savedExp
   const up = features.find((f) => f.contribution > 0);
   const down = features.find((f) => f.contribution < 0);
 
-  return <div className="forecast-drivers" aria-labelledby="forecast-drivers-title">
-    <h3 id="forecast-drivers-title" className="t-h3">What moved this forecast?</h3>
+  return <div className="forecast-drivers" aria-labelledby={titleId}>
+    <h3 id={titleId} className="t-h3">What moved this forecast?</h3>
     <p>Each bar shows how an input raises or lowers this particular LightGBM forecast relative to the model's starting value.
       These contributions describe the fitted model. They do not measure economic causes or what would happen if an indicator changed.</p>
     <div className="notes-filters" role="group" aria-label="Forecast to explain">
@@ -63,11 +64,13 @@ export function ForecastDrivers({ forecasts, record, recordedAt, data = savedExp
           </table>
         </div>
       </details>
-      <p className="t-micro muted">This explanation was calculated afterwards by replaying the recorded data and recipe.
-        The reproduced points match the saved forecasts. The original fitted trees were not saved.
+      <p className="t-micro muted">{savedModel
+        ? "These contributions were calculated from the same fitted trees as the forecast. The saved model reproduces both the point and the explanation. "
+        : "This explanation was calculated afterwards by replaying the recorded data and recipe. The reproduced points match the saved forecasts. The original fitted trees were not saved. "}
         Correlated inputs can share attribution, and missing inputs can still have a contribution.</p>
-      <p><a href="https://github.com/aansensei/macro-event-lab/blob/main/models/lightgbm_release_20261205_explanations.json"
-        target="_blank" rel="noopener noreferrer">Explanation values and input hashes</a>{" · "}
+      <p><a href={savedModel ? `https://github.com/aansensei/macro-event-lab/blob/main/${record}`
+        : "https://github.com/aansensei/macro-event-lab/blob/main/models/lightgbm_release_20261205_explanations.json"}
+        target="_blank" rel="noopener noreferrer">{savedModel ? "Saved trees, inputs and explanation" : "Explanation values and input hashes"}</a>{" · "}
         <a href="https://github.com/aansensei/macro-event-lab/blob/main/docs/FORECAST_EXPLANATIONS.md"
           target="_blank" rel="noopener noreferrer">How to read and reproduce this explanation</a></p>
     </div>}

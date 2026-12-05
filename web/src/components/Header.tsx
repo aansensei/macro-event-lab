@@ -1,4 +1,5 @@
 import { PUBLIC_EDITION } from "../lib/edition";
+import { useEffect, useRef } from "react";
 import { PRIMARY } from "../lib/navigation";
 import type { Page } from "../lib/url";
 import { LearnMenu } from "./LearnMenu";
@@ -11,8 +12,19 @@ export function showsLearnMenu(isPublic: boolean = PUBLIC_EDITION): boolean {
 }
 
 export function Header({ page, onNavigate }: { page: Page; onNavigate: (p: Page) => void }) {
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const measure = () => document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(header);
+    window.addEventListener("resize", measure);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); document.documentElement.style.removeProperty("--site-header-height"); };
+  }, []);
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="header-inner">
         <a className="logo-slot" href="./" aria-label="Macro Event Lab home">
           <Logo />
@@ -34,6 +46,7 @@ export function Header({ page, onNavigate }: { page: Page; onNavigate: (p: Page)
         <ThemeSwitch />
         <MobileMenu page={page} onNavigate={onNavigate} />
       </div>
+      <div id="page-reading-tools" className="header-reading-tools" />
     </header>
   );
 }

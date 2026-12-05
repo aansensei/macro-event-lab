@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { RailPage } from "./SectionRail";
+import { Header } from "./Header";
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let host: HTMLDivElement;
@@ -69,11 +70,26 @@ it("shows no pill when the page has a single section", async () => {
   expect(host.querySelector(".contents-pill")).toBeNull();
 });
 
-it("keeps the back to top offset for the pill only while a pill is shown", async () => {
+it("marks pages that supply their back to top control alongside Contents", async () => {
   await act(async () => root.render(rail(page("a"))));
   expect(document.body.classList.contains("has-contents-pill")).toBe(false);
   await act(async () => root.render(rail(page("a", "c"))));
   expect(document.body.classList.contains("has-contents-pill")).toBe(true);
+});
+
+it("places both reading controls in the header and removes them when leaving the page", async () => {
+  const header = createElement(Header, { page: "notes", onNavigate: () => {} });
+  await act(async () => root.render(createElement("div", null, header, rail(page("a", "c")))));
+  const tools = host.querySelector(".site-header #page-reading-tools")!;
+  expect(tools.querySelector(".contents-pill")).not.toBeNull();
+  expect(tools.querySelector(".back-to-top-inline")).not.toBeNull();
+  expect(host.querySelector(".with-rail .contents-tools")).toBeNull();
+  await act(async () => tools.querySelector<HTMLButtonElement>(".contents-pill")!.click());
+  expect(host.querySelector(".contents-sheet")).not.toBeNull();
+  await act(async () => root.render(createElement("div", null, header)));
+  expect(host.querySelector(".contents-tools")).toBeNull();
+  expect(document.body.classList.contains("has-contents-pill")).toBe(false);
+  expect(document.documentElement.classList.contains("contents-open")).toBe(false);
 });
 
 it("closes the sheet and frees the page scroll when the window grows to the wide layout", async () => {
