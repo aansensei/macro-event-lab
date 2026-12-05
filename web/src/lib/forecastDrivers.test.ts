@@ -12,7 +12,7 @@ const lookup = (value: unknown = data, forecast = point) =>
 
 describe("recorded LightGBM drivers", () => {
   it("binds all three additive explanations to the exact saved record", () => {
-    expect(createHash("sha256").update(recordText).digest("hex")).toBe(data.source_record_sha256);
+    expect(createHash("sha256").update(recordText.replace(/\r\n/g, "\n")).digest("hex")).toBe(data.source_record_sha256);
     for (const forecast of record.forecasts as RecordedForecast[]) {
       const row = lookup(data, forecast)!;
       expect(row).not.toBeNull();

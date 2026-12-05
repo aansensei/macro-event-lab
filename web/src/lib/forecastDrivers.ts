@@ -21,6 +21,7 @@ export function explanationFor(
 ): ExplainedForecast | null {
   if (!object(data) || data.schema_version !== 1 || data.model !== "lightgbm"
     || data.method !== "native_tree_shap" || data.source_record !== record
+    || data.source_record_hash_rule !== "utf8_bytes_crlf_to_lf"
     || data.source_record_created_at_utc !== recordedAt || !Array.isArray(data.forecasts)) return null;
   const matches = data.forecasts.filter((row: unknown) => object(row) && row.target === forecast.target);
   if (matches.length !== 1) return null;

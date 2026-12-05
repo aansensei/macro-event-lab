@@ -44,6 +44,10 @@ The output preserves full precision, raw transformed inputs, selected penalties,
 counts, record and source hashes, the explanation recipe hash, and a hash of each replayed
 booster. The exact saved points happen to match bit for bit in this run.
 
+The source record's UTF-8 text is hashed after replacing CRLF with LF, matching Git's
+committed line endings. This explicit rule changes no JSON values or other whitespace.
+Parquet files and recorded recipe hashes retain their original byte-hash rules.
+
 The frontend binds each explanation to the reviewed run's filename and recording time,
 target, reference period, unit and point. It also checks finite values, unique feature names
 and additivity. It does not attach these later explanations to the earlier original-run

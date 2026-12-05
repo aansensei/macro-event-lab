@@ -17,7 +17,8 @@ def test_saved_explanations_bind_to_the_unchanged_record_and_sum_to_every_point(
     path = ROOT / "models/lightgbm_release_20261205_review.json"
     record = json.loads(path.read_text())
     report = json.loads((ROOT / "models/lightgbm_release_20261205_explanations.json").read_text())
-    assert report["source_record_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert report["source_record_sha256"] == explain.record_digest(path)
+    assert report["source_record_hash_rule"] == "utf8_bytes_crlf_to_lf"
     assert report["source_record_created_at_utc"] == record["created_at_utc"]
     assert report["information_cutoff_utc"] == record["availability"]["cutoff_utc"]
     assert report["source_sha256"] == record["source_sha256"]
@@ -52,6 +53,17 @@ def test_provenance_rejects_incomplete_or_changed_inputs_before_fitting(tmp_path
     (tmp_path / "alfred_observations.parquet").write_bytes(b"changed")
     with pytest.raises(ValueError, match="mismatch"):
         explain.verify_inputs({"source_sha256": hashes}, tmp_path)
+
+
+def test_record_hash_survives_git_line_endings_but_rejects_changed_values(tmp_path):
+    path = tmp_path / "record.json"
+    path.write_bytes(b'{\r\n  "value": 1.25\r\n}\r\n')
+    expected = hashlib.sha256(b'{\n  "value": 1.25\n}\n').hexdigest()
+    assert explain.record_digest(path) == expected
+    path.write_bytes(b'{\n  "value": 1.25\n}\n')
+    assert explain.record_digest(path) == expected
+    path.write_bytes(b'{\n  "value": 1.26\n}\n')
+    assert explain.record_digest(path) != expected
 
 
 def test_main_refuses_to_overwrite_an_explanation(tmp_path, monkeypatch):

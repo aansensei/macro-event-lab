@@ -3,9 +3,10 @@
   "model": "lightgbm",
   "package_version": "4.6.0",
   "method": "native_tree_shap",
-  "created_at_utc": "2026-12-05T08:16:21.466642+00:00",
+  "created_at_utc": "2026-12-05T08:18:24.300780+00:00",
   "source_record": "lightgbm_release_20261205_review.json",
-  "source_record_sha256": "57549c1269449a19efb203223445d759a43e756adbe20c9cb0b5dca73cfb0d71",
+  "source_record_sha256": "b0194d86d9595466bfd1e2df127c13d3190eb6abeb8e149be364d2d31d28a234",
+  "source_record_hash_rule": "utf8_bytes_crlf_to_lf",
   "source_record_created_at_utc": "2026-12-05T03:58:08Z",
   "information_cutoff_utc": "2026-12-05T03:57:14Z",
   "source_sha256": {
@@ -21,7 +22,7 @@
     "arena/contestants.py": "4e81f11c09c36f40550f59e46ee9d37765594a51d402658fd3b213f7d92e502e",
     "arena/targets.py": "8c4b1bf2cd1f7a3ff1e7531ed3e052310329becbf13a65710fc9a5be865440c9"
   },
-  "explanation_recipe_sha256": "6d95add42c016e6be3236a165eef23239cf5200c5024a23a4c2e414f5bf6bd56",
+  "explanation_recipe_sha256": "55bc0c58eaeeb59fed214f943efc1f2e67cb9b7849d58ff12f0a515f30c0cb82",
   "interpretation": "Retrospective deterministic replay, not the original saved booster. Native TreeSHAP expected value plus signed contributions reconstructs each fixed forecast. These model associations are not economic causal effects.",
   "forecasts": [
     {

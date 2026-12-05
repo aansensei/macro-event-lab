@@ -41,6 +41,11 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def record_digest(path: Path) -> str:
+    """Match the committed JSON text across Windows and Linux line endings."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def verify_inputs(record: dict[str, Any], silver: Path) -> None:
     """Fail before fitting when inputs or any recorded recipe no longer match."""
     module = Path(__file__).parent
@@ -115,7 +120,7 @@ def transform_label(target: str, feature: str) -> str:
 
 
 def explain_record(record_path: Path, silver: Path) -> dict[str, Any]:
-    record_hash = digest(record_path)
+    record_hash = record_digest(record_path)
     record = json.loads(record_path.read_text(encoding="utf-8"))
     verify_inputs(record, silver)
     cutoff = datetime.fromisoformat(record["availability"]["cutoff_utc"].replace("Z", "+00:00"))
@@ -153,11 +158,12 @@ def explain_record(record_path: Path, silver: Path) -> dict[str, Any]:
     if {row["target"] for row in rows} != {"gdp", "cpi", "payrolls"} or len(rows) != 3:
         raise ValueError("Expected one recorded release forecast for each target.")
     verify_inputs(record, silver)
-    if digest(record_path) != record_hash:
+    if record_digest(record_path) != record_hash:
         raise ValueError("The source record changed while explaining it.")
     return {"schema_version": 1, "model": "lightgbm", "package_version": record["package_version"],
             "method": "native_tree_shap", "created_at_utc": datetime.now(UTC).isoformat(),
             "source_record": record_path.name, "source_record_sha256": record_hash,
+            "source_record_hash_rule": "utf8_bytes_crlf_to_lf",
             "source_record_created_at_utc": record["created_at_utc"],
             "information_cutoff_utc": record["availability"]["cutoff_utc"],
             "source_sha256": record["source_sha256"], "recipe_sha256": record["recipe_sha256"],
