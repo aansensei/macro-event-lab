@@ -3,6 +3,7 @@ import snapshotText from "../../../models/lightgbm_release_20261205.json?raw";
 import reviewedText from "../../../models/lightgbm_release_20261205_review.json?raw";
 import type { TargetId } from "../data/arena";
 import { referenceLabel } from "../lib/monitoringWords";
+import { ForecastDrivers } from "./ForecastDrivers";
 
 interface Evaluation {
   target: TargetId; n: number; rmse: number | null; naive_rmse: number | null; unit: string;
@@ -70,6 +71,7 @@ export function TrainingSnapshot({ report: supplied }: { report?: TrainingReport
     </div>
     {hasRanges ? <p>90% conformal ranges use the last 40 prior public errors. Actual coverage can differ when the economy changes.</p>
       : <p>No 90% range is issued for this view. Ranges need at least 40 prior public errors and valid bounds.</p>}
+    {!supplied && !showOriginal && <ForecastDrivers forecasts={report.forecasts} record={recordPath} recordedAt={report.created_at_utc} />}
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Recent LightGBM replay versus naive">
       <table className="monitoring-table">
         <caption>Recent historical replay, with an independent fit at every origin. Lower RMSE is closer. Each baseline uses the same periods as the model.</caption>

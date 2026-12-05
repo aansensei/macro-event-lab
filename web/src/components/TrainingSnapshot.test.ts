@@ -42,7 +42,7 @@ it("starts with the reviewed run and preserves the recent GDP limitation", async
   expect(text).toContain("1.970 / 1.665");
   expect(text).toContain("40-origin GDP window includes 2020");
   expect(text).toContain("original first forecast in the ledger remains");
-  expect(host.querySelector("a")?.href).toContain("lightgbm_release_20261205_review.json");
+  expect(host.querySelector('a[href$="lightgbm_release_20261205_review.json"]')).not.toBeNull();
   await act(async () => root.unmount());
 });
 

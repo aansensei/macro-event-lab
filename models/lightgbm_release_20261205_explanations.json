@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "model": "lightgbm",
+  "package_version": "4.6.0",
+  "method": "native_tree_shap",
+  "created_at_utc": "2026-12-05T08:16:21.466642+00:00",
+  "source_record": "lightgbm_release_20261205_review.json",
+  "source_record_sha256": "57549c1269449a19efb203223445d759a43e756adbe20c9cb0b5dca73cfb0d71",
+  "source_record_created_at_utc": "2026-12-05T03:58:08Z",
+  "information_cutoff_utc": "2026-12-05T03:57:14Z",
+  "source_sha256": {
+    "alfred_observations.parquet": "3438db308080f22915a760fa6c81adbb07a747fa3ab7275563952d955c8b37fd",
+    "release_calendar.parquet": "24fc8d24cde25229fb46365f39888ac76c5ed82beb242e1fcb614ad306a32d86",
+    "spf_forecasts.parquet": "64ff030f31126c6e43072cebf66e3e918634919509b995ee16ed647f2c82317e"
+  },
+  "recipe_sha256": {
+    "training_snapshot.py": "e96fcb13ed87d8344674bc1548b2db36696bcec8a3082b603c46354a0fc3ef77",
+    "arena/boosting.py": "438083ea7bded3e96d1f013b6ccbdd081370560d5ecd1300b9801562c98f48fe",
+    "arena/selection.py": "847dd8d0315243a17be9ccb16a383819ed495e864cde41185d3f264e8e41080f",
+    "arena/harness.py": "7602a077d1f2c4b28c3914715dbf9c35443534e524d9d83197267c7d099cc2ef",
+    "arena/contestants.py": "4e81f11c09c36f40550f59e46ee9d37765594a51d402658fd3b213f7d92e502e",
+    "arena/targets.py": "8c4b1bf2cd1f7a3ff1e7531ed3e052310329becbf13a65710fc9a5be865440c9"
+  },
+  "explanation_recipe_sha256": "6d95add42c016e6be3236a165eef23239cf5200c5024a23a4c2e414f5bf6bd56",
+  "interpretation": "Retrospective deterministic replay, not the original saved booster. Native TreeSHAP expected value plus signed contributions reconstructs each fixed forecast. These model associations are not economic causal effects.",
+  "forecasts": [
+    {
+      "target": "gdp",
+      "period": "2026-10-01",
+      "unit": "annualized percent q/q",
+      "value": 2.651466117260165,
+      "base_value": 2.2730730946828985,
+      "penalty": 100.0,
+      "train_rows": 107,
+      "reconstruction_error": -1.7763568394002505e-15,
+      "booster_sha256": "34dc435673f6620a600d800e902a5b5351de0e3cdadccf074a80eb32bee800ea",
+      "features": [
+        {
+          "feature": "PAYEMS",
+          "label": "Payroll employment",
+          "contribution": 0.07364862703282465,
+          "input_value": 0.5166987256287392,
+          "transform": "Growth of quarterly mean, annualized percent"
+        },
+        {
+          "feature": "INDPRO",
+          "label": "Industrial production",
+          "contribution": 0.038674190625192104,
+          "input_value": -0.2926240268749991,
+          "transform": "Growth of quarterly mean, annualized percent"
+        },
+        {
+          "feature": "PCEC96",
+          "label": "Real consumption",
+          "contribution": 0.0,
+          "input_value": 1.0021325747909149,
+          "transform": "Growth of quarterly mean, annualized percent"
+        },
+        {
+          "feature": "RRSFS",
+          "label": "Real retail sales",
+          "contribution": -0.08234061593941812,
+          "input_value": 1.321829083058934,
+          "transform": "Growth of quarterly mean, annualized percent"
+        },
+        {
+          "feature": "HOUST",
+          "label": "Housing starts",
+          "contribution": -0.020326799127101707,
+          "input_value": null,
+          "transform": "Growth of quarterly mean, annualized percent"
+        },
+        {
+          "feature": "UNRATE",
+          "label": "Unemployment rate",
+          "contribution": 0.14137761515051755,
+          "input_value": -0.08333333333333304,
+          "transform": "Change in quarterly mean, percentage points"
+        },
+        {
+          "feature": "GDP_PREV",
+          "label": "Previous quarter GDP growth",
+          "contribution": 0.22736000483524985,
+          "input_value": 4.281933367573587,
+          "transform": "Previous quarter growth, annualized percent"
+        }
+      ]
+    },
+    {
+      "target": "cpi",
+      "period": "2026-11-01",
+      "unit": "percent m/m",
+      "value": 0.13601607731841747,
+      "base_value": 0.21502903262178336,
+      "penalty": 10.0,
+      "train_rows": 318,
+      "reconstruction_error": -5.551115123125783e-17,
+      "booster_sha256": "9212a98024cc1e29bee63ad888fa1fbf287d889d30e65d64a349646680817abe",
+      "features": [
+        {
+          "feature": "LAG_1",
+          "label": "Previous month's first print",
+          "contribution": 0.07202447921748147,
+          "input_value": 0.4,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "LAG_2",
+          "label": "First print two months earlier",
+          "contribution": -0.059689282408730775,
+          "input_value": 0.6,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "LAG_3",
+          "label": "First print three months earlier",
+          "contribution": -0.0030904585848050385,
+          "input_value": 0.4,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "PAYEMS",
+          "label": "Payroll employment",
+          "contribution": -0.0007781944910796399,
+          "input_value": 0.09052561434830242,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "INDPRO",
+          "label": "Industrial production",
+          "contribution": -0.035809543784638395,
+          "input_value": -0.4250159478371818,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "PCEC96",
+          "label": "Real consumption",
+          "contribution": 0.002421392632685539,
+          "input_value": -0.03409999529654373,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "RRSFS",
+          "label": "Real retail sales",
+          "contribution": -0.02172423618871628,
+          "input_value": -0.13737748630728852,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "HOUST",
+          "label": "Housing starts",
+          "contribution": -0.03175320050515269,
+          "input_value": -5.201863354037261,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "UNRATE",
+          "label": "Unemployment rate",
+          "contribution": -0.0006139111904101259,
+          "input_value": -0.10000000000000053,
+          "transform": "Monthly change, percentage points"
+        }
+      ]
+    },
+    {
+      "target": "payrolls",
+      "period": "2026-12-01",
+      "unit": "thousands of jobs",
+      "value": 64.27725483269799,
+      "base_value": 119.00690977486562,
+      "penalty": 100.0,
+      "train_rows": 321,
+      "reconstruction_error": 0.0,
+      "booster_sha256": "52bda3246ba83bd7708b3f92e61bf62f63ae1c903178dcbedafbda28ef765942",
+      "features": [
+        {
+          "feature": "LAG_1",
+          "label": "Previous month's first print",
+          "contribution": -54.723481029116584,
+          "input_value": -6.0,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "LAG_2",
+          "label": "First print two months earlier",
+          "contribution": 9.228091770055556,
+          "input_value": 165.0,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "LAG_3",
+          "label": "First print three months earlier",
+          "contribution": -9.09843426506013,
+          "input_value": 29.0,
+          "transform": "Earlier first print, in the target's unit"
+        },
+        {
+          "feature": "INDPRO",
+          "label": "Industrial production",
+          "contribution": -1.1373861014450712,
+          "input_value": -0.4250159478371818,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "PCEC96",
+          "label": "Real consumption",
+          "contribution": 1.2618966017753315,
+          "input_value": -0.03409999529654373,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "RRSFS",
+          "label": "Real retail sales",
+          "contribution": -1.6785930182530602,
+          "input_value": -0.13737748630728852,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "HOUST",
+          "label": "Housing starts",
+          "contribution": -11.185040250594762,
+          "input_value": null,
+          "transform": "Monthly growth, percent"
+        },
+        {
+          "feature": "UNRATE",
+          "label": "Unemployment rate",
+          "contribution": 12.603291350471086,
+          "input_value": -0.09999999999999964,
+          "transform": "Monthly change, percentage points"
+        }
+      ]
+    }
+  ]
+}

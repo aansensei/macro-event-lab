@@ -1,5 +1,27 @@
 /* model monitoring page: latest table, two rolling charts, live record and the exploratory tables */
 .monitoring-page { width: 100%; min-width: 0; }
+.forecast-drivers { margin-block: 28px; padding: clamp(12px, 3vw, 20px); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
+.forecast-drivers h4 { margin-block: 20px 12px; }
+.forecast-drivers p { max-width: 70ch; overflow-wrap: anywhere; }
+.forecast-drivers .notes-filters { margin-top: 16px; }
+.drivers-equation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block: 16px; }
+.drivers-equation div { min-width: 0; }
+.drivers-equation dt { font-size: 13px; color: var(--text-muted); }
+.drivers-equation dd { margin: 6px 0 0; font-weight: 600; font-size: 20px; overflow-wrap: anywhere; }
+.drivers-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 16px; }
+.drivers-direction { display: flex; justify-content: space-between; gap: 12px; }
+.driver-label { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.driver-label > span:first-child { overflow-wrap: anywhere; }
+.driver-track { display: grid; grid-template-columns: 1fr 1fr; height: 10px; margin-top: 6px; }
+.driver-half { display: flex; min-width: 0; }
+.driver-negative { justify-content: flex-end; border-right: 1px solid var(--text-muted); }
+.driver-positive { border-left: 1px solid var(--text-muted); }
+.driver-half span { display: block; height: 10px; min-width: 1px; }
+.driver-negative span { background: var(--surprise-down); border-radius: 3px 0 0 3px; }
+.driver-positive span { background: var(--accent); border-radius: 0 3px 3px 0; }
+.drivers-inputs summary { min-height: 44px; cursor: pointer; padding-block: 12px; }
+.drivers-inputs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) { .drivers-equation { grid-template-columns: minmax(0, 1fr); } }
 .monitoring-lead, .monitoring-section > p { max-width: 70ch; }
 .monitoring-section { margin-block: 32px; min-width: 0; }
 .monitoring-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }

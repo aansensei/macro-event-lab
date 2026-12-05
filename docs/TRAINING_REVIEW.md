@@ -60,3 +60,12 @@ estimate was minus 6 thousand, so the absolute error is 106 thousand. A factual 
 section was appended to the payroll note. Its complete pre-release prefix still matches
 the hash recorded with the original forecast. A separate invariant test checks that seal.
 The December model forecast targets another month and cannot replace the November miss.
+
+## Later forecast explanations
+
+A [separate explanation record](FORECAST_EXPLANATIONS.md) reconstructs each of the three
+final fits from these same source hashes and the exact information cutoff. Native signed
+contributions add to the unchanged recorded points. The monitoring page shows an interactive
+chart and an input table, including missing values. This is a later deterministic replay,
+not the original saved booster and not evidence of economic causation. The evaluation,
+forecast ledger and this run's result JSON remain unchanged.
