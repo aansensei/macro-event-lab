@@ -147,7 +147,7 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
                   ))}
                 </ol>
                 <div className="contents-foot">
-                  <button type="button" className="contents-pill contents-pill-close" aria-label="Close contents" onClick={() => closeSheet(true)}>
+                  <button type="button" className="contents-pill" aria-label="Close contents" onClick={() => closeSheet(true)}>
                     <Icon name="list" size={20} />
                     <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
                   </button>

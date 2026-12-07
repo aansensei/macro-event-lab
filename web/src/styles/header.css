@@ -114,6 +114,7 @@
   color: var(--text-muted);
 }
 .mobile-menu-list { overflow-y: visible; }
+.mobile-menu-sheet { padding-top: 8px; }
 .mobile-menu-theme {
   margin-top: 16px;
   padding: 12px 14px 0;
