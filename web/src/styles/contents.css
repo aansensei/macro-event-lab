@@ -1,24 +1,30 @@
-/* Reading controls occupy their own header row rather than covering table cells. */
-.header-reading-tools { display: none; }
-.contents-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px; min-height: 56px; }
+/* phones and tablets: a pill at the bottom left shows the position in the page and opens a bottom sheet of every section */
 .contents-pill {
-  position: static;
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 46;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 24px;
   border: 1px solid var(--border-control);
   border-radius: 999px;
-  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--accent);
   font: inherit;
+  -webkit-user-select: none;
+  user-select: none;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgba(2, 12, 22, 0.28);
 }
-.contents-pill-count { color: var(--text); font-size: 15px; letter-spacing: 0.04em; }
+.contents-pill-count { color: var(--accent); font-size: 16px; letter-spacing: 0.04em; white-space: nowrap; }
 .contents-pill:hover { background-color: var(--surface-hover); }
-.contents-pill:focus-visible, .contents-close:focus-visible, .contents-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.contents-pill[aria-expanded="true"] { background-color: var(--accent-tint); }
+.contents-pill:focus-visible, .contents-top:focus-visible, .contents-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.contents-pill[aria-expanded="true"] { visibility: hidden; }
 
 .contents-layer { position: fixed; inset: 0; z-index: 70; }
 .contents-backdrop { position: absolute; inset: 0; background-color: rgba(2, 8, 14, 0.55); }
@@ -30,7 +36,7 @@
   max-height: min(78vh, 640px);
   display: flex;
   flex-direction: column;
-  padding: 8px max(20px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  padding: 0 max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   border: 1px solid var(--border);
   border-bottom: 0;
   border-radius: 20px 20px 0 0;
@@ -41,10 +47,12 @@
 @media (min-width: 640px) {
   .contents-sheet { left: 50%; right: auto; width: min(480px, 100%); transform: translateX(-50%); }
 }
-.contents-head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
-.contents-title { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-.contents-close { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); cursor: pointer; }
-.contents-close:hover { background-color: var(--surface-hover); color: var(--text); }
+.contents-title { margin: 0; padding: 18px 14px 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+/* the foot of the sheet keeps the pill in its corner and offers back to top at the other side */
+.contents-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; }
+.contents-foot .contents-pill { position: static; box-shadow: none; }
+.contents-top { min-height: 44px; padding: 0 18px; border: 1px solid var(--border-control); border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; }
+.contents-top:hover { background-color: var(--surface-hover); }
 .contents-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
 .contents-list a {
   display: flex;
@@ -62,7 +70,7 @@
 /* phone landscape: the sheet takes more of the short screen and its rows stay at the touch minimum */
 @media (orientation: landscape) and (max-height: 500px) {
   .contents-sheet { max-height: 92vh; }
-  .contents-head { min-height: 44px; }
+  .contents-title { padding-block: 10px 6px; }
   .contents-list a { min-height: 44px; }
 }
 
@@ -76,13 +84,13 @@ html.contents-open { overflow: hidden; }
 @keyframes contents-fade { from { opacity: 0; } }
 @keyframes contents-rise { from { translate: 0 24px; opacity: 0; } }
 
+/* the back to top button sits on the pill's line, and the pill and the sheet give way to the side rail on wide screens */
+body.has-contents-pill .back-to-top { bottom: calc(16px + env(safe-area-inset-bottom)); }
+/* room under the footer so the floating controls never hide its last lines */
 @media (max-width: 1179px) {
-  .header-reading-tools:has(.contents-tools) { display: block; border-top: 1px solid var(--border); }
-  body.has-contents-pill .back-to-top:not(.back-to-top-inline) { display: none; }
-  .contents-tools .back-to-top-inline { position: static; transform: none; box-shadow: none; flex-shrink: 0; }
-  html { scroll-padding-top: calc(var(--site-header-height, 112px) + 12px); }
+  body.has-contents-pill footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
-@media (min-width: 640px) { .contents-tools { padding-inline: 24px; } }
 @media (min-width: 1180px) {
-  .contents-tools, .contents-layer { display: none; }
+  .contents-pill, .contents-layer { display: none; }
+  body.has-contents-pill .back-to-top { bottom: 24px; }
 }

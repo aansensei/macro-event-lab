@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { activeSection } from "../lib/rail";
-import { createPortal } from "react-dom";
-import { BackToTop } from "./BackToTop";
 import { Icon } from "./Icon";
 
 export interface RailSection {
@@ -23,15 +21,14 @@ function glideTo(id: string) {
 
 // wide screens: a column of dots beside a long page, one per section; the current one glows with its name,
 // the others show theirs when the rail is hovered or focused, and a click glides to that section.
-// phones and tablets: a header row with the position and reading controls, above the page content
+// phones and tablets: a pill at the bottom left with the position (1 / 7) opens a sheet listing every section;
+// while the sheet is open the same pill stays in its corner and closes it, with back to top at the other side
 export function SectionRail({ sections }: { sections: RailSection[] }) {
   const [active, setActive] = useState(0);
   const [present, setPresent] = useState(sections);
   const [open, setOpen] = useState(false);
   const pillRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const [toolsHost, setToolsHost] = useState<HTMLElement | null>(null);
-  useEffect(() => { setToolsHost(document.getElementById("page-reading-tools")); }, []);
 
   // a page may list sections that only exist once its data has loaded, so the rail keeps the ones on screen
   useEffect(() => {
@@ -54,7 +51,7 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
     };
   }, [present]);
 
-  // Hide the separate floating button when the header supplies the same control.
+  // the floating back to top button moves down to the pill's line while a pill is on the page
   const hasPill = present.length > 1;
   useEffect(() => {
     document.body.classList.toggle("has-contents-pill", hasPill);
@@ -95,6 +92,12 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
     glideTo(id);
   }
 
+  function toTop() {
+    closeSheet(false);
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    document.getElementById("app-main")?.focus({ preventScroll: true });
+  }
+
   // keeps Tab inside the open sheet
   function trapTab(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "Tab") return;
@@ -105,16 +108,6 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
-
-  const tools = present.length > 1 ? <div className="contents-tools">
-    <button ref={pillRef} type="button" className="contents-pill" aria-haspopup="dialog" aria-expanded={open}
-      onClick={() => setOpen(true)}>
-      <Icon name="list" size={18} /><span>Contents</span>
-      <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
-      <span className="sr-only">section {Math.max(active, 0) + 1} of {present.length}</span>
-    </button>
-    <BackToTop inline />
-  </div> : null;
 
   return (
     <>
@@ -132,18 +125,18 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
       </nav>
       {present.length > 1 && (
         <>
-          {toolsHost ? createPortal(tools, toolsHost) : tools}
+          <button ref={pillRef} type="button" className="contents-pill" aria-haspopup="dialog" aria-expanded={open}
+            onClick={() => setOpen(true)}>
+            <Icon name="list" size={20} />
+            <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
+            <span className="sr-only">Contents, section {Math.max(active, 0) + 1} of {present.length}</span>
+          </button>
           {open && (
             <div className="contents-layer">
               <div className="contents-backdrop" onClick={() => closeSheet(true)} />
               <div ref={sheetRef} className="contents-sheet" role="dialog" aria-modal="true" aria-labelledby="contents-title"
                 onKeyDown={trapTab}>
-                <div className="contents-head">
-                  <h2 id="contents-title" className="contents-title">Contents</h2>
-                  <button type="button" className="contents-close" aria-label="Close contents" onClick={() => closeSheet(true)}>
-                    <Icon name="x" size={20} />
-                  </button>
-                </div>
+                <h2 id="contents-title" className="contents-title">Contents</h2>
                 <ol className="contents-list">
                   {present.map((s, i) => (
                     <li key={s.id}>
@@ -153,6 +146,13 @@ export function SectionRail({ sections }: { sections: RailSection[] }) {
                     </li>
                   ))}
                 </ol>
+                <div className="contents-foot">
+                  <button type="button" className="contents-pill contents-pill-close" aria-label="Close contents" onClick={() => closeSheet(true)}>
+                    <Icon name="list" size={20} />
+                    <span className="contents-pill-count num" aria-hidden="true">{Math.max(active, 0) + 1} / {present.length}</span>
+                  </button>
+                  <button type="button" className="contents-top" onClick={toTop}>Back to top</button>
+                </div>
               </div>
             </div>
           )}

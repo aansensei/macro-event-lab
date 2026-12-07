@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 const SHOW_AFTER_PX = 600;
 
 // a round button that appears after scrolling down and glides back to the top
-export function BackToTop({ inline = false }: { inline?: boolean }) {
+export function BackToTop() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function BackToTop({ inline = false }: { inline?: boolean }) {
   return (
     <button
       type="button"
-      className={`back-to-top${inline ? " back-to-top-inline" : ""}${shown ? " is-shown" : ""}`}
+      className={`back-to-top${shown ? " is-shown" : ""}`}
       aria-label="Back to top"
       tabIndex={shown ? 0 : -1}
       aria-hidden={!shown}

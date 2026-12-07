@@ -4,7 +4,6 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { RailPage } from "./SectionRail";
-import { Header } from "./Header";
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let host: HTMLDivElement;
@@ -70,25 +69,28 @@ it("shows no pill when the page has a single section", async () => {
   expect(host.querySelector(".contents-pill")).toBeNull();
 });
 
-it("marks pages that supply their back to top control alongside Contents", async () => {
+it("keeps the back to top offset for the pill only while a pill is shown", async () => {
   await act(async () => root.render(rail(page("a"))));
   expect(document.body.classList.contains("has-contents-pill")).toBe(false);
   await act(async () => root.render(rail(page("a", "c"))));
   expect(document.body.classList.contains("has-contents-pill")).toBe(true);
 });
 
-it("places both reading controls in the header and removes them when leaving the page", async () => {
-  const header = createElement(Header, { page: "notes", onNavigate: () => {} });
-  await act(async () => root.render(createElement("div", null, header, rail(page("a", "c")))));
-  const tools = host.querySelector(".site-header #page-reading-tools")!;
-  expect(tools.querySelector(".contents-pill")).not.toBeNull();
-  expect(tools.querySelector(".back-to-top-inline")).not.toBeNull();
-  expect(host.querySelector(".with-rail .contents-tools")).toBeNull();
-  await act(async () => tools.querySelector<HTMLButtonElement>(".contents-pill")!.click());
-  expect(host.querySelector(".contents-sheet")).not.toBeNull();
-  await act(async () => root.render(createElement("div", null, header)));
-  expect(host.querySelector(".contents-tools")).toBeNull();
-  expect(document.body.classList.contains("has-contents-pill")).toBe(false);
+it("keeps the pill in the open sheet to close it, with back to top beside it", async () => {
+  const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  await act(async () => root.render(rail(page("a", "c"))));
+  const pill = host.querySelector<HTMLButtonElement>(".contents-pill")!;
+  await act(async () => pill.click());
+  const close = host.querySelector<HTMLButtonElement>(".contents-sheet .contents-pill")!;
+  expect(close.getAttribute("aria-label")).toBe("Close contents");
+  expect(close.textContent).toBe("1 / 2");
+  await act(async () => close.click());
+  expect(host.querySelector(".contents-sheet")).toBeNull();
+  expect(document.activeElement).toBe(pill);
+  await act(async () => pill.click());
+  await act(async () => host.querySelector<HTMLButtonElement>(".contents-top")!.click());
+  expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+  expect(host.querySelector(".contents-sheet")).toBeNull();
   expect(document.documentElement.classList.contains("contents-open")).toBe(false);
 });
 
