@@ -9,6 +9,8 @@ interface Table {
   name: string;
   layer: Layer;
   holds: string;
+  // the one table the reader should look at first
+  focal?: boolean;
 }
 
 interface Stage {
@@ -18,13 +20,17 @@ interface Stage {
 }
 
 const STAGES: Stage[] = PUBLIC_EDITION ? [
-  { tables: [{ name: "alfred_observations", layer: "silver", holds: "Official vintages with publication timestamps" }],
-    method: "First prints by period and point-in-time observations" },
   { tables: [
+    { name: "alfred_observations", layer: "silver", holds: "Official vintages with their publication dates" },
+    { name: "spf_forecasts", layer: "silver", holds: "Survey medians and when each was released" },
+    { name: "release_calendar", layer: "silver", holds: "When each number is due" },
+  ], method: "Only what was public on each forecast date" },
+  { tables: [
+    { name: "arena", layer: "gold", holds: "Forecasts, intervals and scores against first prints", focal: true },
     { name: "revisions", layer: "gold", holds: "First prints and later published values" },
     { name: "gdp_nowcast", layer: "gold", holds: "Forecasts trained on earlier releases" },
-  ], method: "Checked economic tables exported to JSON" },
-  { tables: [{ name: "revisions, nowcast", layer: "web", holds: "The files this public website reads" }] },
+  ], method: "Checked and exported as files" },
+  { tables: [{ name: "arena, revisions, monitoring", layer: "web", holds: "The files this public website reads" }] },
 ] : [
   {
     tables: [
@@ -71,7 +77,7 @@ export function DataLineage() {
           <Fragment key={stage.tables[0]?.name}>
             <li className={`lineage-row${stage.tables.length > 1 ? " is-pair" : ""}`} style={{ animationDelay: `${i * 60}ms` }}>
               {stage.tables.map((t) => (
-                <div key={t.name} className={`lineage-table layer-${t.layer}`}>
+                <div key={t.name} className={`lineage-table layer-${t.layer}${t.focal ? " is-focal" : ""}`}>
                   <span className="lineage-layer">{t.layer}</span>
                   <span className="lineage-name">
                     {t.name.split("_").map((part, j) => (

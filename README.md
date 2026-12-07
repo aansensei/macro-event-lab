@@ -106,13 +106,7 @@ Official numbers get revised. Backtesting with today's revised values leaks info
 
 ## Architecture
 
-```
-Kalshi REST ─┐                    ┌─ silver/kalshi_markets.parquet
-ALFRED API ──┼─► raw (bronze) ──► ├─ silver/kalshi_candles.parquet ──► gold ──► web JSON ──► website
-             │   gzipped JSON,    └─ silver/alfred_observations.parquet
-             │   content-addressed
-             └── _manifest.jsonl (what, when, from where; API keys redacted)
-```
+![Raw responses are stored first, parsed into tables, replayed into results and exported as the files the website reads.](docs/images/data-layers.svg)
 
 - **Raw first:** every API response is saved before parsing, named by its SHA-256, so re-runs never duplicate files.
 - **Rebuildable:** `build` re-parses all raw files from scratch; it is deterministic and idempotent.

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 400" width="912" height="400" role="img" aria-labelledby="t d">
+<title id="t">Data layers</title>
+<desc id="d">Raw responses are stored first, parsed into silver tables, turned into gold results by replaying each forecast date, and exported as public files that the website reads. The forecast ledger is kept beside them in the repository.</desc>
+<style>
+    :root { --paper:#ffffff; --box:#ffffff; --ink:#062033; --muted:#3f5b6e; --line:#7d93a3; --hair:#dbe7ef; --soft:#f3f8fb; --accent:#0369a1; --tint:rgba(3,105,161,0.08); }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#0b0f14; --box:#111822; --ink:#f8fafc; --muted:#a6b4c6; --line:#64748b; --hair:#1e293b; --soft:#0f1620; --accent:#00d2ee; --tint:rgba(0,210,238,0.12); }
+    }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.14em; fill: var(--muted); }
+    .title { font-size: 20px; font-weight: 600; }
+    .name { font-size: 15px; font-weight: 600; }
+    .sub { font-size: 11px; fill: var(--muted); }
+    .tag { font-size: 9px; letter-spacing: 0.1em; fill: var(--muted); }
+    .label { font-size: 9px; letter-spacing: 0.1em; fill: var(--muted); }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1; }
+    .store { fill: var(--soft); stroke: var(--line); stroke-width: 1; }
+    .focal { fill: var(--tint); stroke: var(--accent); stroke-width: 1.5; }
+    .focal-text { fill: var(--accent); }
+    .tagbox { fill: none; stroke: var(--hair); stroke-width: 1; }
+    .wire { fill: none; stroke: var(--line); stroke-width: 1.25; }
+    .wire-optional { fill: none; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .head { fill: var(--line); }
+    .rule { stroke: var(--hair); stroke-width: 1; }
+</style>
+<rect width="912" height="400" fill="var(--paper)"/>
+<path d="M168 164 L198 164" class="wire"/>
+<polygon points="204,164 197,160 197,168" class="head"/>
+<path d="M348 164 L378 164" class="wire"/>
+<polygon points="384,164 377,160 377,168" class="head"/>
+<path d="M528 164 L558 164" class="wire"/>
+<polygon points="564,164 557,160 557,168" class="head"/>
+<path d="M708 164 L738 164" class="wire"/>
+<polygon points="744,164 737,160 737,168" class="head"/>
+<path d="M636 216 L636 246" class="wire"/>
+<polygon points="636,252 632,245 640,245" class="head"/>
+<path d="M708 292 L808 292 Q816 292 816 284 L816 222" class="wire"/>
+<polygon points="816,216 820,223 812,223" class="head"/>
+<text x="24" y="32" class="mono eyebrow" text-anchor="start">ARCHITECTURE</text>
+<text x="24" y="58" class="title" text-anchor="start">Every table can be rebuilt from what was downloaded</text>
+<rect x="24" y="112" width="144" height="104" rx="6" fill="var(--paper)"/>
+<rect x="24" y="112" width="144" height="104" rx="6" class="box"/>
+<rect x="36" y="122" width="50" height="14" rx="2" class="tagbox"/>
+<text x="42" y="132" class="mono tag" text-anchor="start">SOURCE</text>
+<text x="36" y="156" class="name" text-anchor="start">Public APIs</text>
+<text x="36" y="174" class="mono sub" text-anchor="start">ALFRED vintages</text>
+<text x="36" y="189" class="mono sub" text-anchor="start">release calendar</text>
+<text x="36" y="204" class="mono sub" text-anchor="start">survey medians</text>
+<rect x="204" y="112" width="144" height="104" rx="6" fill="var(--paper)"/>
+<rect x="204" y="112" width="144" height="104" rx="6" class="store"/>
+<rect x="216" y="122" width="50" height="14" rx="2" class="tagbox"/>
+<text x="222" y="132" class="mono tag" text-anchor="start">BRONZE</text>
+<text x="216" y="156" class="name" text-anchor="start">Raw responses</text>
+<text x="216" y="174" class="mono sub" text-anchor="start">gzipped JSON</text>
+<text x="216" y="189" class="mono sub" text-anchor="start">SHA-256 names</text>
+<text x="216" y="204" class="mono sub" text-anchor="start">keys redacted</text>
+<rect x="384" y="112" width="144" height="104" rx="6" fill="var(--paper)"/>
+<rect x="384" y="112" width="144" height="104" rx="6" class="store"/>
+<rect x="396" y="122" width="50" height="14" rx="2" class="tagbox"/>
+<text x="402" y="132" class="mono tag" text-anchor="start">SILVER</text>
+<text x="396" y="156" class="name" text-anchor="start">Typed tables</text>
+<text x="396" y="174" class="mono sub" text-anchor="start">Parquet</text>
+<text x="396" y="189" class="mono sub" text-anchor="start">one row per</text>
+<text x="396" y="204" class="mono sub" text-anchor="start">value and vintage</text>
+<rect x="564" y="112" width="144" height="104" rx="6" fill="var(--paper)"/>
+<rect x="564" y="112" width="144" height="104" rx="6" class="focal"/>
+<rect x="576" y="122" width="38" height="14" rx="2" class="tagbox"/>
+<text x="582" y="132" class="mono tag focal-text" text-anchor="start">GOLD</text>
+<text x="576" y="156" class="name" text-anchor="start">Replayed results</text>
+<text x="576" y="174" class="mono sub" text-anchor="start">forecasts, scores</text>
+<text x="576" y="189" class="mono sub" text-anchor="start">intervals,</text>
+<text x="576" y="204" class="mono sub" text-anchor="start">revisions</text>
+<rect x="744" y="112" width="144" height="104" rx="6" fill="var(--paper)"/>
+<rect x="744" y="112" width="144" height="104" rx="6" class="box"/>
+<rect x="756" y="122" width="50" height="14" rx="2" class="tagbox"/>
+<text x="762" y="132" class="mono tag" text-anchor="start">PUBLIC</text>
+<text x="756" y="156" class="name" text-anchor="start">Site files</text>
+<text x="756" y="174" class="mono sub" text-anchor="start">JSON, CSV,</text>
+<text x="756" y="189" class="mono sub" text-anchor="start">Parquet</text>
+<text x="756" y="204" class="mono sub" text-anchor="start">read by the site</text>
+<rect x="564" y="252" width="144" height="76" rx="6" fill="var(--paper)"/>
+<rect x="564" y="252" width="144" height="76" rx="6" class="focal"/>
+<rect x="576" y="262" width="50" height="14" rx="2" class="tagbox"/>
+<text x="582" y="272" class="mono tag focal-text" text-anchor="start">IN GIT</text>
+<text x="576" y="296" class="name" text-anchor="start">Forecast ledger</text>
+<text x="576" y="314" class="mono sub" text-anchor="start">hash chained</text>
+<line x1="24" y1="358" x2="888" y2="358" class="rule"/>
+<rect x="24" y="370" width="20" height="12" rx="2" class="box"/>
+<text x="52" y="380" class="mono sub" text-anchor="start">input or output</text>
+<rect x="180.5" y="370" width="20" height="12" rx="2" class="store"/>
+<text x="208.5" y="380" class="mono sub" text-anchor="start">stored layer</text>
+<rect x="316.9" y="370" width="20" height="12" rx="2" class="focal"/>
+<text x="344.9" y="380" class="mono sub" text-anchor="start">the evidence</text>
+</svg>
