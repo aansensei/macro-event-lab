@@ -26,10 +26,10 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 
 /* cards ease upward and gain a soft shadow under a mouse; touch screens keep them still */
 @media (hover: hover) {
-  :is(.headline-card, .note-card, .briefing-card, .score-card, .live-proof-card, .play-card, .public-card, .story-card, .journal-trouble) {
+  :is(.headline-card, .briefing-card, .score-card, .live-proof-card, .play-card, .public-card, .story-card) {
     transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.18s ease;
   }
-  :is(.headline-card, .note-card, .briefing-card, .score-card, .live-proof-card, .play-card, .public-card, .story-card, .journal-trouble):hover {
+  :is(.headline-card, .briefing-card, .score-card, .live-proof-card, .play-card, .public-card, .story-card):hover {
     transform: translateY(-3px);
     border-color: var(--accent);
     box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.45);

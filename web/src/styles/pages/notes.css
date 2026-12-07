@@ -3,8 +3,10 @@
 .notes-editorial-head { margin-bottom: 28px; }
 .notes-editorial-head h1 { margin-block: 6px 12px; }
 .notes-editorial-head .about-lead { max-width: 48ch; }
-.notes-editorial-rule { max-width: 70ch; line-height: 1.7; padding-left: 12px; border-left: 2px solid var(--accent); }
-.notes-featured { padding: clamp(14px, 3vw, 22px); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.notes-editorial-rule { position: relative; max-width: 70ch; line-height: 1.7; padding-top: 14px; }
+.notes-editorial-rule::before { content: ""; position: absolute; top: 0; left: 0; width: 32px; height: 2px; background: var(--accent); }
+.notes-featured { position: relative; padding: 18px 0 24px; border-top: 1px solid var(--text); border-bottom: 1px solid var(--border); }
+.notes-featured::before { content: ""; position: absolute; top: -2px; left: 0; width: 32px; height: 3px; background: var(--accent); }
 .notes-featured > .section-kicker { margin: 0 0 14px; }
 .notes-featured .note-card { border: 0; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .notes-featured .note-card.note-card-with-cover { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 24px; }
@@ -70,18 +72,16 @@
 .note-card {
   display: grid;
   gap: 10px;
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  background-color: var(--surface);
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
   min-width: 0;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
-.note-card:hover { border-color: var(--accent); background-color: var(--surface-hover); text-decoration: none; }
-.note-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note-card:hover { text-decoration: none; }
+.note-card .note-card-title { transition: color 0.18s ease; }
+.note-card:hover .note-card-title { color: var(--accent); }
+.note-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .note-card-top {
   display: flex;
   flex-wrap: wrap;
@@ -254,12 +254,11 @@
 
 /* about this note notice */
 .note-about {
-  margin-top: 44px;
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  background-color: var(--surface);
+  position: relative;
+  margin-top: 48px;
+  padding: 20px 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border);
   max-width: 68ch;
 }
 .note-about-lines {

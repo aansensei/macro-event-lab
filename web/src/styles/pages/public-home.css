@@ -1,15 +1,15 @@
 /* public edition home: a live nowcast card, three page cards, a note on the private market pages and the data credit */
 .public-home, .public-notice { max-width: 880px; }
-.home-notes { margin-block: 32px; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 14px; background: var(--surface); min-width: 0; }
+.home-notes { margin-block: 40px; padding: 18px 0 8px; border-top: 1px solid var(--text); border-bottom: 1px solid var(--border); min-width: 0; }
 .home-notes-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .home-notes-heading h2 { margin: 4px 0; }
 .home-notes-heading .section-kicker { margin: 0; }
 .home-notes-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
-.home-notes > .note-card { background: var(--bg); margin-top: 18px; }
+.home-notes > .note-card { margin-top: 14px; }
 .home-notes-recent { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.home-notes-recent a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); text-decoration: none; }
+.home-notes-recent a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
 .home-notes-recent a > span:first-child { grid-column: 1 / -1; }
-.home-notes-recent a:hover { border-color: var(--accent); }
+.home-notes-recent a:hover { color: var(--accent); }
 .home-notes-recent a:focus-visible, .home-notes-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) { .home-notes-recent { grid-template-columns: minmax(0, 1fr); } }
 .live-card {
@@ -51,7 +51,7 @@
 .public-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .public-card-title { font-weight: 600; color: var(--accent); }
 .public-card-question { font-size: 14px; line-height: 21px; color: var(--text-muted); }
-.public-note { margin-top: 40px; padding: 16px 18px; border-left: 2px solid var(--accent); background-color: var(--surface); border-radius: 0 8px 8px 0; }
+.public-note { margin-top: 40px; padding: 18px 0; border-top: 1px solid var(--text); border-bottom: 1px solid var(--border); }
 .public-note p { margin: 8px 0 0 0; color: var(--text-muted); line-height: 25px; max-width: 70ch; }
 .public-credit { margin-top: 32px; max-width: 70ch; line-height: 19px; }
 .public-notice p:not(.about-lead) { margin-top: 20px; line-height: 26px; }
