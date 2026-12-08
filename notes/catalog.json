@@ -51,6 +51,14 @@
       "image": "gdp-windows.jpg",
       "alt": "A researcher compares a longer and a shorter strip of observation cards.",
       "caption": "A longer history and a recent window answer different questions."
+    },
+    "2026-12-10_cpi_gasoline_check": {
+      "publishedDate": "2026-12-08",
+      "publishedAt": "2026-12-08T08:32:15Z",
+      "commit": "0000000",
+      "image": "cpi-gasoline-check.jpg",
+      "alt": "A researcher studies a level scale holding two price tags, beside a grocery basket and a locked notebook.",
+      "caption": "Two readings of the same month, written down before the release."
     }
   }
 }

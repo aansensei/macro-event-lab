@@ -116,7 +116,7 @@ describe("notesIndex", () => {
   it("orders by publication rather than the future release date and leaves its input unchanged", () => {
     const original = NOTES.map((note) => note.slug);
     const newest = sortNotes(NOTES, "newest");
-    expect(newest[0]!.publishedDate).toBe("2026-12-05");
+    expect(newest[0]!.publishedDate).toBe(NOTES.map((note) => note.publishedDate!).sort().at(-1));
     const gdp = newest.find((note) => note.target === "gdp")!;
     expect(gdp.releaseDate).toBe("2027-01-28");
     expect(gdp.publishedDate).toBe("2026-12-05");

@@ -24,12 +24,12 @@ Home also links the two most recent other articles without waiting for data API 
 Acknowledged result reviews can be linked from their matching release case once the first
 estimate has been revealed. See REVIEW_REMINDERS.md for completion metadata.
 
-The six current JPEG illustrations are each 768 by 341 pixels and below 60 KB. The article
+The seven current JPEG illustrations are each 768 by 341 pixels and below 60 KB. The article
 image is eager and high priority, with explicit dimensions to reserve its layout space.
 It is excluded from scroll reveal and the article has no entry fade. Cards reuse the exact
 same image URL, loading the first two eagerly and the rest lazily. Hover or focus on a card
 or neighbouring link warms its image request. Browser caching can therefore reuse the
 thumbnail when opening the article. No network strategy guarantees a zero-time first visit.
 
-The public build copies all six assets under `notes/`. Tests require every actual post to
+The public build copies all seven assets under `notes/`. Tests require every actual post to
 have its own existing, compact image and a publication date consistent with Chicago time.
