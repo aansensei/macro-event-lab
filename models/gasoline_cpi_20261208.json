@@ -1,0 +1,235 @@
+{
+  "recorded_at_utc": "2026-12-08T08:43:07Z",
+  "reference_period": "2026-11-01",
+  "status": "experiment outside the arena and the forecast ledger",
+  "gasoline_as_of": "2026-12-08",
+  "other_inputs_as_of": "2026-11-11",
+  "gasoline": {
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASREGW",
+    "series_sha256": "836d8f410f871e1d1fe45fe2d253a0affd18615e97d5469a2eeeabf9153b405d",
+    "readings_since_october_2026": [
+      [
+        "2026-10-05",
+        4.354
+      ],
+      [
+        "2026-10-12",
+        4.331
+      ],
+      [
+        "2026-10-19",
+        4.284
+      ],
+      [
+        "2026-10-26",
+        4.269
+      ],
+      [
+        "2026-11-02",
+        4.153
+      ],
+      [
+        "2026-11-09",
+        3.995
+      ],
+      [
+        "2026-11-16",
+        3.805
+      ],
+      [
+        "2026-11-23",
+        3.642
+      ],
+      [
+        "2026-11-30",
+        3.505
+      ]
+    ],
+    "november_input": {
+      "early": -3.168,
+      "late": -9.062
+    }
+  },
+  "november_forecasts_percent": {
+    "ridge_base": 0.2587,
+    "ridge_early": 0.1144,
+    "ridge_late": -0.0822,
+    "lasso_base": 0.2572,
+    "lasso_early": 0.1079,
+    "lasso_late": -0.089,
+    "lightgbm_base": 0.2433,
+    "lightgbm_early": 0.1627,
+    "lightgbm_late": -0.1769
+  },
+  "scored_months": {
+    "first": "2001-10-01",
+    "last": "2026-10-01",
+    "count": 298
+  },
+  "scores_percentage_points": {
+    "ridge_base": {
+      "all": {
+        "rmse": 0.3353,
+        "mae": 0.2348
+      },
+      "last_60": {
+        "rmse": 0.3143,
+        "mae": 0.2315
+      },
+      "last_36": {
+        "rmse": 0.238,
+        "mae": 0.1767
+      }
+    },
+    "ridge_early": {
+      "all": {
+        "rmse": 0.2258,
+        "mae": 0.162,
+        "dm_p_against_base": 0.0005
+      },
+      "last_60": {
+        "rmse": 0.2348,
+        "mae": 0.1665,
+        "dm_p_against_base": 0.003
+      },
+      "last_36": {
+        "rmse": 0.1735,
+        "mae": 0.1208,
+        "dm_p_against_base": 0.0279
+      }
+    },
+    "ridge_late": {
+      "all": {
+        "rmse": 0.2024,
+        "mae": 0.1449,
+        "dm_p_against_base": 0.0001
+      },
+      "last_60": {
+        "rmse": 0.1946,
+        "mae": 0.1424,
+        "dm_p_against_base": 0.0012
+      },
+      "last_36": {
+        "rmse": 0.1375,
+        "mae": 0.1008,
+        "dm_p_against_base": 0.0134
+      }
+    },
+    "lasso_base": {
+      "all": {
+        "rmse": 0.3194,
+        "mae": 0.226
+      },
+      "last_60": {
+        "rmse": 0.3169,
+        "mae": 0.2288
+      },
+      "last_36": {
+        "rmse": 0.2304,
+        "mae": 0.1711
+      }
+    },
+    "lasso_early": {
+      "all": {
+        "rmse": 0.2078,
+        "mae": 0.1511,
+        "dm_p_against_base": 0.0001
+      },
+      "last_60": {
+        "rmse": 0.2336,
+        "mae": 0.1652,
+        "dm_p_against_base": 0.0038
+      },
+      "last_36": {
+        "rmse": 0.1689,
+        "mae": 0.1204,
+        "dm_p_against_base": 0.0455
+      }
+    },
+    "lasso_late": {
+      "all": {
+        "rmse": 0.186,
+        "mae": 0.1334,
+        "dm_p_against_base": 0.0
+      },
+      "last_60": {
+        "rmse": 0.1851,
+        "mae": 0.1345,
+        "dm_p_against_base": 0.0013
+      },
+      "last_36": {
+        "rmse": 0.1119,
+        "mae": 0.09,
+        "dm_p_against_base": 0.0219
+      }
+    },
+    "lightgbm_base": {
+      "all": {
+        "rmse": 0.3215,
+        "mae": 0.2376
+      },
+      "last_60": {
+        "rmse": 0.3111,
+        "mae": 0.2267
+      },
+      "last_36": {
+        "rmse": 0.2359,
+        "mae": 0.1775
+      }
+    },
+    "lightgbm_early": {
+      "all": {
+        "rmse": 0.225,
+        "mae": 0.1629,
+        "dm_p_against_base": 0.0
+      },
+      "last_60": {
+        "rmse": 0.2236,
+        "mae": 0.168,
+        "dm_p_against_base": 0.0073
+      },
+      "last_36": {
+        "rmse": 0.155,
+        "mae": 0.1269,
+        "dm_p_against_base": 0.0564
+      }
+    },
+    "lightgbm_late": {
+      "all": {
+        "rmse": 0.208,
+        "mae": 0.1535,
+        "dm_p_against_base": 0.0
+      },
+      "last_60": {
+        "rmse": 0.2032,
+        "mae": 0.1538,
+        "dm_p_against_base": 0.0031
+      },
+      "last_36": {
+        "rmse": 0.1387,
+        "mae": 0.1105,
+        "dm_p_against_base": 0.0175
+      }
+    }
+  },
+  "base_variants_against_published_arena": {
+    "ridge": {
+      "compared": 298,
+      "largest_gap": 5e-05
+    },
+    "lasso": {
+      "compared": 298,
+      "largest_gap": 5e-05
+    },
+    "lightgbm": {
+      "compared": 297,
+      "largest_gap": 5e-05
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "polars": "2.2.0",
+    "lightgbm": "4.6.0"
+  }
+}
