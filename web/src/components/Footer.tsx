@@ -93,6 +93,7 @@ export function Footer({ dataThrough, onNavigate }: Props) {
             <h2 className="footer-head">Project</h2>
             <ul className="footer-list">
               <li><ExternalLink className="footer-link" href={REPO}>Source code</ExternalLink></li>
+              <li><ExternalLink className="footer-link" href={`${REPO}/tree/main/powerbi`}>Power BI report</ExternalLink></li>
               <li><button type="button" className="footer-link" onClick={() => onNavigate("notes")}>Economist's notes</button></li>
               <li><button type="button" className="footer-link" onClick={() => onNavigate("journal")}>Build journal</button></li>
               <li><ExternalLink className="footer-link" href={`${REPO}/issues`}>Report an issue</ExternalLink></li>

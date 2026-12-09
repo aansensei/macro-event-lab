@@ -28,3 +28,8 @@ it("shows a short educational notice and links to an expanded disclaimer on Abou
   expect(about).toContain('id="disclaimer-title"');
   expect(about).not.toContain('<details class="disclaimer"');
 });
+
+it("links the Power BI report folder from the project column", () => {
+  const html = renderToStaticMarkup(createElement(Footer, { dataThrough: null, onNavigate: vi.fn() }));
+  expect(html).toMatch(/<a[^>]*href="https:\/\/github\.com\/aansensei\/macro-event-lab\/tree\/main\/powerbi"[^>]*>Power BI report<span/);
+});
