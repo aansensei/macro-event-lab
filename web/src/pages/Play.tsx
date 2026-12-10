@@ -4,6 +4,7 @@ import { ArenaPending } from "../components/ArenaPending";
 import { Icon } from "../components/Icon";
 import { PageGuide } from "../components/PageGuide";
 import { ResourceError } from "../components/ResourceError";
+import { PandemicNote } from "../components/PandemicNote";
 import { RailPage, type RailSection } from "../components/SectionRail";
 import { ARENA_NOT_BUILT, loadArena, type ArenaTarget } from "../data/arena";
 import { useResource } from "../hooks/useResource";
@@ -263,6 +264,7 @@ export function Play() {
                 </tbody>
               </table>
             </div>
+            <PandemicNote target={activeRound.target} period={activeRound.period} />
             <div className="play-actions">
               <button type="button" className="play-btn" onClick={handleNextRound}>Next round</button>
             </div>

@@ -19,6 +19,7 @@ import { EconomicPeriods } from "../components/EconomicPeriods";
 import { ResourceError } from "../components/ResourceError";
 import { Select } from "../components/Select";
 import { TargetSwitch } from "../components/TargetSwitch";
+import { PandemicNote } from "../components/PandemicNote";
 import { WindowToggle } from "../components/WindowToggle";
 import { ARENA_NOT_BUILT, loadArena, type ArenaWindow, type TargetId } from "../data/arena";
 import { useResource } from "../hooks/useResource";
@@ -76,6 +77,7 @@ export function Arena() {
         <h2 className="t-h3" id="arena-history">First published number against forecasts</h2>
         {contestant && <div className="arena-contestant-select"><Select label="Chart contestant" value={contestant.id} options={data.contestants.map((entry) => ({ value: entry.id, label: entry.label }))} onChange={setContestant} /></div>}
         <ArenaChart key={`${target.id}:${contestant?.id ?? "none"}`} target={target} points={data.forecasts.filter((point) => point.target === target.id)} contestant={contestant} />
+        <PandemicNote target={target.id} />
       </section>
       <LeakageTable contestants={data.contestants} leakage={data.leakage} />
       <LiveForecast target={target} contestants={data.contestants} rows={data.live} />
