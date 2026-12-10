@@ -7,7 +7,7 @@ from datetime import date
 import numpy as np
 import polars as pl
 
-from macro_event_lab.arena import conformal, contestants, yield_curve
+from macro_event_lab.arena import conformal, contestants, gasoline, yield_curve
 from macro_event_lab.arena.ensemble import add_ensemble
 from macro_event_lab.arena.targets import data_as_of
 
@@ -105,6 +105,14 @@ def run_walk_forward(
         training_periods = [r["period"] for r in target_origins.iter_rows(named=True)
                             if r["period"] in truth and r["period"] in features]
         yield_x = np.vstack([extended[p] for p in training_periods]) if training_periods else None
+        gas_extended = (
+            gasoline.extend_features(observations, target_origins, features)
+            if target == "cpi" else {}
+        )
+        gas_x = (
+            np.vstack([gas_extended[p] for p in training_periods])
+            if target == "cpi" and training_periods else None
+        )
         for origin in target_origins.iter_rows(named=True):
             period, made_on = origin["period"], origin["made_on"]
             if period not in truth:
@@ -116,6 +124,10 @@ def run_walk_forward(
             if yield_x is not None and period in extended:
                 forecasts["yield_ridge"] = yield_curve.forecast(
                     yield_x, train_y, train_release, train_made_on, extended[period], made_on,
+                )
+            if gas_x is not None and period in gas_extended:
+                forecasts["gas_ridge"] = gasoline.forecast(
+                    gas_x, train_y, train_release, train_made_on, gas_extended[period], made_on,
                 )
             for name, value in forecasts.items():
                 if value is None:

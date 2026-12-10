@@ -23,13 +23,13 @@ What the public site shows:
 - **Revisions:** how the first published CPI, payrolls and GDP numbers changed later.
 - **GDP nowcast:** a live nowcast built only from data that was public before each release.
 - **Data status:** the age of each source and the quality checks that ran.
-- **Forecast arena:** professional forecasters, classical models and pinned zero-shot models, scored point in time against the first published number. The additional contestants include an online ensemble, a separate ridge with the yield spread and LightGBM. Chronos-2 and TimesFM 2.5 have separate all-period and post-proxy windows and a cutoff audit. GDP growth also has the survey median. The rules and dated roster additions are in [`pipeline/EVAL_PROTOCOL.md`](pipeline/EVAL_PROTOCOL.md).
+- **Forecast arena:** professional forecasters, classical models and pinned zero-shot models, scored point in time against the first published number. The additional contestants include an online ensemble, a separate ridge with the yield spread, a CPI ridge with early gasoline prices and LightGBM. Chronos-2 and TimesFM 2.5 have separate all-period and post-proxy windows and a cutoff audit. GDP growth also has the survey median. The rules and dated roster additions are in [`pipeline/EVAL_PROTOCOL.md`](pipeline/EVAL_PROTOCOL.md).
 - **Next releases:** the scheduled CPI, jobs and GDP releases with available live forecasts, a countdown, a calendar file and a news feed, and each eligible contestant's chance, estimated from its own recent errors, that the number ends above a chosen level. Recorded author forecasts link to their reasoning notes.
 - **Reactions:** how the 2 and 10 year Treasury yields moved on release days against the size of the surprise, described and never read as a cause.
 - **Live proof:** the forecast ledger (each row hashed with the one before it), the time of the last data refresh and the next release, each linked to its evidence.
 - **Dated model run:** [LightGBM training evidence](docs/TRAINING_RUN.md), with 36 refitted evaluation points, matched naive comparisons and three fixed release forecasts. The monitoring page preserves the snapshot and its schedule warnings alongside the daily results.
 - **Training review:** a [separately recorded 120-point replay](docs/TRAINING_REVIEW.md) checks the exact publication clock, shows forty-origin and latest-twelve diagnostics together and adds 90 percent conformal ranges. The original run and first forecast records remain available. The payroll note also has a dated outcome addition with its original reasoning hash preserved.
-- **Gasoline test:** [one pump price input in the CPI models](docs/GASOLINE_TEST.md), tried on past months and recorded before the November 2026 release. It is outside the arena and the ledger.
+- **Gasoline test:** [one pump price input in the CPI models](docs/GASOLINE_TEST.md), tried on past months and recorded before the November 2026 release. The early ridge variant is now a CPI arena contestant (`gas_ridge`); the 8 December record stays outside the ledger.
 - **Forecast drivers:** [signed LightGBM contributions](docs/FORECAST_EXPLANATIONS.md) explain each reviewed release forecast with an additive chart and the actual transformed inputs. A hash-matched retrospective replay reproduces the fixed points; it does not change the forecasts or establish economic causes.
 - **Automatic release cycle:** [daily LightGBM checks](docs/AUTOMATIC_LIGHTGBM.md) issue one forecast per new eligible target period, saving the fitted trees, inputs and signed contributions together. Existing ledger points stay fixed; stale sources or missing release dates withhold a new fit.
 - **Economist's notes:** a prediction and its reasoning written before a release and never edited afterwards, and a **build journal** of what went wrong and how it was fixed.
@@ -73,6 +73,7 @@ Every classical fit uses only data public on the forecast date and is refit at e
 | Survey median | Median forecast of the Survey of Professional Forecasters | GDP |
 | Online ensemble | Weights experts by errors already public at the origin | GDP, inflation, payrolls |
 | Ridge with yield spread | A separate ridge with the last public 10 year minus 2 year yield spread | GDP, inflation, payrolls |
+| Ridge with gasoline | A separate CPI ridge with the early weekly gasoline price surprise | Inflation |
 | LightGBM | Small boosted trees with the L2 penalty chosen by an inner walk forward | GDP, inflation, payrolls |
 | Chronos-2 and TimesFM 2.5 | Pinned pretrained models, zero-shot medians on regular first-print histories | GDP, inflation, payrolls |
 | Author | A point and reasoning recorded before publication, scored prospectively only | Recorded releases only |
@@ -226,6 +227,7 @@ $env:VITE_EDITION = "public"; npm run dev
 | `ingest spf [--refresh]` | Save approved median level and growth workbooks plus the official survey publication calendar |
 | `ingest kalshi [--series ...] [--since YYYY-MM-DD] [--max-markets N] [--period 1/60/1440]` | Download markets and candlesticks |
 | `ingest yields [--series ...]` | Download daily 2 and 10 year Treasury yields (FRED `DGS2`, `DGS10`); each close counts as known at the end of its New York day |
+| `ingest gasoline [--series ...]` | Download weekly US regular retail gasoline prices (FRED `GASREGW`); each weekly reading counts as public the day after its date |
 | `ingest french` | Download daily returns of the 12 industry portfolios and the market factor from the Kenneth R. French Data Library (kept local until permission to show them) |
 | `ingest releases` | Download CPI, jobs and GDP release dates (FRED); FOMC dates come from `pipeline/src/macro_event_lab/seeds/` |
 | `build` | Rebuild silver tables from raw, then gold tables (contract prices, implied distributions, stats, surprises), then the website JSON in `data/web/` |

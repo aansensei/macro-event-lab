@@ -31,12 +31,14 @@ KINDS = {
     "factor_ridge": "classical", "lasso": "classical", "spf": "human",
     "ensemble": "classical",
     "yield_ridge": "classical",
+    "gas_ridge": "classical",
 }
 LABELS = {
     "naive": "Naive", "ar": "Autoregression", "ridge": "Ridge",
     "factor_ridge": "Factors and ridge", "lasso": "LASSO", "spf": "Professional forecasters",
     "ensemble": "Online ensemble",
     "yield_ridge": "Ridge with yield spread",
+    "gas_ridge": "Ridge with gasoline",
 }
 NOTES = {
     "naive": "Repeats the previous first published number.",
@@ -49,6 +51,9 @@ NOTES = {
                  "already public, then averages their forecasts."),
     "yield_ridge": ("A separate ridge using the same indicators plus the last common day's "
                     "10 year minus 2 year Treasury yield, published before the origin."),
+    "gas_ridge": ("A separate CPI ridge using the same indicators plus the early weekly "
+                  "gasoline price surprise public on the forecast date. Added on 10 December 2026, "
+                  "after the past results had been seen."),
 }
 
 

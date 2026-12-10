@@ -1,6 +1,6 @@
 # Gasoline in the CPI forecast
 
-A test recorded on 8 December 2026, before the November consumer price release. It is outside the arena and outside the forecast ledger, and no recorded forecast changes.
+A test recorded on 8 December 2026, before the November consumer price release. That 8 December record stays outside the forecast ledger and changes no recorded forecast. On 10 December 2026 the early ridge variant was added to the arena for CPI as Ridge with gasoline (`gas_ridge`), documented in [`pipeline/EVAL_PROTOCOL.md`](../pipeline/EVAL_PROTOCOL.md).
 
 ## Question
 

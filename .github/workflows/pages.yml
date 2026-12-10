@@ -86,6 +86,7 @@ jobs:
           set -euo pipefail
           python -m macro_event_lab ingest releases
           python -m macro_event_lab ingest alfred
+          python -m macro_event_lab ingest gasoline || echo "Gasoline download failed; the gasoline contestant is left out of this build"
           if python -m macro_event_lab ingest yields; then
             echo "yields_failed=false" >> "$GITHUB_OUTPUT"
           else

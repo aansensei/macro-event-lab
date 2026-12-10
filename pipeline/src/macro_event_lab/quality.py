@@ -16,8 +16,8 @@ import duckdb
 import polars as pl
 
 QUARTERLY_SERIES = ("GDPC1",)
-# daily market series skip weekends and holidays by design, so they have no expected calendar
-DAILY_SERIES = ("DGS2", "DGS10")  # every other ALFRED series here is monthly
+# daily and weekly FRED series do not follow a monthly calendar, so they are skipped below
+DAILY_SERIES = ("DGS2", "DGS10", "GASREGW")  # every other ALFRED series here is monthly
 
 
 @dataclass(frozen=True)
@@ -104,7 +104,7 @@ CHECKS: list[Check] = [
         severity="warn",
         description=(
             "every month (quarter for GDP) between a series' first and last observation has a "
-            "value in the current vintage; daily yields are not checked"
+            "value in the current vintage; daily yields and weekly gasoline are not checked"
         ),
         sql=f"""
             WITH cur AS (

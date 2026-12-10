@@ -55,6 +55,16 @@ def cmd_ingest_yields(args: argparse.Namespace) -> None:
             print(f"FRED {series_id}: {rows:,} daily rows")
 
 
+def cmd_ingest_gasoline(args: argparse.Namespace) -> None:
+    paths = config.get_paths()
+    key = config.fred_api_key()
+    series = args.series or list(config.GASOLINE_SERIES)
+    with RateLimitedClient(config.FRED_BASE_URL, config.FRED_RPS) as client:
+        for series_id in series:
+            rows = fred_daily.ingest_daily(client, paths.raw, series_id, key)
+            print(f"FRED {series_id}: {rows:,} weekly rows")
+
+
 def cmd_ingest_french(_args: argparse.Namespace) -> None:
     paths = config.get_paths()
     with RateLimitedClient(config.FRENCH_BASE_URL, config.FRENCH_RPS, accept="*/*") as client:
@@ -374,6 +384,12 @@ def main(argv: list[str] | None = None) -> None:
     p_yields = ingest_sub.add_parser("yields", help="daily Treasury yields from FRED")
     p_yields.add_argument("--series", nargs="*", help="series ids (default: config.YIELD_SERIES)")
     p_yields.set_defaults(func=cmd_ingest_yields)
+
+    p_gasoline = ingest_sub.add_parser("gasoline", help="weekly retail gasoline prices from FRED")
+    p_gasoline.add_argument(
+        "--series", nargs="*", help="series ids (default: config.GASOLINE_SERIES)"
+    )
+    p_gasoline.set_defaults(func=cmd_ingest_gasoline)
 
     p_french = ingest_sub.add_parser(
         "french", help="daily industry and market returns from the Kenneth French Data Library"

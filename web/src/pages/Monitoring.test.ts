@@ -49,6 +49,7 @@ it("names periods and joins neighbouring flagged windows into one stretch", () =
   expect(referenceLabel("2020-04-01", true)).toBe("2020 Q2");
   expect(referenceLabel("2020-04-01", false)).toBe("Apr 2020");
   expect(contestantName("foundation_a")).toBe("Chronos-2");
+  expect(contestantName("gas_ridge")).toBe("Ridge with gasoline");
   expect(contestantName("something_new")).toBe("something_new");
   const windows = [true, true, false, true].map((flag, index) => coverRow(`2020-0${index + 1}-01`, flag));
   const stretches = flaggedStretches(windows);

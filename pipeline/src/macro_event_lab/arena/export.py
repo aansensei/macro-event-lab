@@ -10,7 +10,14 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-from macro_event_lab.arena import calibration, conformal, contestants, metrics, yield_curve
+from macro_event_lab.arena import (
+    calibration,
+    conformal,
+    contestants,
+    gasoline,
+    metrics,
+    yield_curve,
+)
 from macro_event_lab.arena.ensemble import ensemble_forecast
 from macro_event_lab.arena.harness import (
     origin_forecasts,
@@ -32,7 +39,7 @@ SCHEMA_VERSION = 1
 LEVEL = 0.9
 DIGITS = 4
 ORDER = ("naive", "ar", "ridge", "factor_ridge", "lasso", "ensemble", "spf", "yield_ridge",
-         "foundation_a", "foundation_b", "lightgbm")
+         "gas_ridge", "foundation_a", "foundation_b", "lightgbm")
 NESTED_PAIRS = (("naive", "ar"), ("ar", "ridge"))
 REGIMES = (
     ("2000_2009", "2000 to 2009", 2000, 2009),
@@ -274,6 +281,13 @@ def _live(
                 np.vstack([extended[p] for p in train_periods]), train_y,
                 train_release, train_made_on, current[period], information_date,
             )
+            if target == "cpi":
+                gas_hist = gasoline.extend_features(observations, historical_origins, _hist)
+                gas_now = gasoline.extend_features(observations, live_origin, {period: x_now})
+                raw["gas_ridge"] = gasoline.forecast(
+                    np.vstack([gas_hist[p] for p in train_periods]), train_y,
+                    train_release, train_made_on, gas_now[period], information_date,
+                )
         if forecasts is not None:
             raw["ensemble"] = ensemble_forecast(forecasts, target, period, information_date, raw)
         values = {name: _round(raw[name]) for name in ORDER if raw.get(name) is not None}

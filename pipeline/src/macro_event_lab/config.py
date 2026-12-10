@@ -78,6 +78,11 @@ YIELD_SERIES: dict[str, str] = {
     "DGS10": "10-year Treasury constant maturity yield, daily",
 }
 
+# Weekly retail gasoline price from FRED's current vintage, not a past vintage archive.
+GASOLINE_SERIES: dict[str, str] = {
+    "GASREGW": "US regular all formulations retail gasoline price, weekly",
+}
+
 
 
 @dataclass(frozen=True)

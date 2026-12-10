@@ -5,7 +5,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export const CONTESTANT_NAMES: Record<string, string> = {
   naive: "Naive", ar: "Autoregression", ridge: "Ridge", factor_ridge: "Factors and ridge", lasso: "LASSO",
   ensemble: "Online ensemble", spf: "Professional forecasters", yield_ridge: "Ridge with yield spread",
-  foundation_a: "Chronos-2", foundation_b: "TimesFM 2.5", lightgbm: "LightGBM",
+  gas_ridge: "Ridge with gasoline", foundation_a: "Chronos-2", foundation_b: "TimesFM 2.5", lightgbm: "LightGBM",
 };
 
 export const GROUP_NAMES: Record<string, string> = {
