@@ -67,6 +67,14 @@
       "image": "payroll-reasons.jpg",
       "alt": "Flat editorial illustration of a researcher holding a magnifying glass to study a falling line chart on a framed board.",
       "caption": "Examining why the November 2026 payroll forecast stayed positive while the first published estimate fell to minus 6,000 jobs."
+    },
+    "2026-12-10_cpi_november_review": {
+      "publishedDate": "2026-12-10",
+      "publishedAt": "2026-12-10T19:15:45Z",
+      "commit": "0000000",
+      "image": "cpi-november-review.jpg",
+      "alt": "Flat vector illustration on a pale blue background showing a researcher with long silver blue hair in a navy jacket, purple top, and navy trousers comparing an opened teal envelope with a long blank cream receipt, flanked by a teal fuel pump nozzle on the left and a closed orange notebook with a padlock on the right.",
+      "caption": "Comparing the published release against a fuel drop and the locked forecast record."
     }
   }
 }

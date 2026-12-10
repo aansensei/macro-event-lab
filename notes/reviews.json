@@ -9,6 +9,15 @@
       "note_path": "notes/2026-12-04_payrolls_november_review.md",
       "note_sha256": "3123e1aeb13d65ae119df236b16408580a9d9efcdbb451406186f6631299a0a0",
       "reviewed_at_utc": "2026-12-05T08:00:08Z"
+    },
+    {
+      "target": "cpi",
+      "reference_period": "2026-11-01",
+      "release_date": "2026-12-10",
+      "first_print": -0.1,
+      "note_path": "notes/2026-12-10_cpi_november_review.md",
+      "note_sha256": "6993e9040dae1d40211c85e122b5f9a8251f81c2b2ef037c17037c55eaf94a60",
+      "reviewed_at_utc": "2026-12-10T19:15:45Z"
     }
   ]
 }

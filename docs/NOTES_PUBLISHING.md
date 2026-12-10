@@ -24,7 +24,7 @@ Home also links the two most recent other articles without waiting for data API 
 Acknowledged result reviews can be linked from their matching release case once the first
 estimate has been revealed. See REVIEW_REMINDERS.md for completion metadata.
 
-The eight current JPEG illustrations are each 768 by 341 pixels and below 60 KB. The article
+The nine current JPEG illustrations are each 768 by 341 pixels and below 60 KB. The article
 image is eager and high priority, with explicit dimensions to reserve its layout space.
 It is excluded from scroll reveal and the article has no entry fade. Cards reuse the exact
 same image URL, loading the first two eagerly and the rest lazily. Hover or focus on a card
