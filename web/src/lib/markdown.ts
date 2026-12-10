@@ -42,6 +42,15 @@ function parseHeading(line: string): { level: 1 | 2 | 3 | 4; text: string } | nu
   return { level: hashes.length as 1 | 2 | 3 | 4, text };
 }
 
+function parseNoteImage(line: string): { alt: string; path: string } | null {
+  const match = /^\s*!\[([^\]]+)\]\((notes\/[A-Za-z0-9._/-]+\.(?:svg|jpg|png))\)\s*$/i.exec(line);
+  if (!match) return null;
+  const alt = (match[1] ?? "").trim();
+  const path = match[2] ?? "";
+  if (!alt || path.includes("..")) return null;
+  return { alt, path };
+}
+
 function splitTableRow(line: string): string[] {
   const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
   return trimmed.split("|").map((cell) => cell.trim());
@@ -74,6 +83,7 @@ function isBlockStart(lines: string[], index: number): boolean {
   const line = lines[index] ?? "";
   if (line.trim() === "") return true;
   if (parseHeading(line)) return true;
+  if (parseNoteImage(line)) return true;
   if (isHorizontalRule(line)) return true;
   if (matchListLine(line)) return true;
   const next = lines[index + 1];
@@ -98,6 +108,18 @@ export function renderInline(text: string, keyPrefix = "in"): ReactNode[] {
         nodes.push(createElement("code", { key: nextKey(), className: "note-code mono" }, text.slice(cursor + 1, end)));
         cursor = end + 1;
         continue;
+      }
+    }
+
+    if (ch === "!" && text[cursor + 1] === "[") {
+      const closeBracket = text.indexOf("]", cursor + 2);
+      if (closeBracket > cursor + 2 && text[closeBracket + 1] === "(") {
+        const closeParen = text.indexOf(")", closeBracket + 2);
+        if (closeParen > closeBracket + 1) {
+          nodes.push(text.slice(cursor, closeParen + 1));
+          cursor = closeParen + 1;
+          continue;
+        }
       }
     }
 
@@ -163,7 +185,7 @@ export function renderInline(text: string, keyPrefix = "in"): ReactNode[] {
     }
 
     let nextSpecial = cursor + 1;
-    while (nextSpecial < text.length && !"`[*_".includes(text[nextSpecial] ?? "")) {
+    while (nextSpecial < text.length && !"`![*_".includes(text[nextSpecial] ?? "")) {
       nextSpecial++;
     }
     nodes.push(text.slice(cursor, nextSpecial));
@@ -212,6 +234,21 @@ export function renderMarkdown(source: string): ReactNode[] {
         props.className = "note-h4";
       }
       blocks.push(createElement(tag, props, ...renderInline(heading.text, `h-${blockIndex}`)));
+      i++;
+      continue;
+    }
+
+    const image = parseNoteImage(line);
+    if (image) {
+      const src = `${import.meta.env.BASE_URL}${image.path}`;
+      blocks.push(
+        createElement(
+          "figure",
+          { key: `b-${blockIndex++}` },
+          createElement("img", { src, alt: image.alt, loading: "lazy" }),
+          createElement("figcaption", null, image.alt),
+        ),
+      );
       i++;
       continue;
     }

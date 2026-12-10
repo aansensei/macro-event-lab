@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 400" width="768" height="400" role="img" aria-label="First published nonfarm payrolls against model forecasts from November 2024 to November 2026">
+<rect x="0" y="0" width="768" height="400" fill="#ffffff"/>
+<text x="72" y="25" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a2b3c">Monthly nonfarm payrolls: first print against model forecasts</text>
+<text x="72" y="43" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">November 2024 to November 2026, thousands of jobs (November 2026 models from public ledger)</text>
+<rect x="579.2" y="76" width="64.8" height="262" fill="#fdebd8" opacity="0.78"/>
+<text x="611.6" y="92" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9a4212">Miss</text>
+<line x1="72" y1="338.0" x2="634" y2="338.0" stroke="#e5ebf0" stroke-width="1"/>
+<text x="62" y="342.0" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">-150</text>
+<line x1="72" y1="308.9" x2="634" y2="308.9" stroke="#e5ebf0" stroke-width="1"/>
+<text x="62" y="312.9" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">-100</text>
+<line x1="72" y1="279.8" x2="634" y2="279.8" stroke="#e5ebf0" stroke-width="1"/>
+<line x1="72" y1="250.7" x2="634" y2="250.7" stroke="#9aa8b6" stroke-width="1.4"/>
+<text x="62" y="254.7" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">0</text>
+<line x1="72" y1="221.6" x2="634" y2="221.6" stroke="#e5ebf0" stroke-width="1"/>
+<line x1="72" y1="192.4" x2="634" y2="192.4" stroke="#e5ebf0" stroke-width="1"/>
+<text x="62" y="196.4" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">+100</text>
+<line x1="72" y1="163.3" x2="634" y2="163.3" stroke="#e5ebf0" stroke-width="1"/>
+<line x1="72" y1="134.2" x2="634" y2="134.2" stroke="#e5ebf0" stroke-width="1"/>
+<text x="62" y="138.2" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">+200</text>
+<line x1="72" y1="105.1" x2="634" y2="105.1" stroke="#e5ebf0" stroke-width="1"/>
+<line x1="72" y1="76.0" x2="634" y2="76.0" stroke="#e5ebf0" stroke-width="1"/>
+<text x="62" y="80.0" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">+300</text>
+<text x="18" y="207.0" text-anchor="middle" transform="rotate(-90 18 207.0)" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1a2b3c">Thousands of jobs</text>
+<line x1="72" y1="338" x2="634" y2="338" stroke="#8c9ba8" stroke-width="1"/>
+<line x1="72" y1="76" x2="72" y2="338" stroke="#8c9ba8" stroke-width="1"/>
+<line x1="72.0" y1="338" x2="72.0" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="72.0" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Nov 24</text>
+<line x1="165.7" y1="338" x2="165.7" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="165.7" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Mar 25</text>
+<line x1="259.3" y1="338" x2="259.3" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="259.3" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Jul 25</text>
+<line x1="353.0" y1="338" x2="353.0" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="353.0" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Nov 25</text>
+<line x1="446.7" y1="338" x2="446.7" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="446.7" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Mar 26</text>
+<line x1="540.3" y1="338" x2="540.3" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="540.3" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Jul 26</text>
+<line x1="634.0" y1="338" x2="634.0" y2="343" stroke="#8c9ba8" stroke-width="1"/>
+<text x="634.0" y="358" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Nov 26</text>
+<text x="353.0" y="388" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1a2b3c">Reference month</text>
+<polygon points="72.0,161.6 95.4,118.5 118.8,101.6 142.2,138.5 165.7,147.5 189.1,117.9 212.5,130.0 235.9,134.9 259.3,146.9 282.8,167.1 306.2,177.2 329.6,179.6 329.6,198.6 306.2,237.9 282.8,208.2 259.3,203.2 235.9,207.2 212.5,212.7 189.1,214.5 165.7,211.7 142.2,267.9 118.8,213.6 95.4,198.3 72.0,243.7" fill="#1f8a83" opacity="0.14"/>
+<polygon points="376.4,178.5 399.8,172.3 423.2,175.0 446.7,202.6 470.1,147.0 493.5,141.7 516.9,150.5 540.3,155.1 563.8,170.2 587.2,156.3 610.6,197.9 634.0,152.7 634.0,197.8 610.6,233.8 587.2,211.7 563.8,264.1 540.3,227.9 516.9,224.2 493.5,207.9 470.1,196.8 446.7,304.2 423.2,204.1 399.8,221.6 376.4,213.4" fill="#1f8a83" opacity="0.14"/>
+<polyline fill="none" stroke="#6b7c8f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,4" points="72.0,243.7 95.4,118.5 118.8,101.6 142.2,167.4 165.7,162.8 189.1,117.9 212.5,147.6 235.9,169.7 259.3,165.1 282.8,208.2 306.2,237.9 329.6,181.4"/>
+<polyline fill="none" stroke="#6b7c8f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,4" points="376.4,213.4 399.8,221.6 423.2,175.0 446.7,304.2 470.1,147.0 493.5,183.7 516.9,150.5 540.3,217.5 563.8,264.1 587.2,156.3 610.6,233.8 634.0,154.6"/>
+<polyline fill="none" stroke="#1f8a83" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" points="72.0,198.1 95.4,192.5 118.8,195.6 142.2,218.3 165.7,197.0 189.1,210.6 212.5,200.4 235.9,197.3 259.3,183.8 282.8,202.4 306.2,197.7 329.6,198.6"/>
+<polyline fill="none" stroke="#1f8a83" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" points="376.4,194.0 399.8,182.9 423.2,202.1 446.7,235.8 470.1,162.7 493.5,152.7 516.9,223.8 540.3,181.7 563.8,189.0 587.2,211.7 610.6,209.3 634.0,162.9"/>
+<polyline fill="none" stroke="#e0722f" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" points="72.0,198.6 95.4,198.3 118.8,198.0 142.2,197.9 165.7,197.8 189.1,197.5 212.5,197.4 235.9,197.3 259.3,197.2 282.8,197.2 306.2,197.3 329.6,197.3"/>
+<polyline fill="none" stroke="#e0722f" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" points="376.4,197.7 399.8,197.7 423.2,204.1 446.7,242.5 470.1,161.9 493.5,166.7 516.9,211.3 540.3,155.1 563.8,197.9 587.2,197.8 610.6,197.9 634.0,197.8"/>
+<polyline fill="none" stroke="#0f2742" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="72.0,118.5 95.4,101.6 118.8,167.4 142.2,162.8 165.7,117.9 189.1,147.6 212.5,169.7 235.9,165.1 259.3,208.2 282.8,237.9 306.2,181.4 329.6,311.8"/>
+<polyline fill="none" stroke="#0f2742" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="376.4,221.6 399.8,175.0 423.2,304.2 446.7,147.0 470.1,183.7 493.5,150.5 516.9,217.5 540.3,264.1 563.8,156.3 587.2,233.8 610.6,154.6 634.0,254.2"/>
+<circle cx="72.0" cy="118.5" r="2.6" fill="#0f2742"/>
+<circle cx="95.4" cy="101.6" r="2.6" fill="#0f2742"/>
+<circle cx="118.8" cy="167.4" r="2.6" fill="#0f2742"/>
+<circle cx="142.2" cy="162.8" r="2.6" fill="#0f2742"/>
+<circle cx="165.7" cy="117.9" r="2.6" fill="#0f2742"/>
+<circle cx="189.1" cy="147.6" r="2.6" fill="#0f2742"/>
+<circle cx="212.5" cy="169.7" r="2.6" fill="#0f2742"/>
+<circle cx="235.9" cy="165.1" r="2.6" fill="#0f2742"/>
+<circle cx="259.3" cy="208.2" r="2.6" fill="#0f2742"/>
+<circle cx="282.8" cy="237.9" r="2.6" fill="#0f2742"/>
+<circle cx="306.2" cy="181.4" r="2.6" fill="#0f2742"/>
+<circle cx="329.6" cy="311.8" r="2.6" fill="#0f2742"/>
+<circle cx="376.4" cy="221.6" r="2.6" fill="#0f2742"/>
+<circle cx="399.8" cy="175.0" r="2.6" fill="#0f2742"/>
+<circle cx="423.2" cy="304.2" r="2.6" fill="#0f2742"/>
+<circle cx="446.7" cy="147.0" r="2.6" fill="#0f2742"/>
+<circle cx="470.1" cy="183.7" r="2.6" fill="#0f2742"/>
+<circle cx="493.5" cy="150.5" r="2.6" fill="#0f2742"/>
+<circle cx="516.9" cy="217.5" r="2.6" fill="#0f2742"/>
+<circle cx="540.3" cy="264.1" r="2.6" fill="#0f2742"/>
+<circle cx="563.8" cy="156.3" r="2.6" fill="#0f2742"/>
+<circle cx="587.2" cy="233.8" r="2.6" fill="#0f2742"/>
+<circle cx="610.6" cy="154.6" r="2.6" fill="#0f2742"/>
+<circle cx="634.0" cy="254.2" r="4.2" fill="#0f2742"/>
+<line x1="634.0" y1="192.4" x2="634.0" y2="254.2" stroke="#e0722f" stroke-width="2" stroke-dasharray="3,2"/>
+<polygon points="634.0,186.4 640.0,192.4 634.0,198.4 628.0,192.4" fill="#e0722f" stroke="#0f2742" stroke-width="1.5"/>
+<text x="646.0" y="196.4" text-anchor="start" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b34d12">My forecast: +100</text>
+<text x="646.0" y="227.3" text-anchor="start" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4f6070">Miss: 106k</text>
+<text x="646.0" y="258.2" text-anchor="start" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f2742">First print: -6</text>
+<line x1="72" y1="62" x2="90" y2="62" stroke="#0f2742" stroke-width="2.6"/>
+<circle cx="81" cy="62" r="2.6" fill="#0f2742"/>
+<text x="96" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">First print</text>
+<line x1="168" y1="62" x2="186" y2="62" stroke="#1f8a83" stroke-width="2.2"/>
+<text x="192" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">Ridge</text>
+<line x1="238" y1="62" x2="256" y2="62" stroke="#e0722f" stroke-width="2.2"/>
+<text x="262" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">LASSO</text>
+<line x1="314" y1="62" x2="332" y2="62" stroke="#6b7c8f" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="338" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">Naive</text>
+<rect x="384" y="56" width="16" height="12" fill="#1f8a83" opacity="0.24"/>
+<text x="406" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">Model spread</text>
+<polygon points="506,57.0 511.0,62 506,67.0 501.0,62" fill="#e0722f" stroke="#0f2742" stroke-width="1.3"/>
+<text x="518" y="66" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a2b3c">My forecast</text>
+</svg>

@@ -332,3 +332,7 @@
 .note-art-svg .art-sheet { fill: var(--bg); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
 .note-art-svg .art-head { fill: var(--accent); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
 .note-art-svg .art-dot { fill: var(--border-control); }
+/* embedded figures and charts inside note body */
+.note-body figure { margin: 24px 0; }
+.note-body figure img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background-color: var(--surface); }
+.note-body figcaption { margin-top: 8px; color: var(--text-muted); font-size: 14px; line-height: 22px; }

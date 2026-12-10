@@ -10,7 +10,7 @@ it("features the recorded payroll review and links recent economics writing with
   expect(html).toContain("payroll-review.jpg");
   expect(html).toContain('href="?page=notes"');
   expect(html).toContain("2026-12-04_payrolls_november_review");
-  expect(html).toContain("A longer backtest");
+  expect(html).toContain("Why my November 2026 payroll forecast missed");
 });
 
 it("does not show a placeholder block when there are no notes", () => {

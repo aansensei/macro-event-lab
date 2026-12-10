@@ -88,6 +88,42 @@ describe("markdown renderer", () => {
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
   });
 
+  it("renders standalone note images under notes/ as figures and leaves other paths as plain text", () => {
+    const base = import.meta.env.BASE_URL;
+    const valid = toHtml([
+      "![Monthly payrolls chart](notes/payrolls-recent.svg)",
+      "",
+      "![Cover drawing](notes/payroll-reasons.jpg)",
+      "",
+      "![Diagram](notes/chart.png)",
+    ].join("\n"));
+    expect(valid).toContain(
+      `<figure><img src="${base}notes/payrolls-recent.svg" alt="Monthly payrolls chart" loading="lazy"/><figcaption>Monthly payrolls chart</figcaption></figure>`,
+    );
+    expect(valid).toContain(
+      `<figure><img src="${base}notes/payroll-reasons.jpg" alt="Cover drawing" loading="lazy"/><figcaption>Cover drawing</figcaption></figure>`,
+    );
+    expect(valid).toContain(
+      `<figure><img src="${base}notes/chart.png" alt="Diagram" loading="lazy"/><figcaption>Diagram</figcaption></figure>`,
+    );
+
+    const rejected = toHtml([
+      "![Remote](https://example.com/chart.svg)",
+      "",
+      "![Outside](assets/chart.png)",
+      "",
+      "![Traversal](notes/../secret.png)",
+      "",
+      "![Wrong type](notes/animation.gif)",
+      "",
+      "Inline ![Chart](notes/payrolls-recent.svg) text.",
+    ].join("\n"));
+    expect(rejected).not.toContain("<figure>");
+    expect(rejected).not.toContain("<img");
+    expect(rejected).not.toContain("<a ");
+    expect(rejected).toContain("![Remote](https://example.com/chart.svg)");
+  });
+
   it("renders the real November 2026 payrolls note verbatim", () => {
     const raw = readFileSync(join(process.cwd(), "..", "notes", "2026-12-04_payrolls_november.md"), "utf8");
     const html = toHtml(raw);
