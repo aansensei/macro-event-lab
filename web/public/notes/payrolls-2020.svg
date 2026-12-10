@@ -45,6 +45,7 @@
 <text x="370.1" y="279.1" text-anchor="start" fill="#0f2742" font-weight="600">May: Naive -20,500</text>
 <circle cx="358.1" cy="236.0" r="4" fill="#5b5ea6"/>
 <text x="370.1" y="240.0" text-anchor="start" fill="#0f2742" font-weight="600">May: LightGBM -5,420</text>
+<text x="338.8" y="66.0" text-anchor="middle" fill="#9a4a12" font-weight="700">COVID-19 pandemic</text>
 <text x="16.0" y="52.0" text-anchor="start" fill="#4f6070" font-weight="400">Thousands of jobs (log scale beyond a few hundred)</text>
 <text x="416.0" y="388.0" text-anchor="middle" fill="#4f6070" font-weight="400">Reference month</text>
 </svg>
