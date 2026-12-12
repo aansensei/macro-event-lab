@@ -21,6 +21,7 @@ from macro_event_lab.raw_store import save_raw
 KIND = "fred.release_dates"
 PAGE_LIMIT = 10_000
 FOMC_SEED = Path(__file__).resolve().parents[1] / "seeds" / "fomc_meetings.csv"
+RELEASE_DATES_SEED = Path(__file__).resolve().parents[1] / "seeds" / "release_dates_2027.csv"
 
 
 def ingest_release_dates(
@@ -87,3 +88,13 @@ def calendar_rows(release: str, days: list[date], source: str) -> list[dict[str,
         }
         for day in days
     ]
+
+
+def seed_calendar_rows(seed: Path = RELEASE_DATES_SEED) -> list[dict[str, Any]]:
+    rows = []
+    with seed.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            rows += calendar_rows(
+                row["release"], [date.fromisoformat(row["release_date"])], f"seed:{seed.name}"
+            )
+    return rows

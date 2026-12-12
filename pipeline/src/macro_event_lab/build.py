@@ -92,6 +92,7 @@ def build_silver(paths: Paths) -> dict[str, int]:
     calendar_rows: list[dict] = releases.calendar_rows(
         "fomc", releases.fomc_statement_dates(), "seed:fomc_meetings.csv"
     )
+    calendar_seed_rows = releases.seed_calendar_rows()
     calendar_pages_seen: set[tuple[str, int]] = set()
     french_rows: list[dict] = []
     french_files_seen: set[str] = set()
@@ -142,6 +143,15 @@ def build_silver(paths: Paths) -> dict[str, int]:
         else:
             continue
         alfred_rows += [{**r, "fetched_at_utc": fetched} for r in rows]
+
+    fred_months = {
+        (row["release"], row["release_date"].year, row["release_date"].month)
+        for row in calendar_rows if row["source"] == "fred:release/dates"
+    }
+    calendar_rows += [
+        row for row in calendar_seed_rows
+        if (row["release"], row["release_date"].year, row["release_date"].month) not in fred_months
+    ]
 
     paths.silver.mkdir(parents=True, exist_ok=True)
     calendar = _frame(
