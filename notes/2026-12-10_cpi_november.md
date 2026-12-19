@@ -52,3 +52,7 @@ Conditional statements:
 ## 5. After the release (written after publication)
 
 To be added in a dated section after the release.
+
+## 6. What held and what did not (added 2026-12-19)
+
+I forecast 0.3 percent in a range of 0.0 to 0.6, but the first print was -0.1 percent, a miss of 0.4 percentage points. My gasoline rule applied and held: pump prices fell from $4.31 to $3.82, about 11 percent, and the rule put the print at 0.2 percent or below, yet I kept a point forecast of 0.3 percent. My trend argument of about 0.3 to 0.35 percent failed for this month. BLS reported gasoline down 8.6 percent, energy down 4.6 percent, food up 0.5 percent, shelter up 0.4 percent and core up 0.2 percent, with October unrevised. I judge that failing to carry my gasoline rule into the point forecast was a reasoning error, while this single result cannot isolate the rest of the miss from model error or noise.

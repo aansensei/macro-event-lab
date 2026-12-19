@@ -8,6 +8,8 @@
 
 Live site: <https://aansensei.dev/macro-event-lab/>. Open the release file on the home page: the forecasts are shown first, and the real number stays sealed until you click.
 
+In a walk forward replay of 298 months, adding early gasoline prices lowered the CPI ridge root mean squared error from 0.335 to 0.226 percentage points. This contestant was added after the results had been seen, so the comparison is a replay, not a live test.
+
 ![The release file opens with the forecasts, then reveals the first published number, then what it became.](docs/images/release-file.gif)
 
 | | |

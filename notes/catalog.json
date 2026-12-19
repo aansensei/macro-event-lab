@@ -75,6 +75,24 @@
       "image": "cpi-november-review.jpg",
       "alt": "Flat vector illustration on a pale blue background showing a researcher with long silver blue hair in a navy jacket, purple top, and navy trousers comparing an opened teal envelope with a long blank cream receipt, flanked by a teal fuel pump nozzle on the left and a closed orange notebook with a padlock on the right.",
       "caption": "Comparing the published release against a fuel drop and the locked forecast record."
+    },
+    "2027-01-08_payrolls_december": {
+      "publishedDate": "2026-12-19",
+      "publishedAt": "2026-12-19T18:53:38Z",
+      "commit": "",
+      "forecastRole": "author",
+      "image": "payrolls-december.jpg",
+      "alt": "A researcher with long silver blue hair examines applicant cards beside empty card holders, a small plant and an office chair.",
+      "caption": "A restrained December hiring forecast that leaves room for another negative first print."
+    },
+    "2027-01-13_cpi_december": {
+      "publishedDate": "2026-12-19",
+      "publishedAt": "2026-12-19T18:53:38Z",
+      "commit": "",
+      "forecastRole": "author",
+      "image": "cpi-december.jpg",
+      "alt": "A researcher with long silver blue hair examines a blank receipt beside a fuel pump, a grocery basket and a small orange house.",
+      "caption": "Weighing falling pump prices against the rest of the household basket before December CPI is published."
     }
   }
 }

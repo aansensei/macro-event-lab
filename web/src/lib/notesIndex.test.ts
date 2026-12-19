@@ -86,8 +86,9 @@ describe("notesIndex", () => {
     expect(note!.target).toBe("payrolls");
     expect(note!.releaseDate).toBe("2026-12-04");
     const sections = extractSections(note!.body);
-    expect(sections).toHaveLength(6);
+    expect(sections).toHaveLength(7);
     expect(sections[5]!.label).toContain("Outcome recorded on 5 December 2026 UTC");
+    expect(sections[6]!.label).toBe("7. What held and what did not (added 2026-12-19)");
   });
 
   it("keeps a dated review out of release forecast links and strips its metadata from the article", () => {

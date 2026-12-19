@@ -61,3 +61,7 @@ The author forecast recorded on 28 November was plus 100 thousand jobs. Its abso
 The later LightGBM forecast for December payrolls concerns a different reference month and does not replace this November forecast or its score. No new November prediction is recorded after observing the result.
 
 The complete pre-release text above is preserved. Its SHA-256, recorded with the original forecast, is `5c83a0d817cfa2d957d447109c830afb6be8129eb63cf1dc5689b988994b32e0`. This dated section was added after publication and is not part of that original hash.
+
+## 7. What held and what did not (added 2026-12-19)
+
+My forecast of +100 thousand jobs, with a range of 30 to 170 thousand, missed the first print of -6 thousand by 106 thousand, and none of my three conditional statements applied: October was revised down by 21 thousand, not more than 30 and neither up nor unchanged, while unemployment fell from 4.1 to 4.0 percent. I left out indicators published between releases and gave a range that excluded zero and negative outcomes, which I judge to be weaknesses in my reasoning. The miss and the untriggered conditions are shown by the record, but one miss cannot separate model error, reasoning and noise, so that judgement is not an identified cause.
